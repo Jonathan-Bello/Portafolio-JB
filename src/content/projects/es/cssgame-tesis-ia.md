@@ -2,7 +2,7 @@
 id: "cssgame-tesis-ia"
 title: "Citadel of the Solar Souls: videojuego educativo de CSS con IA"
 description: "Prototipo 2D tipo metroidvania para aprender CSS mediante retos, editor de codigo, municion basada en propiedades visuales, asistente de IA y evaluacion aplicada a estudiantes."
-publishDate: 2026-05-30
+publishDate: 2026-05-16
 cover: "@assets/coversProjects/videojuegos/citadel_of_solar_souls_cover.png"
 techs:
   - Godot
@@ -15,6 +15,30 @@ category: ["games", "education", "ai", "web"]
 url: "https://www.jonathanbello.com/projects/cssgame-tesis-ia/"
 author: "jonathan-bello"
 isRelevant: true
+academic:
+  role: "Autor de la tesis, investigador principal, diseñador y desarrollador del prototipo."
+  milestones:
+    - date: "17 de mayo de 2025"
+      event: "1er Coloquio de Investigación en Ingeniería y Desarrollo Tecnológico — CIIDTec 2025"
+      location: "Casa de Cultura de Teziutlán, Puebla"
+      result: "Exposición de cartel en la categoría Producto Académico: Nota Científica Corta."
+    - date: "16 de mayo de 2026"
+      event: "2do Coloquio de Investigación en Ingeniería y Desarrollo Tecnológico — CIIDTec 2026"
+      location: "Instituto Tecnológico Superior de Teziutlán, Puebla"
+      result: "Presentación del prototipo de tesis en la categoría Prototipo y/o Desarrollo Tecnológico."
+  evidences:
+    - label: "Constancia de asistencia a CIIDTec 2025"
+      type: "Constancia"
+      date: "17 de mayo de 2025"
+      url: "https://www.jonathanbello.com/evidencias/ciidtec-2025-asistencia.jpeg"
+    - label: "Constancia de exposición de cartel CIIDTec 2025"
+      type: "Constancia"
+      date: "17 de mayo de 2025"
+      url: "https://www.jonathanbello.com/evidencias/ciidtec-2025-cartel-nota-cientifica-corta.jpeg"
+    - label: "Reconocimiento de presentación de producto académico — CIIDTec 2026"
+      type: "Reconocimiento"
+      date: "16 de mayo de 2026"
+      url: "https://www.jonathanbello.com/evidencias/ciidtec-2026-producto-academico-tesis.png"
 ---
 
 Citadel of the Solar Souls es el proyecto mas ambicioso que he construido hasta ahora: un videojuego educativo para aprender CSS con apoyo de inteligencia artificial. Nacio como tesis de la Maestria en Sistemas Computacionales, pero en realidad venia de mas atras, de una inquietud que ya me acompañaba desde la licenciatura: usar videojuegos como medio para enseñar.
@@ -52,6 +76,10 @@ El asistente puede considerar donde esta el jugador, que objetivo tiene, que hab
 La tesis se evaluo con 50 estudiantes de Ingenieria en Sistemas Computacionales del Instituto Tecnologico Superior de Teziutlan. Los resultados mostraron una mejora en el promedio de conocimientos de CSS: de 5.84 en el pretest a 8.12 en el postest. La escala de usabilidad SUS obtuvo 81.4 puntos, una valoracion favorable para el prototipo.
 
 Estos resultados no convierten al juego en una solucion definitiva ni en un producto comercial terminado. Lo que demuestran es algo mas importante para mi: que es viable unir videojuegos educativos, tecnologias web e inteligencia artificial en una experiencia que apoye el aprendizaje introductorio de CSS.
+
+## Divulgación académica: CIIDTec 2025 y 2026
+
+El proyecto también se presentó en dos ediciones del Coloquio de Investigación en Ingeniería y Desarrollo Tecnológico del Instituto Tecnológico Superior de Teziutlán. En **CIIDTec 2025** expuse el cartel de la nota científica corta en la categoría de Producto Académico; en **CIIDTec 2026** presenté el prototipo y resultado de tesis en la categoría Prototipo y/o Desarrollo Tecnológico. Estas participaciones documentan la evolución del trabajo desde su comunicación científica hasta la demostración funcional.
 
 ## Mi rol
 

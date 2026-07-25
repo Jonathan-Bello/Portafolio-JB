@@ -15,12 +15,47 @@ const projectCollection = defineCollection({
       screenshotCaptions: z.string().array().optional(),
       techs: z.string().array(),
       category: z.array(reference("categoriesProjects")),
-      url: z.url(),
+      url: z.url().optional(),
       author: reference("authors"),
       isRelevant: z.boolean(),
       isVisible: z.boolean().default(true),
       isFeaturedHome: z.boolean().optional(),
       isFeaturedBanner: z.boolean().optional(),
+      academic: z
+        .object({
+          role: z.string().optional(),
+          collaborators: z.string().array().optional(),
+          milestones: z
+            .array(
+              z.object({
+                date: z.string(),
+                event: z.string(),
+                location: z.string().optional(),
+                result: z.string().optional(),
+              }),
+            )
+            .optional(),
+          evidences: z
+            .array(
+              z.object({
+                label: z.string(),
+                type: z.string(),
+                date: z.string().optional(),
+                url: z.url(),
+              }),
+            )
+            .optional(),
+          videos: z
+            .array(
+              z.object({
+                label: z.string(),
+                caption: z.string().optional(),
+                url: z.url(),
+              }),
+            )
+            .optional(),
+        })
+        .optional(),
     }),
 });
 

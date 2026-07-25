@@ -1,0 +1,9 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#101827"/>
+  <circle cx="1210" cy="180" r="300" fill="#4F46E5" fill-opacity=".42"/>
+  <circle cx="270" cy="790" r="330" fill="#0EA5E9" fill-opacity=".28"/>
+  <path d="M330 650L610 420L830 590L1130 270" stroke="#A5B4FC" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="330" cy="650" r="30" fill="#F8FAFC"/><circle cx="610" cy="420" r="30" fill="#F8FAFC"/><circle cx="830" cy="590" r="30" fill="#F8FAFC"/><circle cx="1130" cy="270" r="30" fill="#F8FAFC"/>
+  <text x="130" y="170" fill="#E0E7FF" font-family="Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="8">INVESTIGACIÓN · EDUCACIÓN · INNOVACIÓN</text>
+  <text x="130" y="780" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="84" font-weight="700">Proyecto académico</text>
+</svg>

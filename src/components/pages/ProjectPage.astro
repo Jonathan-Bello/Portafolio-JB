@@ -1,6 +1,8 @@
 ---
 import EntryLayout from "@layouts/EntryLayout.astro";
 import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import AcademicTrajectory from "@components/projects/AcademicTrajectory.astro";
+import AcademicMedia from "@components/projects/AcademicMedia.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,6 +15,9 @@ const { project } = Astro.props;
   transitionName={`project-cover-${project.id.replace(`${lang}/`, "")}`}
 >
   <slot />
+
+  <AcademicTrajectory {...project.data.academic} />
+  <AcademicMedia videos={project.data.academic?.videos} />
 
   <section
     class="w-full max-w-2xl mx-auto px-4 py-10"
