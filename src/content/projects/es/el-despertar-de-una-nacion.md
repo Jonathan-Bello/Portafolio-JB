@@ -82,7 +82,7 @@ academic:
   videos:
     - label: "El momento de la victoria estatal"
       caption: "Celebración tras obtener el primer lugar de categoría en San Pedro Cholula; un momento decisivo en mi trayectoria como estudiante e investigador."
-      url: "https://www.jonathanbello.com/evidencias/prototipos-2018-video-victoria.mp4"
+      assetKey: "prototipos-2018-victoria"
 ---
 
 ## El origen

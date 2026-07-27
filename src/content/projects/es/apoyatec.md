@@ -28,7 +28,7 @@ academic:
     - label: "Documentación final del proyecto"
       type: "Documento técnico"
       date: "2021"
-      url: "https://www.jonathanbello.com/evidencias/apoyatec-2021-documentacion-final.docx"
+      url: "https://www.jonathanbello.com/evidencias/apoyatec-2021-documentacion-final.pdf"
     - label: "Ficha técnica — InnovaTecNM 2022, etapa local"
       type: "Ficha técnica"
       date: "2022"

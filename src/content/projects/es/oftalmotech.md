@@ -34,7 +34,7 @@ academic:
     - label: "Acreditación a etapa nacional — OftalmoTech"
       type: "Acreditación"
       date: "2025"
-      url: "https://www.jonathanbello.com/evidencias/innovatec-2025-oftalmotech-acreditacion-nacional.webp"
+      image: "@assets/evidencias/academicas/innovatec-2025-oftalmotech-acreditacion-nacional.webp"
     - label: "Constancia de participación — etapa nacional InnovaTecNM 2025"
       type: "Constancia"
       date: "28 de noviembre de 2025"

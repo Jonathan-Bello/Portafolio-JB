@@ -41,7 +41,8 @@ const projectCollection = defineCollection({
                 label: z.string(),
                 type: z.string(),
                 date: z.string().optional(),
-                url: z.url(),
+                url: z.url().optional(),
+                image: image().optional(),
               }),
             )
             .optional(),
@@ -50,7 +51,8 @@ const projectCollection = defineCollection({
               z.object({
                 label: z.string(),
                 caption: z.string().optional(),
-                url: z.url(),
+                url: z.url().optional(),
+                assetKey: z.string().optional(),
               }),
             )
             .optional(),

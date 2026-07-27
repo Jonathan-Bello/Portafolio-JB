@@ -25,3 +25,5 @@ pnpm-debug.log*
 .idea/
 .temp/
 .tmp/
+tmp/
+artifacts/

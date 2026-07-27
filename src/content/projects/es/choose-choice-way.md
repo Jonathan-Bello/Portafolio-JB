@@ -88,7 +88,7 @@ academic:
     - label: "Ficha técnica — ExpoCiencias Puebla 2020"
       type: "Documento técnico"
       date: "2020"
-      url: "https://www.jonathanbello.com/evidencias/expociencias-puebla-2020-ficha-tecnica.docx"
+      url: "https://www.jonathanbello.com/evidencias/expociencias-puebla-2020-ficha-tecnica.pdf"
 ---
 
 ## Problema
