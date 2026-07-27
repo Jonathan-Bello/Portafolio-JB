@@ -13,6 +13,7 @@ interface entry {
   screenshotCaptions?: string[];
   publishDate: Date;
   url?: string;
+  urlLabel?: string;
 }
 
 interface Props {
@@ -34,7 +35,7 @@ const isSamePage =
   entryUrl.hostname.includes("jonathanbello.com") &&
   entryUrl.pathname.replace(/\/$/, "") === Astro.url.pathname.replace(/\/$/, "");
 const showEntryUrl = entryUrl && !isSamePage;
-const entryUrlLabel = lang === "es" ? "Ver sitio publicado" : "View live site";
+const entryUrlLabel = entry.urlLabel ?? (lang === "es" ? "Ver sitio publicado" : "View live site");
 ---
 
 <BaseLayout title={entry.title} description={entry.description} type="article">

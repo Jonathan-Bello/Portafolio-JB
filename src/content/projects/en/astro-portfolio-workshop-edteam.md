@@ -13,6 +13,7 @@ techs:
   - i18n
 category: ["web", "education"]
 url: "https://ed.team/cursos/astro-portafolio"
+urlLabel: "View my course"
 author: "jonathan-bello"
 isRelevant: true
 ---

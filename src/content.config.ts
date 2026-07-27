@@ -16,6 +16,7 @@ const projectCollection = defineCollection({
       techs: z.string().array(),
       category: z.array(reference("categoriesProjects")),
       url: z.url().optional(),
+      urlLabel: z.string().optional(),
       author: reference("authors"),
       isRelevant: z.boolean(),
       isVisible: z.boolean().default(true),
@@ -53,6 +54,16 @@ const projectCollection = defineCollection({
                 caption: z.string().optional(),
                 url: z.url().optional(),
                 assetKey: z.string().optional(),
+              }),
+            )
+            .optional(),
+          galleries: z
+            .array(
+              z.object({
+                title: z.string(),
+                description: z.string().optional(),
+                images: image().array(),
+                captions: z.string().array().optional(),
               }),
             )
             .optional(),

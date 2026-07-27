@@ -3,19 +3,24 @@ import EntryLayout from "@layouts/EntryLayout.astro";
 import { getLangFromUrl, useTranslations } from "@i18n/utils";
 import AcademicTrajectory from "@components/projects/AcademicTrajectory.astro";
 import AcademicMedia from "@components/projects/AcademicMedia.astro";
+import AcademicGallery from "@components/projects/AcademicGallery.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const { project } = Astro.props;
+const entry = project.data.academic?.galleries?.length
+  ? { ...project.data, screenshots: undefined, screenshotCaptions: undefined }
+  : project.data;
 ---
 
 <EntryLayout
-  entry={project.data}
+  entry={entry}
   transitionName={`project-cover-${project.id.replace(`${lang}/`, "")}`}
 >
   <slot />
 
+  <AcademicGallery galleries={project.data.academic?.galleries} />
   <AcademicTrajectory {...project.data.academic} />
   <AcademicMedia videos={project.data.academic?.videos} />
 

@@ -16,6 +16,17 @@ url: "https://www.jonathanbello.com/projects/cssgame-tesis-ia/"
 author: "jonathan-bello"
 isRelevant: true
 academic:
+  galleries:
+    - title: "CIIDTec 2025 y 2026 · Divulgación académica"
+      description: "Constancias y reconocimiento de las presentaciones del proyecto de tesis."
+      images:
+        - "@assets/evidencias/academicas/ciidtec-2025-asistencia.webp"
+        - "@assets/evidencias/academicas/ciidtec-2025-cartel-nota-cientifica-corta.webp"
+        - "@assets/evidencias/academicas/ciidtec-2026-producto-academico-tesis.webp"
+      captions:
+        - "Constancia de asistencia al 1er CIIDTec 2025."
+        - "Constancia de exposición de cartel en CIIDTec 2025."
+        - "Reconocimiento por la presentación de producto académico en CIIDTec 2026."
   role: "Autor de la tesis, investigador principal, diseñador y desarrollador del prototipo."
   milestones:
     - date: "17 de mayo de 2025"
@@ -30,15 +41,12 @@ academic:
     - label: "Constancia de asistencia a CIIDTec 2025"
       type: "Constancia"
       date: "17 de mayo de 2025"
-      image: "@assets/evidencias/academicas/ciidtec-2025-asistencia.webp"
     - label: "Constancia de exposición de cartel CIIDTec 2025"
       type: "Constancia"
       date: "17 de mayo de 2025"
-      image: "@assets/evidencias/academicas/ciidtec-2025-cartel-nota-cientifica-corta.webp"
     - label: "Reconocimiento de presentación de producto académico — CIIDTec 2026"
       type: "Reconocimiento"
       date: "16 de mayo de 2026"
-      image: "@assets/evidencias/academicas/ciidtec-2026-producto-academico-tesis.webp"
 ---
 
 Citadel of the Solar Souls es el proyecto mas ambicioso que he construido hasta ahora: un videojuego educativo para aprender CSS con apoyo de inteligencia artificial. Nacio como tesis de la Maestria en Sistemas Computacionales, pero en realidad venia de mas atras, de una inquietud que ya me acompañaba desde la licenciatura: usar videojuegos como medio para enseñar.

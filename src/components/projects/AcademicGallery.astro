@@ -1,0 +1,273 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+
+interface Gallery {
+  title: string;
+  description?: string;
+  images: ImageMetadata[];
+  captions?: string[];
+}
+
+interface Props {
+  galleries?: Gallery[];
+}
+
+const { galleries = [] } = Astro.props;
+const hasGalleries = galleries.some((gallery) => gallery.images.length > 0);
+const galleryLabel = "Galería de evidencias";
+---
+
+{
+  hasGalleries && (
+    <section class="not-prose my-10 w-full min-w-0 space-y-10" aria-label={galleryLabel}>
+      {galleries.map((gallery, galleryIndex) => (
+        gallery.images.length > 0 && (
+          <section
+            class="rounded-2xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-6"
+            data-project-gallery
+            tabindex="0"
+            aria-label={gallery.title}
+          >
+            <header class="mb-5">
+              <p class="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700 dark:text-primary-300">
+                Evidencia visual
+              </p>
+              <h2 class="mt-1 font-title text-2xl font-semibold text-neutral-950 dark:text-neutral-50">
+                {gallery.title}
+              </h2>
+              {gallery.description && (
+                <p class="mt-2 max-w-3xl text-neutral-700 dark:text-neutral-300">{gallery.description}</p>
+              )}
+            </header>
+
+            <div class="relative overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
+              {gallery.images.map((image, imageIndex) => {
+                const caption = gallery.captions?.[imageIndex] ?? `Evidencia ${imageIndex + 1} de ${gallery.title}`;
+                const isActive = imageIndex === 0;
+
+                return (
+                  <figure
+                    class:list={["p-3 sm:p-5", !isActive && "hidden"]}
+                    data-gallery-slide
+                    data-index={imageIndex}
+                    aria-hidden={isActive ? "false" : "true"}
+                  >
+                    <button
+                      type="button"
+                      class="group block w-full cursor-zoom-in rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-neutral-950"
+                      data-gallery-open
+                      aria-label={`Ampliar: ${caption}`}
+                    >
+                      <Image
+                        src={image}
+                        alt={caption}
+                        widths={[640, 1024]}
+                        sizes="(max-width: 768px) 100vw, 52rem"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-[19rem] w-full rounded-lg object-contain sm:h-[28rem]"
+                      />
+                    </button>
+                    <figcaption class="mt-3 text-center text-sm text-neutral-600 dark:text-neutral-400">
+                      {caption}
+                    </figcaption>
+                  </figure>
+                );
+              })}
+
+              {gallery.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    class="absolute left-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-950/75 text-white shadow transition hover:bg-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-white/85 dark:text-neutral-950"
+                    data-gallery-previous
+                    aria-label="Imagen anterior"
+                  >
+                    <ChevronLeftIcon className="size-5 shrink-0" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    class="absolute right-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-950/75 text-white shadow transition hover:bg-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-white/85 dark:text-neutral-950"
+                    data-gallery-next
+                    aria-label="Imagen siguiente"
+                  >
+                    <ChevronRightIcon className="size-5 shrink-0" aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {gallery.images.length > 1 && (
+              <div class="mt-4 flex items-center justify-between gap-4">
+                <p class="shrink-0 text-sm font-medium text-neutral-600 dark:text-neutral-400" data-gallery-count aria-live="polite">
+                  1 de {gallery.images.length}
+                </p>
+                <div class="flex min-w-0 gap-2 overflow-x-auto pb-1" aria-label={`Miniaturas de ${gallery.title}`}>
+                  {gallery.images.map((image, imageIndex) => {
+                    const caption = gallery.captions?.[imageIndex] ?? `Ver evidencia ${imageIndex + 1}`;
+                    return (
+                      <button
+                        type="button"
+                        class:list={[
+                          "size-14 shrink-0 overflow-hidden rounded-md border-2 bg-white p-0.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 dark:bg-neutral-950",
+                          imageIndex === 0
+                            ? "border-primary-600"
+                            : "border-transparent opacity-65 hover:opacity-100",
+                        ]}
+                        data-gallery-thumbnail
+                        data-index={imageIndex}
+                        aria-label={caption}
+                        aria-current={imageIndex === 0 ? "true" : "false"}
+                      >
+                        <Image
+                          src={image}
+                          alt=""
+                          width={112}
+                          sizes="56px"
+                          loading="lazy"
+                          decoding="async"
+                          class="size-full rounded object-contain"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </section>
+        )
+      ))}
+
+      <dialog class="m-auto w-[min(96vw,1100px)] max-w-none rounded-2xl bg-transparent p-0 backdrop:bg-black/80" data-gallery-modal aria-label="Imagen ampliada">
+        <div class="relative rounded-2xl bg-neutral-950 p-3 shadow-2xl">
+          <button type="button" class="absolute right-5 top-5 z-10 inline-flex size-10 items-center justify-center rounded-full bg-white/90 text-2xl text-neutral-950 shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" data-gallery-modal-close aria-label="Cerrar imagen ampliada">×</button>
+          <img class="h-[82vh] w-full rounded-xl object-contain" data-gallery-modal-image alt="" />
+          <p class="px-3 pb-1 pt-3 text-center text-sm text-neutral-200" data-gallery-modal-caption></p>
+        </div>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  type GalleryRoot = HTMLElement & { dataset: DOMStringMap };
+
+  function initAcademicGalleries() {
+    const modal = document.querySelector<HTMLDialogElement>("[data-gallery-modal]");
+    const modalImage = document.querySelector<HTMLImageElement>("[data-gallery-modal-image]");
+    const modalCaption = document.querySelector<HTMLElement>("[data-gallery-modal-caption]");
+    const modalClose = document.querySelector<HTMLButtonElement>("[data-gallery-modal-close]");
+
+    document.querySelectorAll<GalleryRoot>("[data-project-gallery]").forEach((gallery) => {
+      if (gallery.dataset.galleryBound === "true") return;
+      gallery.dataset.galleryBound = "true";
+
+      const slides = Array.from(gallery.querySelectorAll<HTMLElement>("[data-gallery-slide]"));
+      const thumbnails = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumbnail]"));
+      const count = gallery.querySelector<HTMLElement>("[data-gallery-count]");
+      let currentIndex = 0;
+      let touchStartX = 0;
+
+      const captionFor = (index: number) =>
+        slides[index]?.querySelector("figcaption")?.textContent?.trim() ?? "";
+
+      const openModal = () => {
+        const image = slides[currentIndex]?.querySelector<HTMLImageElement>("img");
+        if (!image || !modal || !modalImage || !modalCaption) return;
+
+        document.querySelectorAll<HTMLElement>("[data-project-gallery-active]").forEach((root) => {
+          delete root.dataset.projectGalleryActive;
+        });
+        gallery.dataset.projectGalleryActive = "true";
+        modalImage.src = image.currentSrc || image.src;
+        modalImage.alt = image.alt;
+        modalCaption.textContent = captionFor(currentIndex);
+
+        if (!modal.open) modal.showModal();
+      };
+
+      const update = (nextIndex: number) => {
+        currentIndex = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => {
+          const isActive = index === currentIndex;
+          slide.classList.toggle("hidden", !isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+        thumbnails.forEach((thumbnail, index) => {
+          const isActive = index === currentIndex;
+          thumbnail.classList.toggle("border-primary-600", isActive);
+          thumbnail.classList.toggle("border-transparent", !isActive);
+          thumbnail.classList.toggle("opacity-65", !isActive);
+          thumbnail.setAttribute("aria-current", String(isActive));
+        });
+        if (count) count.textContent = `${currentIndex + 1} de ${slides.length}`;
+        if (modal?.open && gallery.dataset.projectGalleryActive === "true") openModal();
+      };
+
+      gallery.querySelector<HTMLButtonElement>("[data-gallery-previous]")?.addEventListener("click", () => update(currentIndex - 1));
+      gallery.querySelector<HTMLButtonElement>("[data-gallery-next]")?.addEventListener("click", () => update(currentIndex + 1));
+      thumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => update(Number(thumbnail.dataset.index)));
+      });
+      gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-open]").forEach((button) => {
+        button.addEventListener("click", openModal);
+      });
+
+      gallery.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          update(currentIndex - 1);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          update(currentIndex + 1);
+        }
+      });
+      gallery.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0]?.screenX ?? 0;
+      }, { passive: true });
+      gallery.addEventListener("touchend", (event) => {
+        const distance = (event.changedTouches[0]?.screenX ?? 0) - touchStartX;
+        if (Math.abs(distance) >= 48) update(currentIndex + (distance < 0 ? 1 : -1));
+      }, { passive: true });
+    });
+
+    if (!modal || modal.dataset.galleryModalBound === "true") return;
+    modal.dataset.galleryModalBound = "true";
+    modalClose?.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+    modal.addEventListener("close", () => {
+      document.querySelectorAll<HTMLElement>("[data-project-gallery-active]").forEach((root) => {
+        delete root.dataset.projectGalleryActive;
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAcademicGalleries);
+  } else {
+    initAcademicGalleries();
+  }
+
+  document.addEventListener("astro:page-load", initAcademicGalleries);
+
+  if (!(window as Window & { __academicGalleryKeyboardBound?: boolean }).__academicGalleryKeyboardBound) {
+    (window as Window & { __academicGalleryKeyboardBound?: boolean }).__academicGalleryKeyboardBound = true;
+    window.addEventListener("keydown", (event) => {
+      const modal = document.querySelector<HTMLDialogElement>("[data-gallery-modal]");
+      const activeGallery = document.querySelector<HTMLElement>("[data-project-gallery-active]");
+      if (!modal?.open || !activeGallery) return;
+
+      if (event.key === "ArrowRight") {
+        activeGallery.querySelector<HTMLButtonElement>("[data-gallery-next]")?.click();
+      }
+      if (event.key === "ArrowLeft") {
+        activeGallery.querySelector<HTMLButtonElement>("[data-gallery-previous]")?.click();
+      }
+    });
+  }
+</script>

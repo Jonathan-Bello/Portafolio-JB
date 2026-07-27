@@ -12,6 +12,7 @@ techs:
   - Markdown
 category: ["web", "education"]
 url: "https://ed.team/cursos/astro"
+urlLabel: "Ver mi curso"
 author: "jonathan-bello"
 isRelevant: true
 ---
