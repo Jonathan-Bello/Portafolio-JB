@@ -4,8 +4,6 @@ title: "Clavijero 68"
 description: "Real estate landing page built from scratch with a modal contact form, tracking scripts and visual sections for apartment sales."
 publishDate: 2022-11-01
 cover: "@assets/coversProjects/sitios-web/clavijero68-cover.png"
-screenshots:
-  - "@assets/coversProjects/sitios-web/clavijero68-detail.png"
 screenshotCaptions:
   - "Clavijero 68 landing page for real estate sales."
 techs:

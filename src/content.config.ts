@@ -62,8 +62,10 @@ const projectCollection = defineCollection({
               z.object({
                 title: z.string(),
                 description: z.string().optional(),
-                images: image().array(),
+                images: image().array().optional(),
+                assetDirectory: z.string().optional(),
                 captions: z.string().array().optional(),
+                captionPrefix: z.string().optional(),
               }),
             )
             .optional(),

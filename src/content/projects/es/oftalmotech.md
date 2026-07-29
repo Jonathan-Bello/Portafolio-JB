@@ -3,7 +3,7 @@ id: "oftalmotech"
 title: "OftalmoTech"
 description: "Sistema de apoyo diagnóstico para detectar retinopatía diabética mediante imágenes de fondo de ojo, inteligencia artificial y un adaptador impreso en 3D, pensado para comunidades rurales."
 publishDate: 2025-11-28
-cover: "@assets/coversProjects/academicos/oftalmotech_thumbnail.jpg"
+cover: "@assets/coversProjects/academicos/oftalmotech_thumbnail.webp"
 techs:
   - Inteligencia Artificial
   - Salud
@@ -12,6 +12,41 @@ category: ["education", "ai", "backend"]
 author: "jonathan-bello"
 isRelevant: true
 academic:
+  galleries:
+    - title: "InnovaTecNM 2025 · Etapa nacional"
+      description: "Presentación de OftalmoTech en la etapa nacional celebrada en Pachuca de Soto, Hidalgo."
+      images:
+        - "@assets/evidencias/academicas/innovatec-2025-oftalmotech-equipo.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-14.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-15.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-16.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-17.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-18.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-19.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-20.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-21.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-22.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-23.webp"
+        - "@assets/projects/academicos/oftalmotech/evento-24.webp"
+        - "@assets/projects/academicos/oftalmotech/probando-dispositivo.webp"
+      captions:
+        - "Equipo de OftalmoTech durante la etapa nacional de InnovaTecNM 2025."
+        - "Participación de OftalmoTech durante la etapa nacional de InnovaTecNM 2025."
+        - "Evidencia visual de la presentación del proyecto en Pachuca."
+        - "Recuerdo de la participación de OftalmoTech en la etapa nacional."
+        - "Evidencia visual de la presentación del proyecto en Pachuca."
+        - "Recuerdo de la participación de OftalmoTech en la etapa nacional."
+        - "Evidencia visual de la presentación del proyecto en Pachuca."
+        - "Recuerdo de la participación de OftalmoTech en la etapa nacional."
+        - "Evidencia visual de la presentación del proyecto en Pachuca."
+        - "Recuerdo de la participación de OftalmoTech en la etapa nacional."
+        - "Evidencia visual de la presentación del proyecto en Pachuca."
+        - "Recuerdo de la participación de OftalmoTech en la etapa nacional."
+        - "Prueba del dispositivo desarrollado para el proyecto OftalmoTech."
+  videos:
+    - label: "Recorrido por el stand de OftalmoTech"
+      caption: "Video del montaje final del stand durante la etapa nacional de InnovaTecNM 2025."
+      assetKey: "innovatec-2025-oftalmotech-stand"
   role: "Líder de proyecto y desarrollador; responsable de coordinación, programación, desarrollo e investigación."
   milestones:
     - date: "2025"

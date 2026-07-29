@@ -3,7 +3,7 @@ id: "blog-reduplastec"
 title: "ReduPlasTec+: cuando una exposición se convirtió en primer lugar"
 description: "La historia de una propuesta para reducir plásticos de un solo uso en el Instituto Tecnológico Superior de Teziutlán y de cómo la experiencia previa en concursos ayudó al equipo a defenderla."
 publishDate: 2026-07-25
-cover: "@assets/projects/academicos/reduplastec-2019-premiacion.jpg"
+cover: "@assets/blogs/reduplastec-2019/premiacion.webp"
 techs:
   - Sustentabilidad
   - Educación ambiental

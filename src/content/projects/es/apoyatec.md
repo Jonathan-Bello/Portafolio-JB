@@ -3,7 +3,7 @@ id: "apoyatec"
 title: "ApoyaTec"
 description: "Plataforma web de e-learning y aprendizaje entre pares para complementar la educación a distancia en el TecNM durante la pandemia."
 publishDate: 2022-04-07
-cover: "@assets/coversProjects/academicos/apoyatec_thumbnial.jpg"
+cover: "@assets/coversProjects/academicos/apoyatec_thumbnial.webp"
 techs:
   - E-learning
   - Plataforma web

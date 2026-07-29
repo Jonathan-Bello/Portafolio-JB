@@ -1,5 +1,6 @@
 ---
 import videoVictoria from "@assets/projects/academicos/prototipos-2018/video-victoria.mp4";
+import videoStandOftalmotech from "@assets/projects/academicos/oftalmotech/stand-innovatec-2025.mp4";
 
 interface Video {
   label: string;
@@ -15,6 +16,7 @@ interface Props {
 const { videos = [] } = Astro.props;
 const localVideos: Record<string, string> = {
   "prototipos-2018-victoria": videoVictoria,
+  "innovatec-2025-oftalmotech-stand": videoStandOftalmotech,
 };
 ---
 
