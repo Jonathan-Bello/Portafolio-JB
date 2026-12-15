@@ -37,10 +37,11 @@ const normalizedPath =
     : `${Astro.url.pathname}/`;
 // WebSite solo en la portada, como recomienda Google para el nombre del sitio
 const isHome = normalizedPath === "/" || normalizedPath === "/en/";
-const siteTitle =
-  normalizedPath === "/"
-    ? `Jonathan Alexis Bello L${String.fromCharCode(243)}pez | Docente, mentor de proyectos y desarrollador de software`
-    : `${title}${lang === "en" ? " | Jonathan Bello EN" : " | Jonathan Bello"}`;
+const siteTitle = isHome
+  ? `Jonathan Bello \u00b7 ${title}`
+  : title.includes("Jonathan Bello")
+    ? title
+    : `${title} | Jonathan Bello`;
 const canonical = new URL(normalizedPath, site).toString();
 const absoluteImage = new URL(image, site).toString();
 const shouldNoindex = noindex || Astro.url.searchParams.size > 0;
@@ -54,7 +55,7 @@ const trimAtWord = (value: string, maxLength: number) => {
   return `${shortened}...`;
 };
 const metaDescription = trimAtWord(description, 155);
-const boundedSiteTitle = trimAtWord(siteTitle, 55);
+const boundedSiteTitle = trimAtWord(siteTitle, 62);
 const staticHreflangPaths = new Set([
   "/",
   "/about/",
@@ -102,15 +103,22 @@ const alternateLinks = alternates
 const personSchema = {
   "@type": "Person",
   "@id": "https://jonathanbello.com/#person",
-  name: `Jonathan Alexis Bello L${String.fromCharCode(243)}pez`,
+  name: "Jonathan Bello",
   alternateName: [
-    "Jonathan Bello",
+    `Jonathan Alexis Bello L${String.fromCharCode(243)}pez`,
     `Jonathan Bello L${String.fromCharCode(243)}pez`,
     `Jonathan Alex Bello L${String.fromCharCode(243)}pez`,
     `Jonathan X. Bello L${String.fromCharCode(243)}pez`,
   ],
   url: "https://jonathanbello.com",
-  jobTitle: "Docente, mentor de proyectos y desarrollador de software",
+  jobTitle: "Maestro de videojuegos y animación, y desarrollador de software",
+  description:
+    "Desarrollador y maestro de videojuegos y animación. Enseña programación, videojuegos e IA jugando.",
+  worksFor: {
+    "@type": "CollegeOrUniversity",
+    name: `Instituto Tecnol${String.fromCharCode(243)}gico Superior de Teziutl${String.fromCharCode(225)}n`,
+  },
+  award: "Segundo lugar nacional, ENEIT 2019",
   email: "mailto:jonathan.bellofg@gmail.com",
   image: new URL("/lettermark-dark.svg", site).toString(),
   address: {
@@ -156,6 +164,10 @@ const personSchema = {
     "Computer Graphics",
     "Artificial Intelligence",
     "Educational Video Games",
+    "Game-based learning",
+    "Video game development",
+    "Unity",
+    "Unreal Engine",
     "Public Speaking",
   ],
 };
@@ -165,10 +177,10 @@ const websiteSchema = {
   "@id": "https://jonathanbello.com/#website",
   url: "https://jonathanbello.com",
   name: "Jonathan Bello",
-  alternateName: `Jonathan Alexis Bello L${String.fromCharCode(243)}pez`,
+  alternateName: "Jonathan Bello, maestro y desarrollador",
   inLanguage: ["es-MX", "en"],
   publisher: {
-    "@id": "https://jonathanbello.com/about",
+    "@id": "https://jonathanbello.com/#person",
   },
 };
 

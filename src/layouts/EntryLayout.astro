@@ -120,7 +120,18 @@ const entryUrlLabel = entry.urlLabel ?? (lang === "es" ? "Ver sitio publicado" :
     <h1 class="text-center font-title font-semibold text-4xl lg:text-5xl mb-8">{entry.title}</h1>
 
     <p class="text-center font-title text-xl">
-      {blog && `${t("blog.entry.by")} Jonathan Bello · `}
+      {blog && (
+        <>
+          {t("blog.entry.by")}{" "}
+          <a
+            href={translatePath("/about")}
+            class="underline decoration-primary-600 underline-offset-4 hover:text-primary-700"
+          >
+            Jonathan Bello
+          </a>{" "}
+          ·{" "}
+        </>
+      )}
       {formattedDate}
       {blog && ` · ${readMinutes} ${t("blog.entry.readMin")}`}
     </p>
