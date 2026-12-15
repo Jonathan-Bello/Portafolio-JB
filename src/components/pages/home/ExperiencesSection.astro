@@ -21,8 +21,9 @@ import logoAppDeux from "@assets/logos/logoAppDeux.svg";
   </h2>
 
   <div
-    class="flex flex-col lg:flex-row items-center justify-center flex-wrap
-      gap-8 sm:gap-8 md:gap-12"
+    class="grid gap-5 lg:grid-cols-2 lg:[&>article:last-child:nth-child(odd)]:col-span-2
+      lg:[&>article:last-child:nth-child(odd)]:w-[calc(50%-0.625rem)]
+      lg:[&>article:last-child:nth-child(odd)]:justify-self-center"
   >
     <ExperiencesCard
       titulo={t("home.experience.card0.title")}
@@ -35,14 +36,14 @@ import logoAppDeux from "@assets/logos/logoAppDeux.svg";
       titulo={t("home.experience.card1.title")}
       fechaDeTrabajo={t("home.experience.card1.duration")}
       rol={t("home.experience.card1.role")}
-      iconoEmpresa={logoYGU}
+      iconoEmpresa={logoTec}
       funciones={t("home.experience.card1.funciones")}
     />
     <ExperiencesCard
       titulo={t("home.experience.card2.title")}
       fechaDeTrabajo={t("home.experience.card2.duration")}
       rol={t("home.experience.card2.role")}
-      iconoEmpresa={logoAppDeux}
+      iconoEmpresa={logoYGU}
       funciones={t("home.experience.card2.funciones")}
     />
     <ExperiencesCard
@@ -51,6 +52,13 @@ import logoAppDeux from "@assets/logos/logoAppDeux.svg";
       rol={t("home.experience.card3.role")}
       iconoEmpresa={logoEDteam}
       funciones={t("home.experience.card3.funciones")}
+    />
+    <ExperiencesCard
+      titulo={t("home.experience.card4.title")}
+      fechaDeTrabajo={t("home.experience.card4.duration")}
+      rol={t("home.experience.card4.role")}
+      iconoEmpresa={logoAppDeux}
+      funciones={t("home.experience.card4.funciones")}
     />
   </div>
 </section>

@@ -8,7 +8,7 @@ const messages = {
     tooLong: "El mensaje es demasiado largo.",
     accepted: "Gracias. Tu mensaje fue enviado correctamente.",
     unavailable:
-      "No se pudo enviar el formulario. Escríbeme directamente a contacto@jonatan.com.",
+      "No se pudo enviar el formulario. Escríbeme directamente a jonathan.bellofg@gmail.com.",
   },
   en: {
     missing: "Required fields are missing.",
@@ -16,7 +16,7 @@ const messages = {
     tooLong: "The message is too long.",
     accepted: "Thanks. Your message was sent successfully.",
     unavailable:
-      "The form could not be sent. Email me directly at contacto@jonatan.com.",
+      "The form could not be sent. Email me directly at jonathan.bellofg@gmail.com.",
   },
 };
 

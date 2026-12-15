@@ -12,10 +12,29 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-const currentProjects = await getCollection("projects", ({ id, data }) => {
-  const isFeaturedHome = data.isFeaturedHome ?? data.isRelevant;
-  return id.startsWith(lang) && data.isVisible !== false && isFeaturedHome;
+// Orden curado: primero mi tesis, luego cursos, juegos, IA y desarrollo web.
+// Si una entrada no existe en el idioma actual, simplemente se omite.
+const FEATURED_ORDER = [
+  "cssgame-tesis-ia",
+  "cursos-astro-edteam",
+  "taller-portafolio-astro-edteam",
+  "choosey-way",
+  "oftalmotech",
+  "gdd-css",
+  "volta-capital",
+  "thai-town",
+  "clinica-materno-fetal",
+];
+
+const entries = await getCollection("projects", ({ id, data }) => {
+  return id.startsWith(lang) && data.isVisible !== false;
 });
+
+const currentProjects = FEATURED_ORDER.map((slug) =>
+  entries.find((project) => project.id === `${lang}/${slug}`),
+)
+  .filter((project) => project !== undefined)
+  .slice(0, 8);
 ---
 
 <section class="container px-4 lg:px-0 py-16 sm:py-20 lg:py-24">

@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = `Jonathan Alexis Bello L${String.fromCharCode(243)}pez - Fullstack Developer con enfoque Frontend, 4 a${String.fromCharCode(241)}os de experiencia, liderazgo t${String.fromCharCode(233)}cnico, educaci${String.fromCharCode(243)}n e inteligencia artificial aplicada.`,
+  description = `Jonathan Alexis Bello L${String.fromCharCode(243)}pez - docente, mentor de proyectos y desarrollador de software. T${String.fromCharCode(250)} pon la idea, yo te ayudo a llevarla lejos.`,
   image = "/lettermark-dark.svg",
   type = "website",
   noindex = false,
@@ -30,7 +30,7 @@ const normalizedPath =
     : `${Astro.url.pathname}/`;
 const siteTitle =
   normalizedPath === "/"
-    ? `Jonathan Alexis Bello L${String.fromCharCode(243)}pez | Desarrollador Web Fullstack Frontend`
+    ? `Jonathan Alexis Bello L${String.fromCharCode(243)}pez | Docente, mentor de proyectos y desarrollador de software`
     : `${title}${lang === "en" ? " | Jonathan Bello EN" : " | Jonathan Bello"}`;
 const canonical = new URL(normalizedPath, site).toString();
 const absoluteImage = new URL(image, site).toString();
@@ -83,8 +83,8 @@ const personSchema = {
     `Jonathan X. Bello L${String.fromCharCode(243)}pez`,
   ],
   url: "https://jonathanbello.com",
-  jobTitle: "Fullstack Developer",
-  email: "mailto:contacto@jonatan.com",
+  jobTitle: "Docente, mentor de proyectos y desarrollador de software",
+  email: "mailto:jonathan.bellofg@gmail.com",
   image: new URL("/lettermark-dark.svg", site).toString(),
   address: {
     "@type": "PostalAddress",
@@ -123,10 +123,12 @@ const personSchema = {
   knowsAbout: [
     "Astro.js",
     "Tailwind CSS",
-    "Frontend Development",
-    "Technical SEO",
+    "Web Development",
+    "Software Engineering Education",
+    "Computer Graphics",
     "Artificial Intelligence",
     "Educational Video Games",
+    "Public Speaking",
   ],
 };
 

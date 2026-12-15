@@ -328,3 +328,104 @@
     animation: none;
   }
 }
+
+/* ===== Rediseño: escena de animación y brasas ===== */
+/* SMIL no respeta prefers-reduced-motion: ocultamos la pelota que se mueve */
+@media (prefers-reduced-motion: reduce) {
+  .ball-motion {
+    display: none;
+  }
+}
+.playhead {
+  animation: playhead 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes playhead {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200px);
+  }
+}
+
+.ember {
+  opacity: 0;
+  animation: ember-rise var(--dur, 3.2s) ease-out var(--delay, 0s) infinite;
+}
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 10px), -90px) scale(0.2);
+  }
+}
+
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow 14s linear infinite;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.pulse-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.progress-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: progress-fill 3.4s ease-in-out infinite;
+}
+@keyframes progress-fill {
+  0% {
+    transform: scaleX(0.05);
+  }
+  80%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playhead,
+  .ember,
+  .spin-slow,
+  .caret,
+  .pulse-soft,
+  .progress-fill {
+    animation: none;
+  }
+  .ember {
+    opacity: 0;
+  }
+}

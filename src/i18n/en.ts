@@ -20,12 +20,13 @@ const en = {
       button: "View projects",
     },
     hero: {
-      eyebrow: "Teacher · Project mentor · Puebla, Mexico",
+      roles: ["Teacher", "Project mentor", "Software developer"],
+      location: "Puebla, Mexico",
       line1: "You bring the idea,",
       line2: "I help you take it",
       accent: "far.",
       subtitle:
-        "I'm a teacher and mentor for software, video game and AI projects. I walk with you from your idea to contests, class or the real world.",
+        "I teach computer graphics and virtual reality, mentor contest teams and build websites, video games and AI-powered tools.",
       primary: "View projects",
       secondary: "Let's talk",
       scroll: "Follow the route",
@@ -33,29 +34,41 @@ const en = {
     stops: {
       title: "Pick your stop",
       subtitle: "A map to take your idea further.",
-      contests: {
-        title: "Contests",
+      dev: {
+        title: "Software development",
         description:
-          "Five projects led to national stage and a national second place at ENEIT 2019.",
+          "Websites and web products with Astro, Tailwind and React. I led the development area of a web studio and built more than 25 client sites.",
+      },
+      teaching: {
+        title: "Teaching",
+        description:
+          "Computer graphics, virtual reality with Unreal and data structures at an animation academy.",
+      },
+      mentoring: {
+        title: "Project mentoring",
+        description:
+          "I mentor 4 InnovaTecNM teams. I led five projects to national stages and won a national 2nd place at ENEIT 2019.",
       },
       courses: {
         title: "Courses and workshops",
-        description: "\"Astro from scratch\" course and a web portfolio workshop at EDteam.",
+        description:
+          "I teach \"Astro from scratch\" and a web portfolio workshop with Astro at EDteam.",
+      },
+      games: {
+        title: "Video games",
+        description:
+          "Educational prototypes like Citadel of the Solar Souls, my thesis, and games with Unity, Unreal and Godot.",
+        btn: "See games",
       },
       projects: {
         title: "Projects",
-        description: "Games, educational platforms and websites I build and mentor.",
+        description: "Websites, educational platforms and AI experiments I build and mentor.",
         btn: "Explore",
       },
       blog: {
         title: "Blog",
         description: "Notes on development, education, AI and video games.",
         btn: "Read",
-      },
-      animation: {
-        title: "Learn by animating",
-        description:
-          "I teach at an animation academy: vector drawing, code and how to pitch your project.",
       },
     },
     signature: {
@@ -98,44 +111,54 @@ const en = {
       title: "Experience",
       card0: {
         title: "Instituto Tecnológico Superior de Teziutlán",
-        duration: "2018 - Present",
-        role: "Master's degree, research and outreach",
+        duration: "August 2026 - Present",
+        role: "Teacher, animation academy",
         funciones: [
-          "Master's degree in Computer Systems with a specialization in Artificial Intelligence",
-          "Thesis about an educational CSS video game with AI-assisted code evaluation",
-          "Participation in academic events, conferences, and scientific colloquia",
-          "Online and in-person course development",
+          "I teach data structures, computer graphics and virtual reality with Unreal",
+          "I mentor 4 InnovaTecNM teams, including Pictia, a pictogram app for children with verbal disabilities",
+          "I support animation students with public speaking and project pitches",
+          "My 3rd-semester students showed their games with an animated trailer and my 7th-semester students built four VR games",
         ],
       },
       card1: {
-        title: "YGU COMUNICAXION",
-        duration: "September 2022 - Present",
-        role: "Software Development Area Director",
+        title: "Master's in Computer Systems",
+        duration: "2024 - 2026",
+        role: "AI specialization (degree in process)",
         funciones: [
-          "Direction, creation, maintenance, and delivery of client websites",
-          "More than 25 websites built or maintained for startups, tourism, and NGOs",
-          "Technical SEO, performance, and web structure implementation",
-          "Coordination of people, delivery timelines, and technical decisions",
+          "SECIHTI scholarship holder at the Instituto Tecnológico Superior de Teziutlán",
+          "Thesis: Citadel of the Solar Souls, a game to learn CSS with an AI assistant",
+          "Tested with 50 students: their CSS score rose from 5.84 to 8.12 and usability reached 81.4 on the SUS scale",
+          "Presented the thesis at CIIDTec 2025 and 2026",
         ],
       },
       card2: {
-        title: "AppDeux",
-        duration: "2025 - Present",
-        role: "Founder and technical lead",
+        title: "YGU COMUNICAXION",
+        duration: "2022 - 2026",
+        role: "Software Development Area Director",
         funciones: [
-          "Small venture focused on websites for local microbusinesses",
-          "Project management, collaborators, and client communication",
-          "Frontend development, interface design, and web delivery",
+          "I started as a developer and ended up leading the area, until the company closed",
+          "More than 25 websites for startups, tourism and NGOs",
+          "Migrated the stack from Gatsby to Astro for better SEO, better metrics and simpler development",
+          "Team coordination, delivery timelines, technical SEO and performance",
         ],
       },
       card3: {
         title: "EDteam",
         duration: "2024 - Present",
-        role: "Lead Astro instructor",
+        role: "Astro instructor",
         funciones: [
-          "Lead instructor of Astro desde cero",
-          "Lead instructor of Tu primer portafolio web profesional con Astro",
-          "Educational content design for practical frontend learning",
+          "Course \"Astro from scratch\" (December 2024)",
+          "Workshop \"Your first professional web portfolio with Astro\" (May 2025)",
+          "Hands-on learning paths for web development students",
+        ],
+      },
+      card4: {
+        title: "AppDeux",
+        duration: "2025 - Present",
+        role: "Co-founder",
+        funciones: [
+          "Software and game studio under construction, with two partners",
+          "First own product: Noche de Ánimas, a card game based on Mexican folklore spirits",
         ],
       },
     },
@@ -147,11 +170,12 @@ const en = {
       title: "About me",
       bio: [
         { title: "Name", description: "Jonathan Alexis Bello López" },
-        { title: "Profile", description: "Fullstack Developer focused on Frontend" },
-        { title: "Experience", description: "4 years building websites, web products, and educational experiences" },
-        { title: "Education", description: "Master's degree in Computer Systems with an AI specialization" },
-        { title: "Focus", description: "Web development, education, technical SEO, project management, and applied AI" },
-        { title: "Values", description: "Clarity, commitment, leadership, continuous learning, scientific thinking, and creativity" },
+        { title: "Profile", description: "Teacher, project mentor and software developer" },
+        { title: "Experience", description: "Building software and websites since 2022; teaching at an animation academy since 2026" },
+        { title: "Education", description: "Master's in Computer Systems with an AI specialization (degree in process)" },
+        { title: "Focus", description: "Astro and web development, video games (Unity, Unreal, Godot), public speaking and contest mentoring" },
+        { title: "Values", description: "Freedom to fail, critical thinking, learning through projects of your own and asking why" },
+        { title: "Identity", description: "I believe play is the natural way to learn, so my classes and projects feel like a game." },
       ],
       titleStack: "Main stack",
       quoteFallback: "Good ideas become results when they are built with consistency.",
@@ -204,13 +228,13 @@ const en = {
   about: {
     title: "About me",
     description:
-      "I am a Fullstack Developer focused on Frontend. I work across web development, education, technical leadership, and applied AI, with a logical way of understanding systems and a gamer identity that also shapes how I design experiences.",
+      "I am a teacher, project mentor and software developer. I teach at an animation academy, mentor contest teams and build websites and video games. I believe you learn more from projects of your own than from orders.",
     cardCharacter: {
       header: {
         name: "Jonathan Bello",
-        class: "Class: Fullstack Frontend",
-        level: "Level 4 years | Region: Mexico",
-        description: `"I combine web development, teaching, technical leadership, and applied AI to build clear, useful experiences."`,
+        class: "Class: Teacher and developer",
+        level: "Region: Puebla, Mexico",
+        description: `"You bring the idea, I help you take it far."`,
       },
       mainStats: {
         language: "Main language",
@@ -219,13 +243,13 @@ const en = {
         arm: "Specialty",
         languageValue: "JavaScript / Go",
         frameworkValue: "Astro.js",
-        skillValue: "Education + AI",
-        armValue: "Scientific thinking",
+        skillValue: "Public speaking + AI",
+        armValue: "Project mentoring",
       },
     },
     stats: {
       dev: "Web Development",
-      charisma: "Communication",
+      charisma: "Public speaking",
       logic: "Logic",
       english: "Learning",
       luck: "Creativity",
@@ -233,29 +257,30 @@ const en = {
     myHistory: {
       title: "My story",
       description:
-        "I started building interfaces and websites for real clients. Over time, I moved from execution to leading deliveries, coordinating people, and making technical decisions.",
+        "I started building interfaces and websites for real clients, then moved on to lead the software area of a web studio. Today my work is about helping others take their ideas far: I teach at an animation academy, mentor contest projects, give courses and workshops, and keep building software and video games.",
     },
     myExperience: {
       title: "Current experience",
       description: `<ul>
-          <li>4 years of professional web development experience.</li>
-          <li>Software Development Area Director at YGU COMUNICAXION since September 2022.</li>
-          <li>Lead instructor of two Astro courses at EDteam.</li>
-          <li>Founder and technical lead of AppDeux.</li>
-          <li>Author of a thesis about educational games, CSS, and artificial intelligence.</li>
+          <li>Teacher at the Instituto Tecnológico Superior de Teziutlán since August 2026, in the animation academy.</li>
+          <li>Master's in Computer Systems with an AI specialization (degree in process).</li>
+          <li>Software Development Area Director at a web studio from 2022 to 2026.</li>
+          <li>Astro instructor at EDteam: one course and one workshop.</li>
+          <li>Co-founder of AppDeux, a studio under construction.</li>
+          <li>National 2nd place at ENEIT 2019 and five projects led to national stages.</li>
         </ul>
         `,
     },
     myVision: {
       title: "Vision",
       description:
-        "I want to build technology that is useful, understandable, and well designed. I am especially interested in the intersection between web development, education, and artificial intelligence.",
+        "I want to be the teacher someone once needed: one who trusts, lets you fail and helps your ideas go far. I'm interested in joining education, video games and AI, using AI as a tool and not as a shortcut.",
     },
   },
   contact: {
     title: "Contact",
     description:
-      "I am available for professional opportunities, collaborations, and freelance projects where I can contribute frontend, web development, technical SEO, education, or applied AI.",
+      "If you have an idea, a project or a team that wants to go further, write to me. I take on project mentoring, courses, workshops, talks and software collaborations, with limited availability because of my teaching load.",
     form: {
       title: "Send me a message",
       name: "Name",
@@ -266,12 +291,12 @@ const en = {
       success:
         "Thanks. Your message was sent successfully.",
       error:
-        "The form could not be sent. Email me directly at contacto@jonatan.com.",
+        "The form could not be sent. Email me directly at jonathan.bellofg@gmail.com.",
     },
     infoContact: {
       title: "Contact information",
       emailTitle: "Email",
-      emailValue: "contacto@jonatan.com",
+      emailValue: "jonathan.bellofg@gmail.com",
       locationTitle: "Location",
       locationValue: "Mexico",
     },

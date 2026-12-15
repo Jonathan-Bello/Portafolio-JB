@@ -20,12 +20,13 @@ const es = {
       button: "Ver proyectos",
     },
     hero: {
-      eyebrow: "Docente · Mentor de proyectos · Puebla, México",
+      roles: ["Docente", "Mentor de proyectos", "Desarrollador de software"],
+      location: "Puebla, México",
       line1: "Tú pon la idea,",
       line2: "yo te ayudo a llevarla",
       accent: "lejos.",
       subtitle:
-        "Soy docente y mentor de proyectos de software, videojuegos e inteligencia artificial. Te acompaño desde tu idea hasta concursos, clase o el mundo real.",
+        "Doy clase de graficación y realidad virtual, asesoro equipos de concursos y construyo sitios, videojuegos y herramientas con IA.",
       primary: "Ver proyectos",
       secondary: "Hablemos",
       scroll: "Sigue la ruta",
@@ -33,29 +34,41 @@ const es = {
     stops: {
       title: "Elige tu parada",
       subtitle: "Un mapa para llegar más lejos con tu idea.",
-      contests: {
-        title: "Concursos",
+      dev: {
+        title: "Desarrollo de software",
         description:
-          "Cinco proyectos llevados a etapa nacional como líder y un segundo lugar nacional en ENEIT 2019.",
+          "Sitios y productos web con Astro, Tailwind y React. Dirigí el área de desarrollo de un estudio web y construí más de 25 sitios para clientes.",
+      },
+      teaching: {
+        title: "Docencia",
+        description:
+          "Graficación, realidad virtual con Unreal y estructura de datos en una academia de animación.",
+      },
+      mentoring: {
+        title: "Mentoría de proyectos",
+        description:
+          "Asesoro 4 equipos de InnovaTecNM. Llevé cinco proyectos a etapas nacionales y gané un 2.º lugar nacional en ENEIT 2019.",
       },
       courses: {
         title: "Cursos y talleres",
-        description: "Curso «Astro desde cero» y taller de portafolio web en EDteam.",
+        description:
+          "Imparto «Astro desde cero» y un taller de portafolio web con Astro en EDteam.",
+      },
+      games: {
+        title: "Videojuegos",
+        description:
+          "Prototipos educativos como Citadel of the Solar Souls, mi tesis, y juegos con Unity, Unreal y Godot.",
+        btn: "Ver juegos",
       },
       projects: {
         title: "Proyectos",
-        description: "Juegos, plataformas educativas y sitios que construyo y asesoro.",
+        description: "Sitios, plataformas educativas y experimentos con IA que construyo y asesoro.",
         btn: "Explorar",
       },
       blog: {
         title: "Blog",
         description: "Notas sobre desarrollo, educación, IA y videojuegos.",
         btn: "Leer",
-      },
-      animation: {
-        title: "Aprende animando",
-        description:
-          "Doy clase en una academia de animación: dibujo vectorial, código y cómo presentar tu proyecto.",
       },
     },
     signature: {
@@ -98,48 +111,54 @@ const es = {
       title: "Experiencia",
       card0: {
         title: "Instituto Tecnológico Superior de Teziutlán",
-        duration: "2018 - Presente",
-        role: "Maestría, investigación y divulgación",
+        duration: "Agosto 2026 - Presente",
+        role: "Docente, academia de animación",
         funciones: [
-          "Maestría en Sistemas Computacionales con especialidad en Inteligencia Artificial",
-          "Tesis sobre un videojuego educativo de CSS con evaluación mediante IA",
-          "Participación en congresos, eventos académicos y coloquios científicos",
-          "Propuestas de registro ante Indautor y desarrollo de cursos en línea y presenciales",
-          "Liderazgo de proyectos académicos vinculados con educación, videojuegos y tecnología",
+          "Imparto estructura de datos, graficación por computadora y realidad virtual con Unreal",
+          "Asesoro 4 equipos de InnovaTecNM, entre ellos Pictia, una app de pictogramas para niños con discapacidad verbal",
+          "Apoyo a los alumnos de animación en oratoria y en la presentación de sus proyectos",
+          "Mis alumnos de 3.er semestre presentaron sus juegos con tráiler animado y los de 7.º construyeron cuatro juegos de realidad virtual",
         ],
       },
       card1: {
-        title: "YGU COMUNICAXION",
-        duration: "Septiembre 2022 - Presente",
-        role: "Director del área de desarrollo de software",
+        title: "Maestría en Sistemas Computacionales",
+        duration: "2024 - 2026",
+        role: "Especialidad en IA (título en trámite)",
         funciones: [
-          "Dirección, creación, mantenimiento y entrega de sitios web para clientes",
-          "Más de 25 sitios desarrollados o mantenidos para emprendimientos, turismo y ONGs",
-          "Implementación de SEO técnico, performance y estructura web",
-          "Coordinación de personas, tiempos de entrega y decisiones técnicas",
-          "Estandarización de proyectos web con Astro, Gatsby, Next.js y WordPress",
+          "Becario SECIHTI en el Instituto Tecnológico Superior de Teziutlán",
+          "Tesis: Citadel of the Solar Souls, un videojuego para aprender CSS con asistente de IA",
+          "Evaluación con 50 estudiantes: su calificación de CSS pasó de 5.84 a 8.12 y la usabilidad llegó a 81.4 en la escala SUS",
+          "Presenté la tesis en CIIDTec 2025 y 2026",
         ],
       },
       card2: {
-        title: "AppDeux",
-        duration: "2025 - Presente",
-        role: "Fundador y líder técnico",
+        title: "YGU COMUNICAXION",
+        duration: "2022 - 2026",
+        role: "Director del área de desarrollo de software",
         funciones: [
-          "Emprendimiento enfocado en páginas web para microempresas locales",
-          "Gestión de proyectos, colaboradores y comunicación con clientes",
-          "Diseño de interfaces, desarrollo frontend y entregas web",
-          "Levantamiento de requisitos y definición de soluciones digitales accesibles",
+          "Empecé como desarrollador y terminé dirigiendo el área, hasta el cierre de la empresa",
+          "Más de 25 sitios para emprendimientos, turismo y ONGs",
+          "Migré el stack de Gatsby a Astro por mejor SEO, mejores métricas y desarrollo más sencillo",
+          "Coordinación del equipo, tiempos de entrega, SEO técnico y rendimiento",
         ],
       },
       card3: {
         title: "EDteam",
         duration: "2024 - Presente",
-        role: "Docente principal de Astro",
+        role: "Instructor de Astro",
         funciones: [
-          "Docente principal del curso Astro desde cero",
-          "Docente principal del taller Tu primer portafolio web profesional con Astro",
-          "Diseño de contenido educativo para explicar conceptos web de forma práctica",
-          "Experiencia creando rutas de aprendizaje para estudiantes de desarrollo frontend",
+          "Curso «Astro desde cero» (diciembre 2024)",
+          "Taller «Tu primer portafolio web profesional con Astro» (mayo 2025)",
+          "Rutas de aprendizaje prácticas para estudiantes de desarrollo web",
+        ],
+      },
+      card4: {
+        title: "AppDeux",
+        duration: "2025 - Presente",
+        role: "Cofundador",
+        funciones: [
+          "Estudio de software y videojuegos en construcción, junto con dos socios",
+          "Primer producto propio: Noche de Ánimas, un juego de cartas basado en las ánimas del folclore mexicano",
         ],
       },
     },
@@ -150,38 +169,13 @@ const es = {
     about: {
       title: "Sobre mi",
       bio: [
-        {
-          title: "Nombre",
-          description: "Jonathan Alexis Bello López",
-        },
-        {
-          title: "Perfil",
-          description: "Fullstack Developer con preferencia Frontend",
-        },
-        {
-          title: "Experiencia",
-          description: "4 años creando sitios, productos web y experiencias educativas",
-        },
-        {
-          title: "Formación",
-          description:
-            "Maestría en Sistemas Computacionales con especialidad en Inteligencia Artificial",
-        },
-        {
-          title: "Especialidad",
-          description:
-            "Desarrollo web, educación, SEO técnico, gestión de proyectos e IA aplicada",
-        },
-        {
-          title: "Valores",
-          description:
-            "Claridad, compromiso, liderazgo, aprendizaje continuo, pensamiento científico y creatividad",
-        },
-        {
-          title: "Identidad",
-          description:
-            "Me gusta pensar los proyectos como sistemas: reglas, estadísticas, retos y decisiones claras.",
-        },
+        { title: "Nombre", description: "Jonathan Alexis Bello López" },
+        { title: "Perfil", description: "Docente, mentor de proyectos y desarrollador de software" },
+        { title: "Experiencia", description: "Desde 2022 creo software y sitios web; desde 2026 doy clase en una academia de animación" },
+        { title: "Formación", description: "Maestro en Sistemas Computacionales con especialidad en IA (título en trámite)" },
+        { title: "Especialidad", description: "Astro y desarrollo web, videojuegos (Unity, Unreal, Godot), oratoria y mentoría para concursos" },
+        { title: "Valores", description: "Libertad para equivocarse, pensamiento crítico, aprender con proyectos propios y exigir el porqué" },
+        { title: "Identidad", description: "Creo que jugar es la forma natural de aprender, por eso mis clases y mis proyectos se parecen a un juego." },
       ],
       titleStack: "Stack principal",
       quoteFallback: "Cargando...",
@@ -235,13 +229,13 @@ const es = {
   about: {
     title: "Sobre mi",
     description:
-      "Soy desarrollador Fullstack con preferencia Frontend. Trabajo entre desarrollo web, educación, gestión técnica e inteligencia artificial aplicada, con una forma muy lógica de entender los sistemas y una identidad gamer que también forma parte de cómo diseño experiencias.",
+      "Soy docente, mentor de proyectos y desarrollador de software. Doy clase en una academia de animación, asesoro equipos de concursos y construyo sitios web y videojuegos. Creo que se aprende más con proyectos propios que con órdenes.",
     cardCharacter: {
       header: {
         name: "Jonathan Bello",
-        class: "Clase: Fullstack Frontend",
-        level: "Nivel 4 años | Región: México",
-        description: `"Combino desarrollo web, docencia, liderazgo técnico e IA aplicada para construir experiencias claras, útiles y con propósito."`,
+        class: "Clase: Maestro y desarrollador",
+        level: "Región: Puebla, México",
+        description: `"Tú pon la idea, yo te ayudo a llevarla lejos."`,
       },
       mainStats: {
         language: "Lenguaje principal",
@@ -250,13 +244,13 @@ const es = {
         arm: "Especialidad",
         languageValue: "JavaScript / Go",
         frameworkValue: "Astro.js",
-        skillValue: "Educación + IA",
-        armValue: "Pensamiento científico",
+        skillValue: "Oratoria + IA",
+        armValue: "Mentoría de proyectos",
       },
     },
     stats: {
       dev: "Desarrollo Web",
-      charisma: "Comunicación",
+      charisma: "Oratoria",
       logic: "Lógica",
       english: "Aprendizaje",
       luck: "Creatividad",
@@ -264,29 +258,30 @@ const es = {
     myHistory: {
       title: "Mi historia",
       description:
-        "Empecé en el desarrollo web construyendo interfaces y sitios para clientes reales. Con el tiempo pasé de ejecutar tareas a liderar entregas, coordinar personas y tomar decisiones técnicas. Hoy mi trabajo se mueve entre frontend, SEO técnico, educación, videojuegos e inteligencia artificial aplicada.",
+        "Empecé construyendo interfaces y sitios para clientes reales, y de ahí pasé a dirigir el área de software de un estudio web. Hoy mi trabajo gira en torno a ayudar a otros a llevar sus ideas lejos: doy clase en una academia de animación, asesoro proyectos de concursos, imparto cursos y talleres, y sigo construyendo software y videojuegos.",
     },
     myExperience: {
       title: "Experiencia actual",
       description: `<ul>
-          <li>4 años de experiencia profesional en desarrollo web.</li>
-          <li>Director del área de desarrollo de software en YGU COMUNICAXION desde septiembre de 2022.</li>
-          <li>Docente principal de dos cursos de Astro en EDteam.</li>
-          <li>Líder de AppDeux, emprendimiento web para microempresas locales.</li>
-          <li>Autor de una tesis sobre videojuegos educativos, CSS e inteligencia artificial.</li>
+          <li>Docente en el Instituto Tecnológico Superior de Teziutlán desde agosto de 2026, en la academia de animación.</li>
+          <li>Maestro en Sistemas Computacionales con especialidad en IA (título en trámite).</li>
+          <li>Director del área de desarrollo de software de un estudio web de 2022 a 2026.</li>
+          <li>Instructor de Astro en EDteam: un curso y un taller.</li>
+          <li>Cofundador de AppDeux, un estudio en construcción.</li>
+          <li>Segundo lugar nacional en ENEIT 2019 y cinco proyectos llevados a etapas nacionales.</li>
         </ul>
         `,
     },
     myVision: {
       title: "Visión",
       description:
-        "Quiero construir tecnología que sea útil, entendible y bien diseñada. Me interesa especialmente la unión entre desarrollo web, educación e inteligencia artificial: herramientas que no sustituyan el razonamiento, sino que ayuden a aprender mejor.",
+        "Quiero ser el maestro que alguien necesitó: uno que confía, deja equivocarse y ayuda a llevar las ideas lejos. Me interesa unir educación, videojuegos e IA, usando la IA como herramienta y no como atajo.",
     },
   },
   contact: {
     title: "Contacto",
     description:
-      "Estoy disponible para oportunidades profesionales, colaboraciones y proyectos freelance donde pueda aportar frontend, desarrollo web, SEO técnico, educación o IA aplicada.",
+      "Si tienes una idea, un proyecto o un equipo que quiere llegar más lejos, escríbeme. Atiendo asesorías de proyectos, cursos, talleres, pláticas y colaboraciones de software, con disponibilidad limitada por mi carga docente.",
     form: {
       title: "Envíame un mensaje",
       name: "Nombre",
@@ -297,12 +292,12 @@ const es = {
       success:
         "Gracias. Tu mensaje fue enviado correctamente.",
       error:
-        "No se pudo enviar el formulario. Escríbeme directamente a contacto@jonatan.com.",
+        "No se pudo enviar el formulario. Escríbeme directamente a jonathan.bellofg@gmail.com.",
     },
     infoContact: {
       title: "Información de contacto",
       emailTitle: "Email",
-      emailValue: "contacto@jonatan.com",
+      emailValue: "jonathan.bellofg@gmail.com",
       locationTitle: "Ubicación",
       locationValue: "México",
     },

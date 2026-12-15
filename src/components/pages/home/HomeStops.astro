@@ -11,6 +11,25 @@ const translatePath = useTranslatedPath(lang);
 const card =
   "rise group relative flex flex-col gap-3 overflow-hidden rounded-[2rem] p-6 sm:p-8 transition duration-300";
 const link = `${card} hover:-translate-y-1 hover:shadow-xl`;
+const soft = "bg-neutral-100 dark:bg-neutral-900";
+const title = "font-title text-xl font-semibold lg:text-2xl";
+const text = "font-text text-sm text-neutral-600 lg:text-base dark:text-neutral-300";
+const more =
+  "mt-auto inline-flex items-center gap-1 font-text text-sm font-semibold text-primary-700 dark:text-primary-400";
+const arrow =
+  "size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5";
+
+// Puntos del arco de la pelota (curva de Bézier cuadrática) para los fantasmas "onion skin"
+const P0 = [20, 150];
+const P1 = [120, -10];
+const P2 = [220, 150];
+const ghosts = [0, 0.2, 0.4, 0.6, 0.8, 1].map((s) => {
+  const u = 1 - s;
+  return {
+    x: u * u * P0[0] + 2 * u * s * P1[0] + s * s * P2[0],
+    y: u * u * P0[1] + 2 * u * s * P1[1] + s * s * P2[1],
+  };
+});
 ---
 
 <section class="container px-4 py-16 sm:py-20 lg:px-0 lg:py-28">
@@ -24,75 +43,172 @@ const link = `${card} hover:-translate-y-1 hover:shadow-xl`;
   </div>
 
   <RevealOnView class="block">
-    <div class="grid auto-rows-[minmax(14rem,auto)] gap-4 md:grid-cols-6 lg:gap-5">
-      <!-- Concursos: la parada grande -->
+    <div class="grid auto-rows-[minmax(13rem,auto)] gap-4 md:grid-cols-6 lg:gap-5">
+      <!-- Desarrollo de software -->
       <div
-        class:list={[card, "bg-primary-700 text-white md:col-span-4 md:row-span-1"]}
+        class:list={[card, "bg-primary-700 text-white md:col-span-4"]}
         style="--delay:0s"
       >
-        <Medal tone="gold" />
-        <h3 class="font-title text-2xl font-semibold lg:text-3xl">
-          {t("home.stops.contests.title")}
-        </h3>
-        <p class="max-w-md font-text text-base text-primary-50 lg:text-lg">
-          {t("home.stops.contests.description")}
+        <svg viewBox="0 0 96 56" class="h-14 w-24" fill="none" aria-hidden="true" stroke="#fff">
+          <path class="draw" pathLength="1" d="M26 10 L8 28 L26 46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+          ></path>
+          <path class="draw" pathLength="1" d="M70 10 L88 28 L70 46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="--delay:0.3s"
+          ></path>
+          <path class="draw" pathLength="1" d="M54 6 L42 50" stroke-width="5" stroke-linecap="round" style="--delay:0.6s"
+          ></path>
+        </svg>
+        <h3 class="font-title text-2xl font-semibold lg:text-3xl">{t("home.stops.dev.title")}</h3>
+        <p class="max-w-lg font-text text-base text-primary-50 lg:text-lg">
+          {t("home.stops.dev.description")}
         </p>
       </div>
 
-      <!-- Aprende animando: pelota con squash & stretch -->
+      <!-- Docencia: escena de animación con arco, onion skin y línea de tiempo -->
       <div
-        class:list={[card, "bg-neutral-950 text-neutral-50 md:col-span-2 dark:bg-neutral-900"]}
+        class:list={[card, "bg-neutral-950 text-neutral-50 md:col-span-2 md:row-span-2 dark:bg-neutral-900"]}
         style="--delay:0.1s"
       >
-        <svg viewBox="0 0 120 100" class="h-24 w-full" fill="none" aria-hidden="true">
-          <ellipse class="ball-shadow" cx="60" cy="90" rx="22" ry="4" fill="#000" opacity="0.5"></ellipse>
-          <circle class="ball" cx="60" cy="76" r="12" fill="#fd3836"></circle>
+        <svg viewBox="0 0 240 200" class="w-full" fill="none" aria-hidden="true">
+          <path
+            class="draw"
+            pathLength="1"
+            d="M20 150 Q 120 -10 220 150"
+            stroke="#fd3836"
+            stroke-width="2"
+            stroke-linecap="round"
+            style="--dur:1.6s"></path>
+          {
+            ghosts.map((g, i) => (
+              <circle
+                class="pop"
+                cx={g.x}
+                cy={g.y}
+                r="9"
+                fill="#fd3836"
+                opacity={0.12 + i * 0.06}
+                style={`--delay:${0.2 + i * 0.2}s`}
+              />
+            ))
+          }
+          <ellipse cx="120" cy="168" rx="90" ry="4" fill="#000" opacity="0.35"></ellipse>
+          <circle class="ball-motion" r="11" fill="#fd3836">
+            <animateMotion
+              dur="2.6s"
+              repeatCount="indefinite"
+              path="M20 150 Q 120 -10 220 150"
+              keyPoints="0;1;0"
+              keyTimes="0;0.5;1"
+              calcMode="spline"
+              keySplines="0.45 0 0.55 1;0.45 0 0.55 1"></animateMotion>
+          </circle>
+
+          <!-- Línea de tiempo con fotogramas clave -->
+          <line x1="20" y1="188" x2="220" y2="188" stroke="#454545" stroke-width="2" stroke-linecap="round"
+          ></line>
+          {
+            ghosts.map((g, i) => (
+              <rect
+                x={20 + i * 40 - 3.5}
+                y="184.5"
+                width="7"
+                height="7"
+                rx="1"
+                transform={`rotate(45 ${20 + i * 40} 188)`}
+                fill="#fafafa"
+              />
+            ))
+          }
+          <g class="playhead">
+            <line x1="20" y1="178" x2="20" y2="198" stroke="#fd3836" stroke-width="2" stroke-linecap="round"
+            ></line>
+          </g>
         </svg>
-        <h3 class="font-title text-xl font-semibold">{t("home.stops.animation.title")}</h3>
-        <p class="font-text text-sm text-neutral-300">{t("home.stops.animation.description")}</p>
-      </div>
-
-      <div
-        class:list={[card, "bg-neutral-100 md:col-span-2 dark:bg-neutral-900"]}
-        style="--delay:0.2s"
-      >
-        <h3 class="font-title text-xl font-semibold">{t("home.stops.courses.title")}</h3>
-        <p class="font-text text-sm text-neutral-600 dark:text-neutral-300">
-          {t("home.stops.courses.description")}
+        <h3 class={title}>{t("home.stops.teaching.title")}</h3>
+        <p class="font-text text-sm text-neutral-300 lg:text-base">
+          {t("home.stops.teaching.description")}
         </p>
       </div>
 
+      <!-- Mentoría -->
+      <div class:list={[card, soft, "md:col-span-2"]} style="--delay:0.2s">
+        <Medal tone="gold" />
+        <h3 class={title}>{t("home.stops.mentoring.title")}</h3>
+        <p class={text}>{t("home.stops.mentoring.description")}</p>
+      </div>
+
+      <!-- Cursos y talleres: pantalla con reproductor -->
+      <div class:list={[card, soft, "md:col-span-2"]} style="--delay:0.3s">
+        <svg viewBox="0 0 64 64" class="size-16" fill="none" aria-hidden="true">
+          <rect class="draw" pathLength="1" x="6" y="12" width="52" height="34" rx="8" stroke="#fd3836" stroke-width="3"
+          ></rect>
+          <path class="pop" d="M28 21 L40 29 L28 37 Z" fill="#fd3836" style="--delay:0.7s"></path>
+          <path d="M20 54 H44" stroke="#fd3836" stroke-width="3" stroke-linecap="round" opacity="0.4"
+          ></path>
+          <rect class="progress-fill" x="12" y="41" width="40" height="2.5" rx="1.25" fill="#fd3836"
+          ></rect>
+        </svg>
+        <h3 class={title}>{t("home.stops.courses.title")}</h3>
+        <p class={text}>{t("home.stops.courses.description")}</p>
+      </div>
+
+      <!-- Videojuegos: control con botones que pulsan -->
       <a
-        href={translatePath("/projects")}
-        class:list={[link, "bg-neutral-100 md:col-span-2 dark:bg-neutral-900"]}
-        style="--delay:0.3s"
+        href={translatePath("/projects/category/games")}
+        class:list={[link, soft, "md:col-span-2"]}
+        style="--delay:0.4s"
       >
-        <h3 class="font-title text-xl font-semibold">{t("home.stops.projects.title")}</h3>
-        <p class="font-text text-sm text-neutral-600 dark:text-neutral-300">
-          {t("home.stops.projects.description")}
-        </p>
-        <span
-          class="mt-auto inline-flex items-center gap-1 font-text text-sm font-semibold text-primary-700 dark:text-primary-400"
-        >
-          {t("home.stops.projects.btn")}
-          <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <svg viewBox="0 0 64 64" class="size-16" fill="none" aria-hidden="true">
+          <path
+            class="draw"
+            pathLength="1"
+            d="M18 18 H46 C 56 18 60 30 58 42 C 57 48 50 50 46 44 L 42 38 H22 L18 44 C14 50 7 48 6 42 C4 30 8 18 18 18 Z"
+            stroke="#fd3836"
+            stroke-width="3"
+            stroke-linejoin="round"></path>
+          <path d="M20 25 V33 M16 29 H24" stroke="#fd3836" stroke-width="3" stroke-linecap="round"></path>
+          <circle class="pulse-soft" cx="43" cy="26" r="2.6" fill="#fd3836"></circle>
+          <circle class="pulse-soft" cx="49" cy="31" r="2.6" fill="#fd3836" style="animation-delay:0.5s"
+          ></circle>
+        </svg>
+        <h3 class={title}>{t("home.stops.games.title")}</h3>
+        <p class={text}>{t("home.stops.games.description")}</p>
+        <span class={more}>
+          {t("home.stops.games.btn")}
+          <ArrowUpRightIcon className={arrow} />
         </span>
       </a>
 
-      <a
-        href={translatePath("/blog")}
-        class:list={[link, "bg-neutral-100 md:col-span-2 dark:bg-neutral-900"]}
-        style="--delay:0.4s"
-      >
-        <h3 class="font-title text-xl font-semibold">{t("home.stops.blog.title")}</h3>
-        <p class="font-text text-sm text-neutral-600 dark:text-neutral-300">
-          {t("home.stops.blog.description")}
-        </p>
-        <span
-          class="mt-auto inline-flex items-center gap-1 font-text text-sm font-semibold text-primary-700 dark:text-primary-400"
-        >
+      <!-- Proyectos: capas apiladas -->
+      <a href={translatePath("/projects")} class:list={[link, soft, "md:col-span-2"]} style="--delay:0.5s">
+        <svg viewBox="0 0 64 64" class="size-16" fill="none" aria-hidden="true">
+          <rect class="draw" pathLength="1" x="14" y="8" width="38" height="26" rx="7" stroke="#fd3836" stroke-width="3" opacity="0.4"
+          ></rect>
+          <rect class="draw" pathLength="1" x="10" y="16" width="38" height="26" rx="7" stroke="#fd3836" stroke-width="3" opacity="0.7" style="--delay:0.25s"
+          ></rect>
+          <rect class="draw" pathLength="1" x="6" y="24" width="38" height="26" rx="7" stroke="#fd3836" stroke-width="3" style="--delay:0.5s"
+          ></rect>
+        </svg>
+        <h3 class={title}>{t("home.stops.projects.title")}</h3>
+        <p class={text}>{t("home.stops.projects.description")}</p>
+        <span class={more}>
+          {t("home.stops.projects.btn")}
+          <ArrowUpRightIcon className={arrow} />
+        </span>
+      </a>
+
+      <!-- Blog: pluma que escribe -->
+      <a href={translatePath("/blog")} class:list={[link, soft, "md:col-span-2"]} style="--delay:0.6s">
+        <svg viewBox="0 0 64 64" class="size-16" fill="none" aria-hidden="true">
+          <path class="draw" pathLength="1" d="M8 52 C 18 46, 22 56, 32 50 S 46 52, 56 50" stroke="#fd3836" stroke-width="3" stroke-linecap="round" style="--delay:0.2s"
+          ></path>
+          <path class="draw" pathLength="1" d="M40 8 L52 20 L26 42 L14 42 L14 30 Z" stroke="#fd3836" stroke-width="3" stroke-linejoin="round"
+          ></path>
+        </svg>
+        <h3 class={title}>{t("home.stops.blog.title")}</h3>
+        <p class={text}>{t("home.stops.blog.description")}</p>
+        <span class={more}>
           {t("home.stops.blog.btn")}
-          <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRightIcon className={arrow} />
         </span>
       </a>
     </div>

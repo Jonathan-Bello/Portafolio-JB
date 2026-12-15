@@ -6,23 +6,23 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<section class="w-full px-3 lg:px-6">
+<section class="w-full px-3 xl:px-0">
   <RevealOnView
-    class="relative mx-auto block w-full max-w-[1400px] overflow-hidden rounded-[2rem] bg-primary-700 px-6 py-16 text-white sm:px-10 lg:rounded-[3rem] lg:px-16 lg:py-28"
+    class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-primary-700 px-6 py-16 text-white sm:px-10 lg:rounded-[3rem] lg:px-14 lg:py-24"
   >
     <p class="rise font-text text-sm font-medium tracking-widest text-primary-100 uppercase">
       {t("home.signature.eyebrow")}
     </p>
 
     <p
-      class="mt-6 max-w-5xl font-title text-[clamp(2.25rem,6vw,5rem)] leading-[1.05] font-semibold tracking-tight"
+      class="mt-6 max-w-5xl font-title text-[clamp(2.25rem,6vw,5rem)] leading-[1.2] font-semibold tracking-tight"
     >
       <span class="rise inline" style="--delay:0.1s">{t("home.signature.before")}</span>
       <span class="relative inline-block">
         <span class="rise inline-block" style="--delay:0.3s">{t("home.signature.accent")}</span>
         <!-- Círculo de corrección a mano, como un profe marcando el error -->
         <svg
-          class="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)]"
+          class="pointer-events-none absolute -inset-x-[9%] -inset-y-3 h-[calc(100%+1.5rem)] w-[118%]"
           viewBox="0 0 400 100"
           fill="none"
           preserveAspectRatio="none"
@@ -31,7 +31,7 @@ const t = useTranslations(lang);
           <path
             class="draw"
             pathLength="1"
-            d="M200 6 C 90 4, 8 24, 14 52 C 20 82, 150 96, 270 90 C 360 86, 396 62, 384 38 C 372 12, 290 4, 190 10"
+            d="M200 6 C 90 4, 6 24, 8 52 C 12 82, 150 96, 270 92 C 365 88, 396 64, 388 38 C 378 12, 290 4, 190 10"
             stroke="#ffffff"
             stroke-width="4"
             stroke-linecap="round"

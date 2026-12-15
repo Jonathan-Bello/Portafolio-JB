@@ -5,11 +5,23 @@ import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils"
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+
+const roles: string[] = t("home.hero.roles");
+
+// Brasas que suben desde la llama (x relativo, retraso, duración, deriva)
+const embers = [
+  { x: -14, delay: "3.1s", dur: "3.4s", dx: "-14px" },
+  { x: 6, delay: "3.6s", dur: "2.8s", dx: "10px" },
+  { x: 18, delay: "4.2s", dur: "3.8s", dx: "18px" },
+  { x: -4, delay: "4.8s", dur: "3s", dx: "-6px" },
+  { x: 12, delay: "5.3s", dur: "3.5s", dx: "-12px" },
+  { x: -20, delay: "5.9s", dur: "3.1s", dx: "8px" },
+];
 ---
 
-<section class="w-full px-3 pt-3 lg:px-6 lg:pt-6">
+<section class="w-full px-3 pt-3 lg:pt-6 xl:px-0">
   <RevealOnView
-    class="relative mx-auto block w-full max-w-[1400px] overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 lg:rounded-[3rem]"
+    class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 lg:rounded-[3rem]"
   >
     <!-- Resplandor de brasa, muy sutil -->
     <div
@@ -19,18 +31,30 @@ const translatePath = useTranslatedPath(lang);
     </div>
 
     <div
-      class="relative grid items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-16 lg:py-24"
+      class="relative grid items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:px-14 lg:py-20"
     >
       <div class="flex flex-col gap-7">
-        <p class="rise font-text text-sm font-medium tracking-wide text-neutral-300 sm:text-base">
-          {t("home.hero.eyebrow")}
-        </p>
+        <ul class="rise flex flex-wrap gap-2 font-text text-xs font-medium sm:text-sm">
+          {
+            roles.map((role) => (
+              <li class="rounded-full border border-neutral-700 px-3 py-1 text-neutral-200">
+                {role}
+              </li>
+            ))
+          }
+          <li class="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-neutral-400">
+            <span class="size-1.5 rounded-full bg-primary-500"></span>
+            {t("home.hero.location")}
+          </li>
+        </ul>
 
         <h1
-          class="font-title text-[clamp(2.5rem,6.2vw,4.75rem)] leading-[1.02] font-semibold tracking-tight"
+          class="font-title text-[clamp(2.5rem,5.6vw,4.75rem)] leading-[1.02] font-semibold tracking-tight"
         >
           <span class="rise block" style="--delay:0.1s">{t("home.hero.line1")}</span>
-          <span class="rise block text-neutral-300" style="--delay:0.25s">{t("home.hero.line2")}</span>
+          <span class="rise block text-neutral-300" style="--delay:0.25s"
+            >{t("home.hero.line2")}</span
+          >
           <span class="rise relative inline-block text-primary-500" style="--delay:0.4s">
             {t("home.hero.accent")}
             <!-- Subrayado a mano que se dibuja -->
@@ -79,6 +103,22 @@ const translatePath = useTranslatedPath(lang);
       <!-- Ruta: una línea que serpentea con paradas y termina en la llama -->
       <div class="mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
         <svg viewBox="0 0 440 460" fill="none" class="h-auto w-full">
+          <!-- Herramientas de animador flotando alrededor de la ruta -->
+          <g class="float-slow" opacity="0.35" style="animation-delay:-1s">
+            <circle cx="70" cy="120" r="16" stroke="#fafafa" stroke-width="2"></circle>
+          </g>
+          <g class="float-slow" opacity="0.35" style="animation-delay:-3s">
+            <path d="M370 250 l22 38 h-44 z" stroke="#fafafa" stroke-width="2" stroke-linejoin="round"
+            ></path>
+          </g>
+          <g class="spin-slow" opacity="0.3">
+            <rect x="48" y="330" width="26" height="26" rx="5" stroke="#fd3836" stroke-width="2"></rect>
+          </g>
+          <g class="float-slow" opacity="0.3" style="animation-delay:-4s">
+            <path d="M390 380 h24 M402 368 v24" stroke="#fafafa" stroke-width="2" stroke-linecap="round"
+            ></path>
+          </g>
+
           <path
             class="draw"
             pathLength="1"
@@ -93,18 +133,32 @@ const translatePath = useTranslatedPath(lang);
           <circle class="pop" cx="150" cy="160" r="11" fill="#fafafa" style="--delay:1.9s"></circle>
           <circle class="pop" cx="330" cy="100" r="11" fill="#fafafa" style="--delay:2.5s"></circle>
 
+          <!-- Brasas -->
+          {
+            embers.map((e) => (
+              <circle
+                class="ember"
+                cx={330 + e.x}
+                cy="64"
+                r="3"
+                fill="#ff6866"
+                style={`--delay:${e.delay}; --dur:${e.dur}; --dx:${e.dx}`}
+              />
+            ))
+          }
+
           <!-- Llama: la meta, y el elemento con el que jugabas de niño -->
           <g transform="translate(330 72)">
             <g class="pop" style="--delay:2.8s">
-            <g class="flame">
-              <path
-                d="M0 -46 C 16 -26 30 -12 30 8 A30 30 0 0 1 -30 8 C -30 -6 -20 -18 -10 -28 C -8 -14 -3 -9 0 -4 C 8 -18 5 -34 0 -46 Z"
-                fill="#fd3836"></path>
-              <path
-                class="flame-inner"
-                d="M0 -14 C 8 -4 14 2 14 12 A14 14 0 0 1 -14 12 C -14 4 -8 -2 0 -14 Z"
-                fill="#ffc7c6"></path>
-            </g>
+              <g class="flame">
+                <path
+                  d="M0 -46 C 16 -26 30 -12 30 8 A30 30 0 0 1 -30 8 C -30 -6 -20 -18 -10 -28 C -8 -14 -3 -9 0 -4 C 8 -18 5 -34 0 -46 Z"
+                  fill="#fd3836"></path>
+                <path
+                  class="flame-inner"
+                  d="M0 -14 C 8 -4 14 2 14 12 A14 14 0 0 1 -14 12 C -14 4 -8 -2 0 -14 Z"
+                  fill="#ffc7c6"></path>
+              </g>
             </g>
           </g>
         </svg>
