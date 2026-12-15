@@ -1,0 +1,100 @@
+---
+import Medal from "@components/ui/Medal.astro";
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const card =
+  "rise group relative flex flex-col gap-3 overflow-hidden rounded-[2rem] p-6 sm:p-8 transition duration-300";
+const link = `${card} hover:-translate-y-1 hover:shadow-xl`;
+---
+
+<section class="container px-4 py-16 sm:py-20 lg:px-0 lg:py-28">
+  <div class="mb-10 max-w-2xl lg:mb-14">
+    <h2 class="font-title text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+      {t("home.stops.title")}
+    </h2>
+    <p class="mt-3 font-text text-lg text-neutral-600 dark:text-neutral-300">
+      {t("home.stops.subtitle")}
+    </p>
+  </div>
+
+  <RevealOnView class="block">
+    <div class="grid auto-rows-[minmax(14rem,auto)] gap-4 md:grid-cols-6 lg:gap-5">
+      <!-- Concursos: la parada grande -->
+      <div
+        class:list={[card, "bg-primary-700 text-white md:col-span-4 md:row-span-1"]}
+        style="--delay:0s"
+      >
+        <Medal tone="gold" />
+        <h3 class="font-title text-2xl font-semibold lg:text-3xl">
+          {t("home.stops.contests.title")}
+        </h3>
+        <p class="max-w-md font-text text-base text-primary-50 lg:text-lg">
+          {t("home.stops.contests.description")}
+        </p>
+      </div>
+
+      <!-- Aprende animando: pelota con squash & stretch -->
+      <div
+        class:list={[card, "bg-neutral-950 text-neutral-50 md:col-span-2 dark:bg-neutral-900"]}
+        style="--delay:0.1s"
+      >
+        <svg viewBox="0 0 120 100" class="h-24 w-full" fill="none" aria-hidden="true">
+          <ellipse class="ball-shadow" cx="60" cy="90" rx="22" ry="4" fill="#000" opacity="0.5"></ellipse>
+          <circle class="ball" cx="60" cy="76" r="12" fill="#fd3836"></circle>
+        </svg>
+        <h3 class="font-title text-xl font-semibold">{t("home.stops.animation.title")}</h3>
+        <p class="font-text text-sm text-neutral-300">{t("home.stops.animation.description")}</p>
+      </div>
+
+      <div
+        class:list={[card, "bg-neutral-100 md:col-span-2 dark:bg-neutral-900"]}
+        style="--delay:0.2s"
+      >
+        <h3 class="font-title text-xl font-semibold">{t("home.stops.courses.title")}</h3>
+        <p class="font-text text-sm text-neutral-600 dark:text-neutral-300">
+          {t("home.stops.courses.description")}
+        </p>
+      </div>
+
+      <a
+        href={translatePath("/projects")}
+        class:list={[link, "bg-neutral-100 md:col-span-2 dark:bg-neutral-900"]}
+        style="--delay:0.3s"
+      >
+        <h3 class="font-title text-xl font-semibold">{t("home.stops.projects.title")}</h3>
+        <p class="font-text text-sm text-neutral-600 dark:text-neutral-300">
+          {t("home.stops.projects.description")}
+        </p>
+        <span
+          class="mt-auto inline-flex items-center gap-1 font-text text-sm font-semibold text-primary-700 dark:text-primary-400"
+        >
+          {t("home.stops.projects.btn")}
+          <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      </a>
+
+      <a
+        href={translatePath("/blog")}
+        class:list={[link, "bg-neutral-100 md:col-span-2 dark:bg-neutral-900"]}
+        style="--delay:0.4s"
+      >
+        <h3 class="font-title text-xl font-semibold">{t("home.stops.blog.title")}</h3>
+        <p class="font-text text-sm text-neutral-600 dark:text-neutral-300">
+          {t("home.stops.blog.description")}
+        </p>
+        <span
+          class="mt-auto inline-flex items-center gap-1 font-text text-sm font-semibold text-primary-700 dark:text-primary-400"
+        >
+          {t("home.stops.blog.btn")}
+          <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      </a>
+    </div>
+  </RevealOnView>
+</section>

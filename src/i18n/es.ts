@@ -19,6 +19,63 @@ const es = {
         "Desarrollo experiencias web modernas combinando frontend, educación, gestión técnica e inteligencia artificial aplicada.",
       button: "Ver proyectos",
     },
+    hero: {
+      eyebrow: "Docente · Mentor de proyectos · Puebla, México",
+      line1: "Tú pon la idea,",
+      line2: "yo te ayudo a llevarla",
+      accent: "lejos.",
+      subtitle:
+        "Soy docente y mentor de proyectos de software, videojuegos e inteligencia artificial. Te acompaño desde tu idea hasta concursos, clase o el mundo real.",
+      primary: "Ver proyectos",
+      secondary: "Hablemos",
+      scroll: "Sigue la ruta",
+    },
+    stops: {
+      title: "Elige tu parada",
+      subtitle: "Un mapa para llegar más lejos con tu idea.",
+      contests: {
+        title: "Concursos",
+        description:
+          "Cinco proyectos llevados a etapa nacional como líder y un segundo lugar nacional en ENEIT 2019.",
+      },
+      courses: {
+        title: "Cursos y talleres",
+        description: "Curso «Astro desde cero» y taller de portafolio web en EDteam.",
+      },
+      projects: {
+        title: "Proyectos",
+        description: "Juegos, plataformas educativas y sitios que construyo y asesoro.",
+        btn: "Explorar",
+      },
+      blog: {
+        title: "Blog",
+        description: "Notas sobre desarrollo, educación, IA y videojuegos.",
+        btn: "Leer",
+      },
+      animation: {
+        title: "Aprende animando",
+        description:
+          "Doy clase en una academia de animación: dibujo vectorial, código y cómo presentar tu proyecto.",
+      },
+    },
+    signature: {
+      eyebrow: "Mi regla en clase",
+      before: "Aquí es donde te tienes que",
+      accent: "equivocar.",
+      description:
+        "Con proyectos propios se aprende más que con órdenes. Equivocarte aquí sale barato, y es la mejor forma de llegar lejos.",
+    },
+    achievements: {
+      title: "Logros desbloqueados",
+      subtitle: "Concursos y reconocimientos de mi camino como estudiante y mentor.",
+      items: [
+        { year: "2018", title: "1.er lugar estatal", place: "Concurso Nacional de Prototipos", tone: "gold" },
+        { year: "2019", title: "2.º lugar nacional", place: "ENEIT, Zacatecas", tone: "silver" },
+        { year: "2020", title: "Mejor Empresa del Año", place: "JA Puebla", tone: "gold" },
+        { year: "2022", title: "Medalla de bronce", place: "Infomatrix México", tone: "bronze" },
+        { year: "2022 · 2025", title: "Etapas nacionales", place: "InnovaTecNM, Durango y Pachuca", tone: "red" },
+      ],
+    },
     hability: {
       title: "Lo que aporto",
       card1: {
@@ -153,8 +210,8 @@ const es = {
       az: "A-Z",
     },
     empty: {
-      title: "AÃºn no hay proyectos en esta categorÃ­a",
-      description: "Explora otra categorÃ­a o vuelve a ver todos los proyectos.",
+      title: "Aún no hay proyectos en esta categoría",
+      description: "Explora otra categoría o vuelve a ver todos los proyectos.",
     },
   },
   project: {

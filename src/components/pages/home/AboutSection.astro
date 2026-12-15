@@ -65,7 +65,7 @@ import ServerQuote from "@components/cards/ServerQuote.astro";
         }
 
         <li>
-          <ServerQuote server:defer>
+          <ServerQuote server:defer lang={lang}>
             <p class="min-h-24 line-clamp-4 leading-6" slot="fallback">
               {t("home.about.quoteFallback")}
             </p>

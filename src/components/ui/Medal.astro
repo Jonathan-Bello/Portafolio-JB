@@ -1,0 +1,51 @@
+---
+// Medalla SVG que se dibuja al entrar a vista (dentro de <RevealOnView>).
+interface Props {
+  tone?: "gold" | "silver" | "bronze" | "red";
+  delay?: string;
+}
+
+const { tone = "red", delay = "0s" } = Astro.props;
+
+const stroke = {
+  gold: "#f5c542",
+  silver: "#d1d1d1",
+  bronze: "#d9894a",
+  red: "#fd3836",
+}[tone];
+---
+
+<svg
+  viewBox="0 0 64 64"
+  fill="none"
+  class="size-16"
+  aria-hidden="true"
+  style={`--delay:${delay}`}
+>
+  <path
+    class="draw"
+    pathLength="1"
+    d="M22 4 L32 22 L42 4"
+    stroke={stroke}
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.55"></path>
+  <circle
+    class="draw"
+    pathLength="1"
+    cx="32"
+    cy="40"
+    r="19"
+    stroke={stroke}
+    stroke-width="3"
+    style="--dur:1.1s"></circle>
+  <path
+    class="draw"
+    pathLength="1"
+    d="M32 30 L35.5 37 L43 38 L37.5 43.5 L39 51 L32 47.2 L25 51 L26.5 43.5 L21 38 L28.5 37 Z"
+    stroke={stroke}
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    style="--dur:1.2s; --delay:0.5s"></path>
+</svg>

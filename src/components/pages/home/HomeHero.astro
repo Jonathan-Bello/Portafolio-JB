@@ -1,0 +1,117 @@
+---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<section class="w-full px-3 pt-3 lg:px-6 lg:pt-6">
+  <RevealOnView
+    class="relative mx-auto block w-full max-w-[1400px] overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 lg:rounded-[3rem]"
+  >
+    <!-- Resplandor de brasa, muy sutil -->
+    <div
+      class="pointer-events-none absolute -right-24 -bottom-32 size-[34rem] rounded-full bg-primary-600/25 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div
+      class="relative grid items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-16 lg:py-24"
+    >
+      <div class="flex flex-col gap-7">
+        <p class="rise font-text text-sm font-medium tracking-wide text-neutral-300 sm:text-base">
+          {t("home.hero.eyebrow")}
+        </p>
+
+        <h1
+          class="font-title text-[clamp(2.5rem,6.2vw,4.75rem)] leading-[1.02] font-semibold tracking-tight"
+        >
+          <span class="rise block" style="--delay:0.1s">{t("home.hero.line1")}</span>
+          <span class="rise block text-neutral-300" style="--delay:0.25s">{t("home.hero.line2")}</span>
+          <span class="rise relative inline-block text-primary-500" style="--delay:0.4s">
+            {t("home.hero.accent")}
+            <!-- Subrayado a mano que se dibuja -->
+            <svg
+              class="absolute -bottom-3 left-0 w-full"
+              viewBox="0 0 300 20"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                class="draw"
+                pathLength="1"
+                d="M4 12 C 60 2, 110 18, 160 9 S 250 4, 296 11"
+                stroke="#fd3836"
+                stroke-width="5"
+                stroke-linecap="round"
+                style="--delay:1s; --dur:0.9s"></path>
+            </svg>
+          </span>
+        </h1>
+
+        <p
+          class="rise max-w-xl font-text text-base text-neutral-300 sm:text-lg lg:text-xl"
+          style="--delay:0.6s"
+        >
+          {t("home.hero.subtitle")}
+        </p>
+
+        <div class="rise flex flex-wrap gap-3" style="--delay:0.75s">
+          <a
+            href={translatePath("/projects")}
+            class="inline-flex items-center rounded-full bg-primary-600 px-6 py-3 font-text text-base font-semibold text-white transition duration-200 hover:scale-105 hover:bg-primary-500"
+          >
+            {t("home.hero.primary")}
+          </a>
+          <a
+            href={translatePath("/contact")}
+            class="inline-flex items-center rounded-full border border-neutral-600 px-6 py-3 font-text text-base font-semibold text-neutral-50 transition duration-200 hover:border-neutral-300 hover:bg-white/5"
+          >
+            {t("home.hero.secondary")}
+          </a>
+        </div>
+      </div>
+
+      <!-- Ruta: una línea que serpentea con paradas y termina en la llama -->
+      <div class="mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
+        <svg viewBox="0 0 440 460" fill="none" class="h-auto w-full">
+          <path
+            class="draw"
+            pathLength="1"
+            d="M40 430 C 40 340, 200 360, 200 290 S 80 220, 150 160 S 330 170, 330 100"
+            stroke="#fd3836"
+            stroke-width="4"
+            stroke-linecap="round"
+            style="--dur:2.6s; --delay:0.4s"></path>
+
+          <circle class="pop" cx="40" cy="430" r="11" fill="#fafafa" style="--delay:0.4s"></circle>
+          <circle class="pop" cx="200" cy="290" r="11" fill="#fafafa" style="--delay:1.3s"></circle>
+          <circle class="pop" cx="150" cy="160" r="11" fill="#fafafa" style="--delay:1.9s"></circle>
+          <circle class="pop" cx="330" cy="100" r="11" fill="#fafafa" style="--delay:2.5s"></circle>
+
+          <!-- Llama: la meta, y el elemento con el que jugabas de niño -->
+          <g transform="translate(330 72)">
+            <g class="pop" style="--delay:2.8s">
+            <g class="flame">
+              <path
+                d="M0 -46 C 16 -26 30 -12 30 8 A30 30 0 0 1 -30 8 C -30 -6 -20 -18 -10 -28 C -8 -14 -3 -9 0 -4 C 8 -18 5 -34 0 -46 Z"
+                fill="#fd3836"></path>
+              <path
+                class="flame-inner"
+                d="M0 -14 C 8 -4 14 2 14 12 A14 14 0 0 1 -14 12 C -14 4 -8 -2 0 -14 Z"
+                fill="#ffc7c6"></path>
+            </g>
+            </g>
+          </g>
+        </svg>
+        <p class="mt-2 text-center font-text text-xs tracking-widest text-neutral-500 uppercase">
+          {t("home.hero.scroll")}
+        </p>
+      </div>
+    </div>
+  </RevealOnView>
+</section>

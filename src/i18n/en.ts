@@ -19,6 +19,63 @@ const en = {
         "I build modern web experiences combining frontend, education, technical leadership, and applied AI.",
       button: "View projects",
     },
+    hero: {
+      eyebrow: "Teacher · Project mentor · Puebla, Mexico",
+      line1: "You bring the idea,",
+      line2: "I help you take it",
+      accent: "far.",
+      subtitle:
+        "I'm a teacher and mentor for software, video game and AI projects. I walk with you from your idea to contests, class or the real world.",
+      primary: "View projects",
+      secondary: "Let's talk",
+      scroll: "Follow the route",
+    },
+    stops: {
+      title: "Pick your stop",
+      subtitle: "A map to take your idea further.",
+      contests: {
+        title: "Contests",
+        description:
+          "Five projects led to national stage and a national second place at ENEIT 2019.",
+      },
+      courses: {
+        title: "Courses and workshops",
+        description: "\"Astro from scratch\" course and a web portfolio workshop at EDteam.",
+      },
+      projects: {
+        title: "Projects",
+        description: "Games, educational platforms and websites I build and mentor.",
+        btn: "Explore",
+      },
+      blog: {
+        title: "Blog",
+        description: "Notes on development, education, AI and video games.",
+        btn: "Read",
+      },
+      animation: {
+        title: "Learn by animating",
+        description:
+          "I teach at an animation academy: vector drawing, code and how to pitch your project.",
+      },
+    },
+    signature: {
+      eyebrow: "My rule in class",
+      before: "This is the place where you have to",
+      accent: "make mistakes.",
+      description:
+        "You learn more from projects of your own than from orders. Failing here is cheap, and it's the best way to go far.",
+    },
+    achievements: {
+      title: "Achievements unlocked",
+      subtitle: "Contests and recognitions along my path as a student and mentor.",
+      items: [
+        { year: "2018", title: "1st place, state stage", place: "National Prototypes Contest", tone: "gold" },
+        { year: "2019", title: "2nd place, national", place: "ENEIT, Zacatecas", tone: "silver" },
+        { year: "2020", title: "Company of the Year", place: "JA Puebla", tone: "gold" },
+        { year: "2022", title: "Bronze medal", place: "Infomatrix Mexico", tone: "bronze" },
+        { year: "2022 · 2025", title: "National stages", place: "InnovaTecNM, Durango and Pachuca", tone: "red" },
+      ],
+    },
     hability: {
       title: "What I bring",
       card1: {

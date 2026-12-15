@@ -1,0 +1,47 @@
+---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="w-full px-3 lg:px-6">
+  <RevealOnView
+    class="relative mx-auto block w-full max-w-[1400px] overflow-hidden rounded-[2rem] bg-primary-700 px-6 py-16 text-white sm:px-10 lg:rounded-[3rem] lg:px-16 lg:py-28"
+  >
+    <p class="rise font-text text-sm font-medium tracking-widest text-primary-100 uppercase">
+      {t("home.signature.eyebrow")}
+    </p>
+
+    <p
+      class="mt-6 max-w-5xl font-title text-[clamp(2.25rem,6vw,5rem)] leading-[1.05] font-semibold tracking-tight"
+    >
+      <span class="rise inline" style="--delay:0.1s">{t("home.signature.before")}</span>
+      <span class="relative inline-block">
+        <span class="rise inline-block" style="--delay:0.3s">{t("home.signature.accent")}</span>
+        <!-- Círculo de corrección a mano, como un profe marcando el error -->
+        <svg
+          class="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)]"
+          viewBox="0 0 400 100"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            class="draw"
+            pathLength="1"
+            d="M200 6 C 90 4, 8 24, 14 52 C 20 82, 150 96, 270 90 C 360 86, 396 62, 384 38 C 372 12, 290 4, 190 10"
+            stroke="#ffffff"
+            stroke-width="4"
+            stroke-linecap="round"
+            style="--delay:1.2s; --dur:1.3s"></path>
+        </svg>
+      </span>
+    </p>
+
+    <p class="rise mt-8 max-w-xl font-text text-lg text-primary-50" style="--delay:0.6s">
+      {t("home.signature.description")}
+    </p>
+  </RevealOnView>
+</section>
