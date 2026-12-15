@@ -465,3 +465,30 @@
 @media (prefers-reduced-motion: reduce) {
   .heartbeat { animation: none; }
 }
+
+/* Texto que se escribe solo, con cursor al final */
+.typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: 2px solid #fd3836;
+  vertical-align: bottom;
+}
+[data-inview] .typing {
+  animation:
+    typing 1.8s steps(20, end) 0.8s forwards,
+    caret 0.9s steps(1) 0.8s 3 forwards;
+}
+@keyframes typing {
+  to {
+    width: 21ch;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .typing {
+    width: auto;
+    border-right: 0;
+    animation: none !important;
+  }
+}

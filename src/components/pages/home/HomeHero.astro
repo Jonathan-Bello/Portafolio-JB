@@ -6,8 +6,6 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-const roles: string[] = t("home.hero.roles");
-
 // Brasas que suben desde la llama (x relativo, retraso, duración, deriva)
 const embers = [
   { x: -14, delay: "3.1s", dur: "3.4s", dx: "-14px" },
@@ -20,41 +18,30 @@ const embers = [
 ---
 
 <section class="w-full px-3 pt-3 lg:pt-6 xl:px-0">
-  <RevealOnView
-    class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 lg:rounded-[3rem]"
-  >
+  <RevealOnView class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 lg:rounded-[3rem]">
     <!-- Resplandor de brasa, muy sutil -->
     <div
       class="pointer-events-none absolute -right-24 -bottom-32 size-[34rem] rounded-full bg-primary-600/25 blur-3xl"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
 
-    <div
-      class="relative grid items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:px-14 lg:py-20"
-    >
+    <div class="relative grid items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:px-14 lg:py-20">
       <div class="flex flex-col gap-7">
-        <ul class="rise flex flex-wrap gap-2 font-text text-xs font-medium sm:text-sm">
-          {
-            roles.map((role) => (
-              <li class="rounded-full border border-neutral-700 px-3 py-1 text-neutral-200">
-                {role}
-              </li>
-            ))
-          }
-          <li class="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-neutral-400">
+        <p class="rise flex flex-wrap items-center gap-x-3 gap-y-2 font-text text-sm font-medium text-neutral-200 sm:text-base">
+          <span>{t("home.hero.eyebrow")}</span>
+          <span class="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs text-neutral-400 sm:text-sm">
             <span class="size-1.5 rounded-full bg-primary-500"></span>
             {t("home.hero.location")}
-          </li>
-        </ul>
+          </span>
+        </p>
 
-        <h1
-          class="font-title text-[clamp(2.5rem,5.6vw,4.75rem)] leading-[1.02] font-semibold tracking-tight"
-        >
-          <span class="rise block" style="--delay:0.1s">{t("home.hero.line1")}</span>
-          <span class="rise block text-neutral-300" style="--delay:0.25s"
-            >{t("home.hero.line2")}</span
-          >
+        <h1 class="font-title text-[clamp(2.25rem,4.8vw,4.25rem)] leading-[1.02] font-semibold tracking-tight">
+          <span class="rise block" style="--delay:0.1s">
+            {t("home.hero.line1")}
+          </span>
+          <span class="rise block text-neutral-300" style="--delay:0.25s">
+            {t("home.hero.line2")}
+          </span>
           <span class="rise relative inline-block text-primary-500" style="--delay:0.4s">
             {t("home.hero.accent")}
             <!-- Subrayado a mano que se dibuja -->
@@ -72,7 +59,8 @@ const embers = [
                 stroke="#fd3836"
                 stroke-width="5"
                 stroke-linecap="round"
-                style="--delay:1s; --dur:0.9s"></path>
+                style="--delay:1s; --dur:0.9s"
+              ></path>
             </svg>
           </span>
         </h1>
@@ -86,13 +74,13 @@ const embers = [
 
         <div class="rise flex flex-wrap gap-3" style="--delay:0.75s">
           <a
-            href={translatePath("/projects")}
+            href="#aprende"
             class="inline-flex items-center rounded-full bg-primary-600 px-6 py-3 font-text text-base font-semibold text-white transition duration-200 hover:scale-105 hover:bg-primary-500"
           >
             {t("home.hero.primary")}
           </a>
           <a
-            href={translatePath("/contact")}
+            href={translatePath("/contact?intent=course")}
             class="inline-flex items-center rounded-full border border-neutral-600 px-6 py-3 font-text text-base font-semibold text-neutral-50 transition duration-200 hover:border-neutral-300 hover:bg-white/5"
           >
             {t("home.hero.secondary")}
@@ -101,41 +89,104 @@ const embers = [
       </div>
 
       <!-- Ruta: una línea que serpentea con paradas y termina en la llama -->
-      <div class="mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-        <svg viewBox="0 0 440 460" fill="none" class="h-auto w-full">
-          <!-- Herramientas de animador flotando alrededor de la ruta -->
-          <g class="float-slow" opacity="0.35" style="animation-delay:-1s">
-            <circle cx="70" cy="120" r="16" stroke="#fafafa" stroke-width="2"></circle>
-          </g>
-          <g class="float-slow" opacity="0.35" style="animation-delay:-3s">
-            <path d="M370 250 l22 38 h-44 z" stroke="#fafafa" stroke-width="2" stroke-linejoin="round"
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div
+          class="absolute bottom-10 left-0 z-10 rounded-2xl border border-white/10 bg-neutral-900/90 px-4 py-3 font-mono text-sm shadow-xl backdrop-blur sm:text-base lg:left-2"
+          role="img"
+          aria-label={`${t("home.hero.codeLeft")} === ${t("home.hero.codeRight")}`}
+        >
+          <p class="flex items-center gap-2 whitespace-nowrap" aria-hidden="true">
+            <span class="typing text-neutral-100">
+              {t("home.hero.codeLeft")} <span class="text-primary-400">===</span>{" "}
+              {t("home.hero.codeRight")}
+            </span>
+            <span
+              class="pop rounded-md bg-primary-600 px-2 py-0.5 text-xs font-semibold text-white"
+              style="--delay:2.6s"
+            >
+              true
+            </span>
+          </p>
+        </div>
+        <div class="w-full" aria-hidden="true">
+          <svg viewBox="0 0 440 460" fill="none" class="h-auto w-full">
+            <!-- Herramientas de animador flotando alrededor de la ruta -->
+            <g class="float-slow" opacity="0.35" style="animation-delay:-1s">
+              <circle cx="70" cy="120" r="16" stroke="#fafafa" stroke-width="2"></circle>
+            </g>
+            <g class="float-slow" opacity="0.35" style="animation-delay:-3s">
+              <path
+                d="M370 250 l22 38 h-44 z"
+                stroke="#fafafa"
+                stroke-width="2"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+            <g class="spin-slow" opacity="0.3">
+              <rect
+                x="48"
+                y="330"
+                width="26"
+                height="26"
+                rx="5"
+                stroke="#fd3836"
+                stroke-width="2"
+              ></rect>
+            </g>
+            <g class="float-slow" opacity="0.3" style="animation-delay:-4s">
+              <path
+                d="M390 380 h24 M402 368 v24"
+                stroke="#fafafa"
+                stroke-width="2"
+                stroke-linecap="round"
+              ></path>
+            </g>
+
+            <path
+              class="draw"
+              pathLength="1"
+              d="M40 430 C 40 340, 200 360, 200 290 S 80 220, 150 160 S 330 170, 330 100"
+              stroke="#fd3836"
+              stroke-width="4"
+              stroke-linecap="round"
+              style="--dur:2.6s; --delay:0.4s"
             ></path>
-          </g>
-          <g class="spin-slow" opacity="0.3">
-            <rect x="48" y="330" width="26" height="26" rx="5" stroke="#fd3836" stroke-width="2"></rect>
-          </g>
-          <g class="float-slow" opacity="0.3" style="animation-delay:-4s">
-            <path d="M390 380 h24 M402 368 v24" stroke="#fafafa" stroke-width="2" stroke-linecap="round"
-            ></path>
-          </g>
 
-          <path
-            class="draw"
-            pathLength="1"
-            d="M40 430 C 40 340, 200 360, 200 290 S 80 220, 150 160 S 330 170, 330 100"
-            stroke="#fd3836"
-            stroke-width="4"
-            stroke-linecap="round"
-            style="--dur:2.6s; --delay:0.4s"></path>
+            <circle
+              class="pop"
+              cx="40"
+              cy="430"
+              r="11"
+              fill="#fafafa"
+              style="--delay:0.4s"
+            ></circle>
+            <circle
+              class="pop"
+              cx="200"
+              cy="290"
+              r="11"
+              fill="#fafafa"
+              style="--delay:1.3s"
+            ></circle>
+            <circle
+              class="pop"
+              cx="150"
+              cy="160"
+              r="11"
+              fill="#fafafa"
+              style="--delay:1.9s"
+            ></circle>
+            <circle
+              class="pop"
+              cx="330"
+              cy="100"
+              r="11"
+              fill="#fafafa"
+              style="--delay:2.5s"
+            ></circle>
 
-          <circle class="pop" cx="40" cy="430" r="11" fill="#fafafa" style="--delay:0.4s"></circle>
-          <circle class="pop" cx="200" cy="290" r="11" fill="#fafafa" style="--delay:1.3s"></circle>
-          <circle class="pop" cx="150" cy="160" r="11" fill="#fafafa" style="--delay:1.9s"></circle>
-          <circle class="pop" cx="330" cy="100" r="11" fill="#fafafa" style="--delay:2.5s"></circle>
-
-          <!-- Brasas -->
-          {
-            embers.map((e) => (
+            <!-- Brasas -->
+            {embers.map((e) => (
               <circle
                 class="ember"
                 cx={330 + e.x}
@@ -144,27 +195,29 @@ const embers = [
                 fill="#ff6866"
                 style={`--delay:${e.delay}; --dur:${e.dur}; --dx:${e.dx}`}
               />
-            ))
-          }
+            ))}
 
-          <!-- Llama: la meta, y el elemento con el que jugabas de niño -->
-          <g transform="translate(330 72)">
-            <g class="pop" style="--delay:2.8s">
-              <g class="flame">
-                <path
-                  d="M0 -46 C 16 -26 30 -12 30 8 A30 30 0 0 1 -30 8 C -30 -6 -20 -18 -10 -28 C -8 -14 -3 -9 0 -4 C 8 -18 5 -34 0 -46 Z"
-                  fill="#fd3836"></path>
-                <path
-                  class="flame-inner"
-                  d="M0 -14 C 8 -4 14 2 14 12 A14 14 0 0 1 -14 12 C -14 4 -8 -2 0 -14 Z"
-                  fill="#ffc7c6"></path>
+            <!-- Llama: la meta, y el elemento con el que jugabas de niño -->
+            <g transform="translate(330 72)">
+              <g class="pop" style="--delay:2.8s">
+                <g class="flame">
+                  <path
+                    d="M0 -46 C 16 -26 30 -12 30 8 A30 30 0 0 1 -30 8 C -30 -6 -20 -18 -10 -28 C -8 -14 -3 -9 0 -4 C 8 -18 5 -34 0 -46 Z"
+                    fill="#fd3836"
+                  ></path>
+                  <path
+                    class="flame-inner"
+                    d="M0 -14 C 8 -4 14 2 14 12 A14 14 0 0 1 -14 12 C -14 4 -8 -2 0 -14 Z"
+                    fill="#ffc7c6"
+                  ></path>
+                </g>
               </g>
             </g>
-          </g>
-        </svg>
-        <p class="mt-2 text-center font-text text-xs tracking-widest text-neutral-500 uppercase">
-          {t("home.hero.scroll")}
-        </p>
+          </svg>
+          <p class="mt-2 text-center font-text text-xs tracking-widest text-neutral-500 uppercase">
+            {t("home.hero.scroll")}
+          </p>
+        </div>
       </div>
     </div>
   </RevealOnView>
