@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Mi camino por la saga Monster Hunter">
+<style>text{font-family:Poppins,Manrope,Segoe UI,Arial,sans-serif;fill:#fafafa}.s{fill:#d4d4d4;font-size:20px}.r{fill:#fd3836}</style>
+<rect width="1200" height="420" rx="28" fill="#1a1a1a"/>
+<text x="60" y="76" font-size="30" font-weight="700">Mi viaje por la <tspan class="r">saga</tspan></text>
+<path d="M120 220H1080" stroke="#fd3836" stroke-width="5" stroke-linecap="round"/>
+<g font-size="22" font-weight="700" text-anchor="middle">
+<circle cx="140" cy="220" r="16" fill="#fd3836"/><text x="140" y="180">Freedom Unite</text><text class="s" x="140" y="276" font-weight="500">PSP · las bases</text>
+<circle cx="400" cy="220" r="16" fill="#fd3836"/><text x="400" y="180">Portable 3rd</text><text class="s" x="400" y="276" font-weight="500">PSP · hacha espada</text>
+<circle cx="660" cy="220" r="16" fill="#fd3836"/><text x="660" y="180">Monster Hunter 4</text><text class="s" x="660" y="276" font-weight="500">3DS · glaive insecto</text>
+<circle cx="920" cy="220" r="22" fill="#fd3836" stroke="#fafafa" stroke-width="4"/><text x="920" y="172">Generations</text><text class="s" x="920" y="276" font-weight="500">3DS/Switch · la despedida</text>
+<circle cx="1070" cy="220" r="12" fill="#6b6b6b"/><text class="s" x="1070" y="180" font-size="18">Rise</text>
+</g>
+<text class="s" x="600" y="370" text-anchor="middle">Cuando sabes jugar uno, sabes jugar cualquiera.</text>
+</svg>

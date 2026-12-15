@@ -1,0 +1,38 @@
+---
+// Marca data-inview cuando el bloque entra al viewport; el CSS de global.css anima desde ahí.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<reveal-on-view class={className}>
+  <slot />
+</reveal-on-view>
+
+<script>
+  class RevealOnView extends HTMLElement {
+    private observer?: IntersectionObserver;
+
+    connectedCallback() {
+      this.observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.setAttribute("data-inview", "");
+          this.observer?.disconnect();
+        },
+        { threshold: 0.25 },
+      );
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+
+  if (!customElements.get("reveal-on-view")) {
+    customElements.define("reveal-on-view", RevealOnView);
+  }
+</script>

@@ -1,20 +1,11 @@
 ---
-import {
-  Bars3Icon,
-  MoonIcon,
-  SunIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+import { Bars3Icon, MoonIcon, SunIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Image } from "astro:assets";
 
 import imgWordmark from "../assets/brand/Wordmark.svg";
 import imgDarkWordmark from "../assets/brand/WordMarkDark.svg";
 
-import {
-  getLangFromUrl,
-  useTranslations,
-  useTranslatedPath,
-} from "@i18n/utils";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
 import LanguagePicker from "./LanguagePicker.astro";
 
 const lang = getLangFromUrl(Astro.url);
@@ -26,9 +17,7 @@ const translatePath = useTranslatedPath(lang);
   class="bg-neutral-50 dark:bg-neutral-950 flex items-center justify-center shadow
   z-20 fixed top w-full left-0 right-0"
 >
-  <div
-    class="container flex items-center justify-between gap-4 p-4 lg:p-0 lg:py-4 md:px-0"
-  >
+  <div class="container flex items-center justify-between gap-4 p-4 lg:p-0 lg:py-4 md:px-0">
     <button
       type="button"
       class="lg:hidden"
@@ -48,11 +37,7 @@ const translatePath = useTranslatedPath(lang);
     </button>
 
     <div class="flex w-full lg:w-auto">
-      <Image
-        class="place-self-start h-8 dark:hidden"
-        src={imgWordmark}
-        alt="Jonathan Bello"
-      />
+      <Image class="place-self-start h-8 dark:hidden" src={imgWordmark} alt="Jonathan Bello" />
 
       <Image
         class="place-self-start h-8 hidden dark:block"
@@ -72,7 +57,7 @@ const translatePath = useTranslatedPath(lang);
     >
       <ul
         class="h-full container flex flex-col lg:flex-row items-start justify-center gap-8 lg:gap-8
-      [&>li]:text-neutral-950 dark:[&>li]:text-neutral-50 lg:[&>li]:w-28 lg:[&>li]:text-center [&>li>a]:relative
+      [&>li]:text-neutral-950 dark:[&>li]:text-neutral-50 lg:[&>li]:w-24 lg:[&>li]:text-center [&>li>a]:relative
          font-text font-medium text-xl lg:text-lg"
       >
         <li>
@@ -80,6 +65,9 @@ const translatePath = useTranslatedPath(lang);
         </li>
         <li>
           <a href={translatePath("/projects/")}>{t("nav.projects")}</a>
+        </li>
+        <li>
+          <a href={translatePath("/services/")}>{t("nav.services")}</a>
         </li>
         <li>
           <a href={translatePath("/blog/")}>{t("nav.blog")}</a>
@@ -93,7 +81,13 @@ const translatePath = useTranslatedPath(lang);
       </ul>
     </nav>
 
-    <div class="flex items-center gap-4 xl:w-32 2xl:w-36 justify-end">
+    <div class="flex items-center gap-4 justify-end">
+      <a
+        href={translatePath("/contact/")}
+        class="hidden lg:inline-flex items-center rounded-full bg-primary-700 px-4 py-1.5 font-text text-sm font-semibold text-white transition hover:bg-primary-800 hover:scale-105"
+      >
+        {t("nav.cta")}
+      </a>
       <LanguagePicker />
 
       <button
@@ -121,7 +115,7 @@ const translatePath = useTranslatedPath(lang);
     left: 0;
     width: 80%;
     height: 2px;
-    @apply bg-primary-700 lg:w-full lg:-top-1;
+    @apply bg-primary-700 lg:-top-1 lg:w-full;
   }
 </style>
 
@@ -133,12 +127,7 @@ const translatePath = useTranslatedPath(lang);
     const navigatorMenu = document.querySelector("#navigator-menu");
     const navigatorLinks = document.querySelector("#navigator-menu ul");
 
-    if (
-      navigatorMenu === null ||
-      menuToggle === null ||
-      barsIcon === null ||
-      closeIcon === null
-    ) {
+    if (navigatorMenu === null || menuToggle === null || barsIcon === null || closeIcon === null) {
       throw new Error("Element not found");
     }
 

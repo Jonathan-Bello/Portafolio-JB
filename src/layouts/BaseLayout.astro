@@ -5,6 +5,8 @@ import Header from "./Header.astro";
 import { getLangFromUrl } from "../i18n/utils";
 import { ClientRouter } from "astro:transitions";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import Analytics from "@vercel/analytics/astro";
+import { Font } from "astro:assets";
 
 interface Props {
   title: string;
@@ -12,14 +14,19 @@ interface Props {
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  /** Rutas equivalentes en cada idioma, para fichas con slug distinto. */
+  alternates?: { es?: string; en?: string };
 }
 
 const {
   title,
-  description = `Jonathan Alexis Bello L${String.fromCharCode(243)}pez - Fullstack Developer con enfoque Frontend, 4 a${String.fromCharCode(241)}os de experiencia, liderazgo t${String.fromCharCode(233)}cnico, educaci${String.fromCharCode(243)}n e inteligencia artificial aplicada.`,
-  image = "/lettermark-dark.svg",
+  description = `Jonathan Alexis Bello L${String.fromCharCode(243)}pez - docente, mentor de proyectos y desarrollador de software. T${String.fromCharCode(250)} pon la idea, yo te ayudo a llevarla lejos.`,
+  image = "/og-default.jpg",
   type = "website",
   noindex = false,
+  jsonLd,
+  alternates,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -28,10 +35,13 @@ const normalizedPath =
   Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
     ? Astro.url.pathname
     : `${Astro.url.pathname}/`;
-const siteTitle =
-  normalizedPath === "/"
-    ? `Jonathan Alexis Bello L${String.fromCharCode(243)}pez | Desarrollador Web Fullstack Frontend`
-    : `${title}${lang === "en" ? " | Jonathan Bello EN" : " | Jonathan Bello"}`;
+// WebSite solo en la portada, como recomienda Google para el nombre del sitio
+const isHome = normalizedPath === "/" || normalizedPath === "/en/";
+const siteTitle = isHome
+  ? `Jonathan Bello \u00b7 ${title}`
+  : title.includes("Jonathan Bello")
+    ? title
+    : `${title} | Jonathan Bello`;
 const canonical = new URL(normalizedPath, site).toString();
 const absoluteImage = new URL(image, site).toString();
 const shouldNoindex = noindex || Astro.url.searchParams.size > 0;
@@ -45,46 +55,71 @@ const trimAtWord = (value: string, maxLength: number) => {
   return `${shortened}...`;
 };
 const metaDescription = trimAtWord(description, 155);
-const boundedSiteTitle = trimAtWord(siteTitle, 55);
+const boundedSiteTitle = trimAtWord(siteTitle, 62);
 const staticHreflangPaths = new Set([
   "/",
   "/about/",
   "/blog/",
   "/contact/",
   "/projects/",
+  "/services/",
   "/en/",
   "/en/about/",
   "/en/blog/",
   "/en/contact/",
   "/en/projects/",
+  "/en/services/",
+  "/aviso-de-privacidad/",
+  "/en/privacy-notice/",
 ]);
-const esPath = normalizedPath.startsWith("/en")
-  ? normalizedPath.replace(/^\/en/, "") || "/"
-  : normalizedPath;
-const enPath = normalizedPath.startsWith("/en")
-  ? normalizedPath
-  : `/en${normalizedPath === "/" ? "/" : normalizedPath}`;
-const alternateLinks = staticHreflangPaths.has(normalizedPath)
+const esPath =
+  normalizedPath === "/en/privacy-notice/"
+    ? "/aviso-de-privacidad/"
+    : normalizedPath.startsWith("/en")
+      ? normalizedPath.replace(/^\/en/, "") || "/"
+      : normalizedPath;
+const enPath =
+  normalizedPath === "/aviso-de-privacidad/"
+    ? "/en/privacy-notice/"
+    : normalizedPath.startsWith("/en")
+      ? normalizedPath
+      : `/en${normalizedPath === "/" ? "/" : normalizedPath}`;
+const alternateLinks = alternates
   ? [
-      { lang: "es-MX", href: new URL(esPath, site).toString() },
-      { lang: "en", href: new URL(enPath, site).toString() },
-      { lang: "x-default", href: new URL(esPath, site).toString() },
+      ...(alternates.es ? [{ lang: "es-MX", href: new URL(alternates.es, site).toString() }] : []),
+      ...(alternates.en ? [{ lang: "en", href: new URL(alternates.en, site).toString() }] : []),
+      ...(alternates.es
+        ? [{ lang: "x-default", href: new URL(alternates.es, site).toString() }]
+        : []),
     ]
-  : [];
+  : staticHreflangPaths.has(normalizedPath)
+    ? [
+        { lang: "es-MX", href: new URL(esPath, site).toString() },
+        { lang: "en", href: new URL(enPath, site).toString() },
+        { lang: "x-default", href: new URL(esPath, site).toString() },
+      ]
+    : [];
 
 const personSchema = {
   "@type": "Person",
   "@id": "https://jonathanbello.com/#person",
-  name: `Jonathan Alexis Bello L${String.fromCharCode(243)}pez`,
+  name: "Jonathan Bello",
   alternateName: [
-    "Jonathan Bello",
+    `Jonathan Alexis Bello L${String.fromCharCode(243)}pez`,
     `Jonathan Bello L${String.fromCharCode(243)}pez`,
     `Jonathan Alex Bello L${String.fromCharCode(243)}pez`,
     `Jonathan X. Bello L${String.fromCharCode(243)}pez`,
   ],
   url: "https://jonathanbello.com",
-  jobTitle: "Fullstack Developer",
-  email: "mailto:contacto@jonatan.com",
+  jobTitle: "Maestro de videojuegos y animación, y desarrollador de software",
+  description:
+    "Desarrollador y maestro de videojuegos y animación. Enseña programación, videojuegos e IA jugando.",
+  worksFor: {
+    "@type": "CollegeOrUniversity",
+    name: `Instituto Tecnol${String.fromCharCode(243)}gico Superior de Teziutl${String.fromCharCode(225)}n`,
+  },
+  award: "Segundo lugar nacional, ENEIT 2019",
+  email: "mailto:jonathan.bellofg@gmail.com",
   image: new URL("/lettermark-dark.svg", site).toString(),
   address: {
     "@type": "PostalAddress",
@@ -117,16 +152,23 @@ const personSchema = {
     "https://www.instagram.com/jonathanbe110/",
     "https://x.com/Jonathan_Be110",
     "https://www.facebook.com/JonathanBe110/",
+    "https://www.youtube.com/@jonathan-bello",
     "https://www.linkedin.com/in/jonathan-alexis-bello/",
     "https://github.com/Jonathan-Bello",
   ],
   knowsAbout: [
     "Astro.js",
     "Tailwind CSS",
-    "Frontend Development",
-    "Technical SEO",
+    "Web Development",
+    "Software Engineering Education",
+    "Computer Graphics",
     "Artificial Intelligence",
     "Educational Video Games",
+    "Game-based learning",
+    "Video game development",
+    "Unity",
+    "Unreal Engine",
+    "Public Speaking",
   ],
 };
 
@@ -135,16 +177,16 @@ const websiteSchema = {
   "@id": "https://jonathanbello.com/#website",
   url: "https://jonathanbello.com",
   name: "Jonathan Bello",
-  alternateName: `Jonathan Alexis Bello L${String.fromCharCode(243)}pez`,
+  alternateName: "Jonathan Bello, maestro y desarrollador",
   inLanguage: ["es-MX", "en"],
   publisher: {
-    "@id": "https://jonathanbello.com/about",
+    "@id": "https://jonathanbello.com/#person",
   },
 };
 
 const schema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, websiteSchema],
+  "@graph": [personSchema, ...(isHome ? [websiteSchema] : []), ...(jsonLd ? [jsonLd] : [])],
 };
 ---
 
@@ -155,17 +197,12 @@ const schema = {
     <meta name="viewport" content="width=device-width" />
     <title>{boundedSiteTitle}</title>
     <meta name="description" content={metaDescription} />
-    <meta
-      name="robots"
-      content={shouldNoindex ? "noindex,nofollow" : "index,follow"}
-    />
+    <meta name="robots" content={shouldNoindex ? "noindex,nofollow" : "index,follow"} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {
-      alternateLinks.map((alternate) => (
-        <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
-      ))
-    }
+    {alternateLinks.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
+    ))}
     <meta property="og:title" content={boundedSiteTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content={type} />
@@ -182,10 +219,7 @@ const schema = {
     <script is:inline>
       function applyStoredTheme() {
         const savedTheme = localStorage.getItem("theme");
-        document.documentElement.classList.toggle(
-          "dark",
-          savedTheme === "dark",
-        );
+        document.documentElement.classList.toggle("dark", savedTheme === "dark");
       }
 
       try {
@@ -223,25 +257,19 @@ const schema = {
     <link rel="manifest" href="/site.webmanifest" />
     <!--  -->
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=optional"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-poppins" preload />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
     <ClientRouter />
   </head>
-  <body
-    class="flex flex-col min-h-screen bg-neutral-50 dark:bg-neutral-800 dark:text-neutral-100"
-  >
+  <body class="flex flex-col min-h-screen bg-neutral-50 dark:bg-neutral-800 dark:text-neutral-100">
     <Header />
     <main class="flex-1 w-full mx-auto pt-16 flex flex-col items-center">
       <slot />
     </main>
     <Footer />
     <SpeedInsights />
+    <Analytics />
   </body>
 </html>
 

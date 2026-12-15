@@ -4,9 +4,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-title: var(--font-poppins);
+  --font-text: var(--font-manrope);
+}
+
 @theme {
-  --font-title: Poppins, sans-serif;
-  --font-text: Manrope, sans-serif;
 
   --color-primary-50: #fff1f1;
   --color-primary-100: #ffe0e0;
@@ -171,5 +174,321 @@
   }
   .animate-shimmer {
     animation: shimmer 2s ease-in-out infinite;
+  }
+}
+
+/* ===== Rediseño: animaciones SVG ===== */
+/* Los trazos usan pathLength="1" para dibujarse con un solo keyframe */
+.grow-y {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+[data-inview] .grow-y {
+  animation: grow-y var(--dur, 1.4s) cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) forwards;
+}
+@keyframes grow-y {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-inview] .draw {
+  animation: draw var(--dur, 1.4s) cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pop {
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-inview] .pop {
+  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) forwards;
+}
+@keyframes pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+[data-inview] .rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) forwards;
+}
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Llama: parpadea desde la base */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.4s ease-in-out infinite;
+}
+.flame-inner {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.7s ease-in-out infinite reverse;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  30% {
+    transform: scale(0.94, 1.08) rotate(-2deg);
+  }
+  60% {
+    transform: scale(1.04, 0.95) rotate(2deg);
+  }
+}
+
+/* Pelota con squash & stretch: principio clásico de animación */
+.ball {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bounce 1.3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+.ball-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shadow 1.3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes bounce {
+  0% {
+    transform: translateY(0) scale(1.12, 0.82);
+  }
+  12% {
+    transform: translateY(-8px) scale(0.92, 1.1);
+  }
+  50% {
+    transform: translateY(-62px) scale(1, 1);
+  }
+  88% {
+    transform: translateY(-8px) scale(0.92, 1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1.12, 0.82);
+  }
+}
+@keyframes shadow {
+  0%,
+  100% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(0.55);
+    opacity: 0.2;
+  }
+}
+
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Sin JS no hay observer: se muestra todo ya dibujado */
+@media (scripting: none) {
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .pop,
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Quien prefiere menos movimiento ve el resultado final, sin animar */
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+  .grow-y {
+    transform: none;
+    animation: none !important;
+  }
+  .pop,
+  .rise {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+  .flame,
+  .flame-inner,
+  .ball,
+  .ball-shadow,
+  .float-slow {
+    animation: none;
+  }
+}
+
+/* ===== Rediseño: escena de animación y brasas ===== */
+/* SMIL no respeta prefers-reduced-motion: ocultamos la pelota que se mueve */
+@media (prefers-reduced-motion: reduce) {
+  .ball-motion {
+    display: none;
+  }
+}
+.playhead {
+  animation: playhead 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes playhead {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200px);
+  }
+}
+
+.ember {
+  opacity: 0;
+  animation: ember-rise var(--dur, 3.2s) ease-out var(--delay, 0s) infinite;
+}
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 10px), -90px) scale(0.2);
+  }
+}
+
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow 14s linear infinite;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.pulse-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.progress-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: progress-fill 3.4s ease-in-out infinite;
+}
+@keyframes progress-fill {
+  0% {
+    transform: scaleX(0.05);
+  }
+  80%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playhead,
+  .ember,
+  .spin-slow,
+  .caret,
+  .pulse-soft,
+  .progress-fill {
+    animation: none;
+  }
+  .ember {
+    opacity: 0;
+  }
+}
+
+/* Latido amistoso: dos pulsos rápidos y una pausa, como un corazón */
+.heartbeat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.22); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat { animation: none; }
+}
+
+/* Texto que se escribe solo, con cursor al final */
+.typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: 2px solid #fd3836;
+  vertical-align: bottom;
+}
+[data-inview] .typing {
+  animation:
+    typing 1.8s steps(20, end) 0.8s forwards,
+    caret 0.9s steps(1) 0.8s 3 forwards;
+}
+@keyframes typing {
+  to {
+    width: 21ch;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .typing {
+    width: auto;
+    border-right: 0;
+    animation: none !important;
   }
 }

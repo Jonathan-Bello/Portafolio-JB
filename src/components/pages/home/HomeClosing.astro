@@ -1,0 +1,77 @@
+---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<section class="w-full px-3 pb-16 xl:px-0 lg:pb-24">
+  <RevealOnView class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 px-6 py-14 text-neutral-50 sm:px-10 lg:rounded-[3rem] lg:px-14 lg:py-20">
+    <svg
+      class="pointer-events-none absolute top-1/2 right-8 hidden h-44 w-44 -translate-y-1/2 lg:block"
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle
+        class="draw"
+        pathLength="1"
+        cx="50"
+        cy="50"
+        r="12"
+        stroke="#fd3836"
+        stroke-width="2"
+        style="--delay:0.2s"
+      ></circle>
+      <circle
+        class="draw"
+        pathLength="1"
+        cx="50"
+        cy="50"
+        r="28"
+        stroke="#fd3836"
+        stroke-width="2"
+        opacity="0.6"
+        style="--delay:0.5s"
+      ></circle>
+      <circle
+        class="draw"
+        pathLength="1"
+        cx="50"
+        cy="50"
+        r="44"
+        stroke="#fd3836"
+        stroke-width="2"
+        opacity="0.3"
+        style="--delay:0.8s"
+      ></circle>
+      <g class="pop" style="--delay:0.2s">
+        <circle class="heartbeat" cx="50" cy="50" r="5" fill="#fd3836"></circle>
+      </g>
+    </svg>
+    <div class="relative max-w-2xl">
+      <h2 class="rise font-title text-3xl font-semibold tracking-tight lg:text-5xl">
+        {t("home.closing.title")}
+      </h2>
+      <p class="rise mt-4 font-text text-lg text-neutral-300" style="--delay:0.15s">
+        {t("home.closing.text")}
+      </p>
+      <div class="rise mt-6 flex flex-wrap gap-3" style="--delay:0.3s">
+        <a
+          href="#aprende"
+          class="inline-flex rounded-full bg-primary-600 px-6 py-3 font-text font-semibold text-white transition hover:scale-105 hover:bg-primary-500"
+        >
+          {t("home.hero.primary")}
+        </a>
+        <a
+          href={translatePath("/services")}
+          class="inline-flex rounded-full border border-neutral-600 px-6 py-3 font-text font-semibold text-neutral-50 transition hover:border-neutral-300 hover:bg-white/5"
+        >
+          {t("home.hero.secondary")}
+        </a>
+      </div>
+    </div>
+  </RevealOnView>
+</section>

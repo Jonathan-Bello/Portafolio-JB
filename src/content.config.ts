@@ -18,6 +18,7 @@ const projectCollection = defineCollection({
       url: z.url().optional(),
       urlLabel: z.string().optional(),
       author: reference("authors"),
+      result: z.string().optional(),
       isRelevant: z.boolean(),
       isVisible: z.boolean().default(true),
       isFeaturedHome: z.boolean().optional(),

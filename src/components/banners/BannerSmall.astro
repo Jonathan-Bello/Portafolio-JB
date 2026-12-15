@@ -1,14 +1,60 @@
 ---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
-<section class="w-full bg-primary-700 flex items-center justify-center py-4 lg:py-8 px-8 text-white
-  font-title font-medium text-center text-2xl">
-  <h1>{title}</h1>
-</section>
+<section class="w-full px-3 pt-3 lg:pt-6 xl:px-0">
+  <RevealOnView
+    class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 px-6 py-12 text-neutral-50 sm:px-10 lg:rounded-[3rem] lg:px-14 lg:py-16"
+  >
+    <div
+      class="pointer-events-none absolute -right-20 -bottom-28 size-[26rem] rounded-full bg-primary-600/25 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
 
-<style></style>
+    <svg
+      class="pointer-events-none absolute top-1/2 right-6 hidden h-40 w-72 -translate-y-1/2 lg:block"
+      viewBox="0 0 280 160"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        class="draw"
+        pathLength="1"
+        d="M10 140 C 60 140, 60 80, 120 80 S 190 30, 250 36"
+        stroke="#fd3836"
+        stroke-width="4"
+        stroke-linecap="round"
+        style="--dur:1.8s; --delay:0.3s"></path>
+      <circle class="pop" cx="10" cy="140" r="8" fill="#fafafa" style="--delay:0.3s"></circle>
+      <circle class="pop" cx="120" cy="80" r="8" fill="#fafafa" style="--delay:1.1s"></circle>
+      <circle class="pop pulse-soft" cx="250" cy="36" r="9" fill="#fd3836" style="--delay:1.9s"
+      ></circle>
+    </svg>
+
+    <div class="relative max-w-2xl">
+      <h1
+        class="rise font-title text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+      >
+        {title}
+      </h1>
+      {
+        description && (
+          <p
+            class="rise mt-4 font-text text-base text-neutral-300 sm:text-lg"
+            style="--delay:0.15s"
+          >
+            {description}
+          </p>
+        )
+      }
+    </div>
+  </RevealOnView>
+</section>

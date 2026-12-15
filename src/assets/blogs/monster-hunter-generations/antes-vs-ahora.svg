@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="Comparación entre Monster Hunter clásico y los títulos modernos">
+<style>text{font-family:Poppins,Manrope,Segoe UI,Arial,sans-serif;fill:#fafafa}.s{fill:#d4d4d4;font-size:20px}.r{fill:#fd3836}</style>
+<rect width="1200" height="640" rx="28" fill="#1a1a1a"/>
+<text x="60" y="76" font-size="30" font-weight="700">Cazar <tspan class="r">antes</tspan> y cazar <tspan class="r">ahora</tspan></text>
+<text x="360" y="136" font-size="24" font-weight="700" class="r" text-anchor="middle">Generaciones clásicas</text>
+<text x="880" y="136" font-size="24" font-weight="700" text-anchor="middle">Los modernos</text>
+<g font-size="20"><g text-anchor="end" fill="#d4d4d4"><text x="170" y="204" class="s">Recursos</text><text x="170" y="274" class="s">Pociones</text><text x="170" y="344" class="s">Preparación</text><text x="170" y="414" class="s">Monstruos</text><text x="170" y="484" class="s">Combate</text><text x="170" y="554" class="s">Aprendizaje</text></g>
+<g font-weight="500">
+<rect x="200" y="168" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="204">Los que llevas y nada más</text>
+<rect x="200" y="238" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="274">Se acaban en la cacería</text>
+<rect x="200" y="308" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="344">Farmeo, trampas y sets</text>
+<rect x="200" y="378" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="414">Más “jefes” que animales</text>
+<rect x="200" y="448" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="484">Lees el ataque y te mueves</text>
+<rect x="200" y="518" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="554">Pierdes, ajustas, vuelves</text>
+<rect x="640" y="168" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="204">Puedes reabastecerte en el campamento</text>
+<rect x="640" y="238" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="274">La hierba ya sale hecha poción</text>
+<rect x="640" y="308" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="344">Mucho menos necesaria</text>
+<rect x="640" y="378" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="414">Comportamiento más animal (World)</text>
+<rect x="640" y="448" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="484">Ataques que te siguen, más resistencia</text>
+<rect x="640" y="518" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="554">Accesible, pero aprendes menos</text>
+</g></g>
+</svg>

@@ -2,6 +2,7 @@
 id: "cssgame-tesis-ia"
 title: "Citadel of the Solar Souls: videojuego educativo de CSS con IA"
 description: "Prototipo 2D tipo metroidvania para aprender CSS mediante retos, editor de codigo, municion basada en propiedades visuales, asistente de IA y evaluacion aplicada a estudiantes."
+result: "Con 50 estudiantes, su calificación de CSS pasó de 5.84 a 8.12 y la usabilidad llegó a 81.4 en la escala SUS."
 publishDate: 2026-05-16
 cover: "@assets/coversProjects/videojuegos/citadel_of_solar_souls_cover.png"
 techs:

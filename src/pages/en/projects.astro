@@ -6,18 +6,14 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 
 import { getCollection } from "astro:content";
 
-import {
-  getLangFromUrl,
-  useTranslations,
-  useTranslatedPath,
-} from "@i18n/utils";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const allProjects = await getCollection("projects");
-const currentProjects = allProjects.filter((project) =>
-  project.id.startsWith(`${lang}/`) && project.data.isVisible !== false
+const currentProjects = allProjects.filter(
+  (project) => project.id.startsWith(`${lang}/`) && project.data.isVisible !== false,
 );
 ---
 

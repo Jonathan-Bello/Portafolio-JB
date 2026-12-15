@@ -2,6 +2,7 @@
 id: "el-despertar-de-una-nacion"
 title: "El despertar de una nación"
 description: "Videojuego educativo sobre la Independencia de México, desarrollado para acercar la historia a través de una experiencia interactiva."
+result: "1.er lugar estatal en Prototipos 2018."
 publishDate: 2018-05-25
 cover: "@assets/projects/academicos/prototipos-2018/cover-estatal.webp"
 techs:
@@ -72,8 +73,8 @@ academic:
     - "Johann · compañero de equipo"
   milestones:
     - date: "2018"
-      event: "Selección local del CBTis 44"
-      location: "CBTis 44"
+      event: "Selección local del CBTis No. 44"
+      location: "CBTis No. 44"
       result: "Proyecto seleccionado para representar al plantel en la fase estatal."
     - date: "2 de marzo de 2018"
       event: "Concurso Nacional de Prototipos — fase estatal"
@@ -100,7 +101,7 @@ academic:
 
 ## El origen
 
-El despertar de una nación fue mi primera experiencia en un concurso de proyectos. Mi asesor del CBTis 44 me invitó a participar junto con mi compañero Johann y, al pensar en una propuesta, decidí partir de algo que siempre quise hacer: un videojuego.
+El despertar de una nación fue mi primera experiencia en un concurso de proyectos. Mi asesor del CBTis No. 44 me invitó a participar junto con mi compañero Johann y, al pensar en una propuesta, decidí partir de algo que siempre quise hacer: un videojuego.
 
 Al investigar posibles temas, encontré una oportunidad clara. Hay videojuegos sobre guerras y acontecimientos históricos de otros países, pero pocos se acercan a la historia de México desde una experiencia interactiva. Elegí la Independencia de México porque un videojuego puede despertar curiosidad y convertirse en un puente para que niñas, niños y adolescentes quieran profundizar en los hechos, personajes y contextos históricos.
 

@@ -6,8 +6,14 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Sobre mi"
-  description="Sobre Jonathan Alexis Bello López: Fullstack Developer, docente, líder técnico y maestrante en Sistemas Computacionales con especialidad en Inteligencia Artificial."
+  jsonLd={{
+    "@type": "ProfilePage",
+    "@id": "https://jonathanbello.com/about#profile",
+    mainEntity: { "@id": "https://jonathanbello.com/#person" },
+    dateModified: new Date().toISOString(),
+  }}
+  title="Sobre Jonathan Bello · Maestro y desarrollador"
+  description="Docente de videojuegos y animación en el ITST, desarrollador web e investigador del aprendizaje con videojuegos. Mi historia y mi método."
 >
-    <AboutPage />
+  <AboutPage />
 </BaseLayout>

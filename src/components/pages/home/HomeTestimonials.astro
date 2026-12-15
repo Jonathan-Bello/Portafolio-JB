@@ -1,0 +1,64 @@
+---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+type Stat = { value: string; label: string };
+type Review = { quote: string; name: string; date: string };
+
+const stats: Stat[] = t("home.testimonials.stats");
+const items: Review[] = t("home.testimonials.items");
+---
+
+<section class="container px-4 py-16 lg:px-0 lg:py-24">
+  <div class="mb-10 max-w-2xl lg:mb-14">
+    <h2 class="font-title text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+      {t("home.testimonials.title")}
+    </h2>
+    <p class="mt-3 font-text text-lg text-neutral-600 dark:text-neutral-300">
+      {t("home.testimonials.subtitle")}
+    </p>
+  </div>
+
+  <RevealOnView class="block">
+    <ul class="mb-6 grid gap-4 sm:grid-cols-3">
+      {stats.map((stat, index) => (
+        <li
+          class="rise rounded-[2rem] bg-neutral-950 p-6 text-neutral-50 dark:bg-neutral-900"
+          style={`--delay:${index * 0.1}s`}
+        >
+          <p class="font-title text-5xl font-semibold text-primary-500">{stat.value}</p>
+          <p class="mt-1 font-text text-sm text-neutral-300">{stat.label}</p>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="grid gap-4 lg:grid-cols-3">
+      {items.map((item, index) => (
+        <li
+          class="rise flex flex-col justify-between gap-6 rounded-[2rem] border border-neutral-200 p-6 dark:border-neutral-700"
+          style={`--delay:${0.3 + index * 0.1}s`}
+        >
+          <blockquote class="font-text text-lg text-neutral-800 dark:text-neutral-100">
+            “{item.quote}”
+          </blockquote>
+          <p class="font-text text-sm text-neutral-500 dark:text-neutral-400">
+            <span class="font-semibold text-neutral-800 dark:text-neutral-100">{item.name}</span>·{" "}
+            {item.date} · {t("home.testimonials.source")}
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href="https://ed.team/cursos/astro"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-6 inline-flex rounded-full border border-neutral-300 px-6 py-3 font-text text-sm font-semibold transition hover:border-neutral-900 dark:border-neutral-600 dark:hover:border-neutral-200"
+    >
+      {t("home.testimonials.cta")}
+    </a>
+  </RevealOnView>
+</section>

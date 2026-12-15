@@ -1,5 +1,15 @@
 import type { APIRoute } from "astro";
 import nodemailer from "nodemailer";
+import {
+  CONTACT_TO_EMAIL,
+  SMTP_FROM_EMAIL,
+  SMTP_FROM_NAME,
+  SMTP_HOST,
+  SMTP_PASS,
+  SMTP_PORT,
+  SMTP_SECURE,
+  SMTP_USER,
+} from "astro:env/server";
 
 const messages = {
   es: {
@@ -8,7 +18,7 @@ const messages = {
     tooLong: "El mensaje es demasiado largo.",
     accepted: "Gracias. Tu mensaje fue enviado correctamente.",
     unavailable:
-      "No se pudo enviar el formulario. Escríbeme directamente a contacto@jonatan.com.",
+      "No se pudo enviar el formulario. Escríbeme directamente a jonathan.bellofg@gmail.com.",
   },
   en: {
     missing: "Required fields are missing.",
@@ -16,9 +26,26 @@ const messages = {
     tooLong: "The message is too long.",
     accepted: "Thanks. Your message was sent successfully.",
     unavailable:
-      "The form could not be sent. Email me directly at contacto@jonatan.com.",
+      "The form could not be sent. Email me directly at jonathan.bellofg@gmail.com.",
   },
 };
+
+const INTENTS = {
+  es: {
+    project: "Asesoría de proyecto",
+    course: "Curso o taller",
+    talk: "Plática o conferencia",
+    software: "Software o sitio web",
+    community: "Aviso de la comunidad",
+  },
+  en: {
+    project: "Project mentoring",
+    course: "Course or workshop",
+    talk: "Talk or keynote",
+    software: "Software or website",
+    community: "Community waitlist",
+  },
+} as const;
 
 const MAX_FIELD_LENGTH = 160;
 const MAX_MESSAGE_LENGTH = 4000;
@@ -30,13 +57,13 @@ function getTextField(data: FormData, key: string) {
 }
 
 function getSmtpConfig() {
-  const host = import.meta.env.SMTP_HOST;
-  const port = Number(import.meta.env.SMTP_PORT ?? 465);
-  const user = import.meta.env.SMTP_USER;
-  const pass = import.meta.env.SMTP_PASS;
-  const to = import.meta.env.CONTACT_TO_EMAIL;
-  const fromEmail = import.meta.env.SMTP_FROM_EMAIL || user;
-  const fromName = import.meta.env.SMTP_FROM_NAME || "Jonathan Bello Portfolio";
+  const host = SMTP_HOST;
+  const port = Number(SMTP_PORT ?? 465);
+  const user = SMTP_USER;
+  const pass = SMTP_PASS;
+  const to = CONTACT_TO_EMAIL;
+  const fromEmail = SMTP_FROM_EMAIL || user;
+  const fromName = SMTP_FROM_NAME || "Jonathan Bello Portfolio";
 
   if (!host || !port || !user || !pass || !to || !fromEmail) {
     return null;
@@ -45,7 +72,7 @@ function getSmtpConfig() {
   return {
     host,
     port,
-    secure: import.meta.env.SMTP_SECURE !== "false",
+    secure: SMTP_SECURE !== "false",
     user,
     pass,
     to,
@@ -69,6 +96,8 @@ export const POST: APIRoute = async ({ request }) => {
   const email = getTextField(data, "email");
   const message = getTextField(data, "message");
   const company = getTextField(data, "company");
+  const intentKey = getTextField(data, "intent");
+  const intent = (INTENTS.es as Record<string, string>)[intentKey] ?? "Sin tipo";
   const text = messages[lang];
 
   if (company) {
@@ -126,10 +155,11 @@ export const POST: APIRoute = async ({ request }) => {
       from: smtpConfig.from,
       to: smtpConfig.to,
       replyTo: `${name} <${email}>`,
-      subject: `Nuevo mensaje de portafolio: ${name}`,
+      subject: `[${intent}] Nuevo mensaje de ${name}`,
       text: [
         "Nuevo mensaje desde el formulario del portafolio.",
         "",
+        `Tipo: ${intent}`,
         `Nombre: ${name}`,
         `Email: ${email}`,
         "",
@@ -138,6 +168,7 @@ export const POST: APIRoute = async ({ request }) => {
       ].join("\n"),
       html: `
         <h2>Nuevo mensaje desde el formulario del portafolio</h2>
+        <p><strong>Tipo:</strong> ${escapeHtml(intent)}</p>
         <p><strong>Nombre:</strong> ${safeName}</p>
         <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Mensaje:</strong></p>

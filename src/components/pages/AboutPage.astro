@@ -1,57 +1,142 @@
 ---
-import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
+
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 
-import { Image } from "astro:assets";
-import MyImage from "@assets/brand/me.svg";
-import CharacterCard from "./about/CharacterCard.astro";
-import Stats from "./about/Stats.astro";
-import AboutCard from "@components/cards/AboutCard.astro";
+type Belief = { title: string; text: string };
+type Row = { period: string; role: string; place: string };
+
+const paragraphs: string[] = t("about.story.paragraphs");
+const beliefs: Belief[] = t("about.beliefs.items");
+const experience: Row[] = t("about.experience.items");
+const education: Row[] = t("about.education.items");
+
+// Iconos de "Lo que creo": juego, IA y proyecto propio
+const beliefIcons = [
+  "M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-2a5 5 0 0 1 5-5z",
+  "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v4M17 18h4",
+  "M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3zM9.5 20h5",
+];
+
+const lists = [
+  { title: t("about.experience.title"), rows: experience },
+  { title: t("about.education.title"), rows: education },
+];
 ---
 
-<section class={`container px-4 lg:px-0 py-16 `}>
-  <div class={`mx-auto`}>
-    <!-- Hero estilo menú de videojuego -->
-    <header class={`text-center mb-8`}>
+<!-- Portada -->
+<section class="w-full px-3 pt-3 lg:pt-6 xl:px-0">
+  <RevealOnView class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 px-6 py-14 text-neutral-50 sm:px-10 lg:rounded-[3rem] lg:px-14 lg:py-20">
+    <div
+      class="pointer-events-none absolute -right-24 -bottom-32 size-[30rem] rounded-full bg-primary-600/25 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-3xl">
       <h1
-        class={`text-4xl lg:text-5xl font-title font-bold text-neutral-900 dark:text-neutral-100 mb-4`}
+        class="rise mt-4 font-title text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+        style="--delay:0.1s"
       >
-        {t("about.title")}
+        {t("about.hero.title")}
       </h1>
-      <p class={`text-lg text-neutral-800 dark:text-neutral-300`}>
-        {t("about.description")}
+      <p class="rise mt-6 font-text text-lg text-neutral-300 lg:text-xl" style="--delay:0.25s">
+        {t("about.hero.text")}
       </p>
-    </header>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Avatar flotante 3D -->
-      <CharacterCard />
-
-      <Stats />
-
-      <!-- Tarjetas estilo stats de personaje -->
-      <div
-        class={`grid grid-cols-1 md:grid-cols-3 md:col-span-2 lg:col-span-3 gap-8`}
-      >
-        <!-- Historia -->
-        <AboutCard
-          title={t("about.myHistory.title")}
-          description={t("about.myHistory.description")}
-        />
-
-        <!-- Experiencia -->
-        <AboutCard
-          title={t("about.myExperience.title")}
-          description={t("about.myExperience.description")}
-        />
-
-        <!-- Visión -->
-        <AboutCard
-          title={t("about.myVision.title")}
-          description={t("about.myVision.description")}
-        />
-      </div>
     </div>
+  </RevealOnView>
+</section>
+
+<!-- Historia -->
+<section class="container px-4 py-16 lg:px-0 lg:py-24">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <h2 class="font-title text-3xl font-semibold tracking-tight lg:text-5xl">
+      {t("about.story.title")}
+    </h2>
+    <div class="flex flex-col gap-5 font-text text-lg text-neutral-700 dark:text-neutral-300">
+      {paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Lo que creo -->
+<section class="container px-4 pb-16 lg:px-0 lg:pb-24">
+  <h2 class="mb-10 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+    {t("about.beliefs.title")}
+  </h2>
+  <RevealOnView class="block">
+    <ul class="grid gap-4 md:grid-cols-3">
+      {beliefs.map((item, index) => (
+        <li
+          class="rise rounded-[2rem] bg-neutral-100 p-6 lg:p-8 dark:bg-neutral-900"
+          style={`--delay:${index * 0.12}s`}
+        >
+          <svg
+            class="mb-4 size-10 rounded-full bg-primary-100 p-2 text-primary-700 dark:bg-primary-950 dark:text-primary-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              class="draw"
+              pathLength="1"
+              d={beliefIcons[index]}
+              style={`--delay:${0.3 + index * 0.15}s`}
+            />
+          </svg>
+          <h3 class="font-title text-xl font-semibold">{item.title}</h3>
+          <p class="mt-2 font-text text-neutral-600 dark:text-neutral-300">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </RevealOnView>
+</section>
+
+<!-- Experiencia y formación, en orden cronológico -->
+<section class="container px-4 pb-16 lg:px-0 lg:pb-24">
+  <div class="grid gap-10 lg:grid-cols-2">
+    {lists.map((list) => (
+      <RevealOnView class="block">
+        <h2 class="mb-6 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+          {list.title}
+        </h2>
+        <ol class="flex flex-col gap-3">
+          {list.rows.map((row, index) => (
+            <li
+              class="rise rounded-[1.5rem] border border-neutral-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900"
+              style={`--delay:${index * 0.12}s`}
+            >
+              <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
+                {row.period}
+              </p>
+              <h3 class="mt-1 font-title text-lg font-semibold">{row.role}</h3>
+              <p class="mt-1 font-text text-neutral-600 dark:text-neutral-300">{row.place}</p>
+            </li>
+          ))}
+        </ol>
+      </RevealOnView>
+    ))}
+  </div>
+</section>
+
+<!-- Cierre -->
+<section class="w-full px-3 pb-12 xl:px-0">
+  <div class="container mx-auto flex flex-col items-start gap-6 rounded-[2rem] bg-primary-700 px-6 py-12 text-white sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:rounded-[3rem] lg:px-14">
+    <h2 class="max-w-xl font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+      {t("about.cta.title")}
+    </h2>
+    <a
+      href={translatePath("/contact")}
+      class="rounded-full bg-white px-7 py-3 font-text font-semibold text-primary-800 transition hover:scale-105"
+    >
+      {t("about.cta.btn")}
+    </a>
   </div>
 </section>
