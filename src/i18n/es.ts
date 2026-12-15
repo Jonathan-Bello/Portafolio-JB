@@ -194,6 +194,15 @@ const es = {
       text: "Hoy hago lo mismo: dejo que mis alumnos prueben, se equivoquen y descubran su vocación con proyectos propios.",
       btn: "Conoce mi historia",
     },
+    learn: {
+      title: "Aprende conmigo",
+      text: "Cursos, talleres y videos para aprender construyendo.",
+      items: [
+        { title: "Astro desde cero", text: "Mi curso en EDteam: 4.5 de 5 con 424 estudiantes.", cta: "Ver el curso" },
+        { title: "Taller de portafolio", text: "Armas tu portafolio profesional con Astro, paso a paso.", cta: "Ver el taller" },
+        { title: "Canal de YouTube", text: "Unity, Unreal, Git e IA explicados con proyectos.", cta: "Ir al canal" },
+      ],
+    },
     community: {
       title: "Estoy armando una comunidad",
       text: "Cuando abra el espacio para alumnos y gente que quiere llevar sus ideas lejos, te aviso. Solo ese correo, sin spam.",

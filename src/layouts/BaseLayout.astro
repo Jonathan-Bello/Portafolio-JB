@@ -15,6 +15,8 @@ interface Props {
   type?: "website" | "article";
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  /** Rutas equivalentes en cada idioma, para fichas con slug distinto. */
+  alternates?: { es?: string; en?: string };
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   type = "website",
   noindex = false,
   jsonLd,
+  alternates,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -64,23 +67,33 @@ const staticHreflangPaths = new Set([
   "/aviso-de-privacidad/",
   "/en/privacy-notice/",
 ]);
-const esPath = normalizedPath === "/en/privacy-notice/"
-  ? "/aviso-de-privacidad/"
-  : normalizedPath.startsWith("/en")
-    ? normalizedPath.replace(/^\/en/, "") || "/"
-    : normalizedPath;
-const enPath = normalizedPath === "/aviso-de-privacidad/"
-  ? "/en/privacy-notice/"
-  : normalizedPath.startsWith("/en")
-    ? normalizedPath
-    : `/en${normalizedPath === "/" ? "/" : normalizedPath}`;
-const alternateLinks = staticHreflangPaths.has(normalizedPath)
+const esPath =
+  normalizedPath === "/en/privacy-notice/"
+    ? "/aviso-de-privacidad/"
+    : normalizedPath.startsWith("/en")
+      ? normalizedPath.replace(/^\/en/, "") || "/"
+      : normalizedPath;
+const enPath =
+  normalizedPath === "/aviso-de-privacidad/"
+    ? "/en/privacy-notice/"
+    : normalizedPath.startsWith("/en")
+      ? normalizedPath
+      : `/en${normalizedPath === "/" ? "/" : normalizedPath}`;
+const alternateLinks = alternates
   ? [
-      { lang: "es-MX", href: new URL(esPath, site).toString() },
-      { lang: "en", href: new URL(enPath, site).toString() },
-      { lang: "x-default", href: new URL(esPath, site).toString() },
+      ...(alternates.es ? [{ lang: "es-MX", href: new URL(alternates.es, site).toString() }] : []),
+      ...(alternates.en ? [{ lang: "en", href: new URL(alternates.en, site).toString() }] : []),
+      ...(alternates.es
+        ? [{ lang: "x-default", href: new URL(alternates.es, site).toString() }]
+        : []),
     ]
-  : [];
+  : staticHreflangPaths.has(normalizedPath)
+    ? [
+        { lang: "es-MX", href: new URL(esPath, site).toString() },
+        { lang: "en", href: new URL(enPath, site).toString() },
+        { lang: "x-default", href: new URL(esPath, site).toString() },
+      ]
+    : [];
 
 const personSchema = {
   "@type": "Person",
@@ -168,17 +181,12 @@ const schema = {
     <meta name="viewport" content="width=device-width" />
     <title>{boundedSiteTitle}</title>
     <meta name="description" content={metaDescription} />
-    <meta
-      name="robots"
-      content={shouldNoindex ? "noindex,nofollow" : "index,follow"}
-    />
+    <meta name="robots" content={shouldNoindex ? "noindex,nofollow" : "index,follow"} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {
-      alternateLinks.map((alternate) => (
-        <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
-      ))
-    }
+    {alternateLinks.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
+    ))}
     <meta property="og:title" content={boundedSiteTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content={type} />
@@ -195,10 +203,7 @@ const schema = {
     <script is:inline>
       function applyStoredTheme() {
         const savedTheme = localStorage.getItem("theme");
-        document.documentElement.classList.toggle(
-          "dark",
-          savedTheme === "dark",
-        );
+        document.documentElement.classList.toggle("dark", savedTheme === "dark");
       }
 
       try {
@@ -239,12 +244,9 @@ const schema = {
     <Font cssVariable="--font-manrope" preload />
     <Font cssVariable="--font-poppins" preload />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
     <ClientRouter />
   </head>
-  <body
-    class="flex flex-col min-h-screen bg-neutral-50 dark:bg-neutral-800 dark:text-neutral-100"
-  >
+  <body class="flex flex-col min-h-screen bg-neutral-50 dark:bg-neutral-800 dark:text-neutral-100">
     <Header />
     <main class="flex-1 w-full mx-auto pt-16 flex flex-col items-center">
       <slot />

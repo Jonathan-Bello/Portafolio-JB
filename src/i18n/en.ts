@@ -194,6 +194,15 @@ const en = {
       text: "Today I do the same: I let my students try, fail and discover their calling with projects of their own.",
       btn: "Read my story",
     },
+    learn: {
+      title: "Learn with me",
+      text: "Courses, workshops and videos to learn by building.",
+      items: [
+        { title: "Astro from scratch", text: "My EDteam course: 4.5 out of 5 from 424 students.", cta: "See the course" },
+        { title: "Portfolio workshop", text: "Build your professional portfolio with Astro, step by step.", cta: "See the workshop" },
+        { title: "YouTube channel", text: "Unity, Unreal, Git and AI explained through projects.", cta: "Visit the channel" },
+      ],
+    },
     community: {
       title: "I'm building a community",
       text: "When I open the space for students and people who want to take their ideas far, I'll let you know. Just that one email, no spam.",

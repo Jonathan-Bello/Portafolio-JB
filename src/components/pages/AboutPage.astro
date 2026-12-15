@@ -11,6 +11,30 @@ type WorkItem = { title: string; text: string };
 
 const paragraphs: string[] = t("about.story.paragraphs");
 const timeline: TimelineItem[] = t("about.timeline.items");
+
+// Camino en S: cada fila mide ROW rem y el viewBox usa 16 unidades por rem
+const ROW = 8.5;
+const ROW_UNITS = ROW * 16;
+const points = timeline.map((_, index) => ({
+  x: index % 2 === 0 ? 12 : 68,
+  y: ROW_UNITS * index + ROW_UNITS / 2,
+}));
+const snake = points
+  .map((point, index) => {
+    if (index === 0) return `M ${point.x} ${point.y}`;
+    const prev = points[index - 1];
+    const mid = ROW_UNITS / 2;
+    return `C ${prev.x} ${prev.y + mid} ${point.x} ${point.y - mid} ${point.x} ${point.y}`;
+  })
+  .join(" ");
+
+// Iconos de "Cómo trabajo contigo", en el mismo orden que los textos
+const workIcons = [
+  "M4 5h16v11H9l-4 4v-4H4z",
+  "M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3zM9.5 20h5",
+  "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v4M17 18h4",
+  "M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4",
+];
 const work: WorkItem[] = t("about.work.items");
 const roles: string[] = t("home.hero.roles");
 ---
@@ -58,29 +82,61 @@ const roles: string[] = t("home.hero.roles");
   </div>
 </section>
 
-<!-- Línea de tiempo animada: la línea se dibuja y cada hito sube al aparecer -->
+<!-- Línea de tiempo serpenteante: el camino se dibuja y cada hito aparece sobre la curva -->
 <section class="container px-4 pb-16 lg:px-0 lg:pb-24">
   <h2 class="mb-10 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
     {t("about.timeline.title")}
   </h2>
   <RevealOnView class="block">
-    <ol class="relative ml-3 flex flex-col gap-8 border-l-0 pl-8 lg:ml-6 lg:pl-12">
-      <div
-        class="grow-y absolute top-2 bottom-2 left-[0.1rem] w-[3px] rounded-full bg-primary-500"
-        style="--dur:2.4s"
+    <div class="relative">
+      <svg
+        class="absolute top-0 left-0 w-16 lg:w-24"
+        style={`height:${timeline.length * ROW}rem`}
+        viewBox={`0 0 80 ${timeline.length * ROW_UNITS}`}
+        fill="none"
         aria-hidden="true"
-      ></div>
-      {timeline.map((item, index) => (
-        <li class="rise relative" style={`--delay:${0.25 + index * 0.18}s`}>
-          <span class="absolute top-1.5 -left-[2.65rem] size-4 rounded-full border-4 border-primary-600 bg-neutral-50 lg:-left-[3.65rem] dark:bg-neutral-800" />
-          <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
-            {item.year}
-          </p>
-          <h3 class="font-title text-xl font-semibold">{item.title}</h3>
-          <p class="mt-1 max-w-2xl font-text text-neutral-600 dark:text-neutral-300">{item.text}</p>
-        </li>
-      ))}
-    </ol>
+      >
+        <path
+          class="draw"
+          pathLength="1"
+          d={snake}
+          stroke="#fd3836"
+          stroke-width="3"
+          stroke-linecap="round"
+          style="--dur:3s"
+        ></path>
+        {points.map((point, index) => (
+          <g transform={`translate(${point.x} ${point.y})`}>
+            <g class="pop" style={`--delay:${0.3 + index * 0.35}s`}>
+              <circle
+                r="8"
+                class="fill-neutral-50 dark:fill-neutral-900"
+                stroke="#c20f0f"
+                stroke-width="4"
+              ></circle>
+            </g>
+          </g>
+        ))}
+      </svg>
+      <ol>
+        {timeline.map((item, index) => (
+          <li
+            class="rise flex items-center pl-20 lg:pl-32"
+            style={`height:${ROW}rem;--delay:${0.25 + index * 0.35}s`}
+          >
+            <div>
+              <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
+                {item.year}
+              </p>
+              <h3 class="font-title text-xl font-semibold">{item.title}</h3>
+              <p class="mt-1 max-w-2xl font-text text-neutral-600 dark:text-neutral-300">
+                {item.text}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </RevealOnView>
 </section>
 
@@ -96,6 +152,23 @@ const roles: string[] = t("home.hero.roles");
           class="rise rounded-[2rem] bg-neutral-100 p-6 dark:bg-neutral-900"
           style={`--delay:${index * 0.1}s`}
         >
+          <svg
+            class="mb-4 size-10 rounded-full bg-primary-100 p-2 text-primary-700 dark:bg-primary-950 dark:text-primary-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              class="draw"
+              pathLength="1"
+              d={workIcons[index]}
+              style={`--delay:${0.3 + index * 0.1}s`}
+            />
+          </svg>
           <h3 class="font-title text-lg font-semibold">{item.title}</h3>
           <p class="mt-2 font-text text-sm text-neutral-600 lg:text-base dark:text-neutral-300">
             {item.text}

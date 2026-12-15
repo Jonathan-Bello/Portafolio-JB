@@ -4,6 +4,7 @@ import BaseLayout from "./BaseLayout.astro";
 import { getLangFromUrl } from "@i18n/utils";
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
+import { ENTRY_PAIRS } from "@data/entryPairs";
 import { useTranslations, useTranslatedPath } from "@i18n/utils";
 import Prose from "./Prose.astro";
 import Button from "@components/buttons/Button.astro";
@@ -31,6 +32,31 @@ const { entry, transitionName, blog } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+
+// Versión de esta ficha en el otro idioma (si existe), para hreflang
+const [, kind, slug] =
+  Astro.url.pathname
+    .replace(/^\/en\//, "/")
+    .replace(/\/$/, "")
+    .match(/^\/(projects|blogs)\/([^/]+)$/) ?? [];
+let alternates: { es?: string; en?: string } | undefined;
+if (kind && slug) {
+  const other = lang === "es" ? "en" : "es";
+  const pairs = ENTRY_PAIRS[kind as "projects" | "blogs"];
+  const mapped =
+    lang === "es" ? pairs[slug] : Object.keys(pairs).find((key) => pairs[key] === slug);
+  const otherSlug = mapped ?? slug;
+  const exists = (await getCollection(kind as "projects" | "blogs")).some(
+    (entry) => entry.id === `${other}/${otherSlug}`,
+  );
+  if (exists) {
+    const path = (l: string, sl: string) => `${l === "en" ? "/en" : ""}/${kind}/${sl}/`;
+    alternates = {
+      es: path("es", lang === "es" ? slug : otherSlug),
+      en: path("en", lang === "en" ? slug : otherSlug),
+    };
+  }
+}
 
 // Imagen para redes: portada recortada a 1200x630 en JPG
 const og = await getImage({
@@ -82,6 +108,7 @@ const entryUrlLabel = entry.urlLabel ?? (lang === "es" ? "Ver sitio publicado" :
   type="article"
   image={og.src}
   jsonLd={jsonLd}
+  alternates={alternates}
 >
   <section class="bg-neutral-100 dark:bg-neutral-950 rounded-2xl py-12 container mb-12">
     <Image
