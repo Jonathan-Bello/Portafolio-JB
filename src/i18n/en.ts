@@ -73,13 +73,6 @@ const en = {
         btn: "Read",
       },
     },
-    signature: {
-      eyebrow: "My rule in class",
-      before: "This is the place where you have to",
-      accent: "make mistakes.",
-      description:
-        "You learn more from projects of your own than from orders. Failing here is cheap, and it's the best way to go far.",
-    },
     achievements: {
       title: "Achievements unlocked",
       subtitle: "Contests and recognitions along my path as a student and mentor.",
@@ -251,7 +244,6 @@ const en = {
       ctaTitle: "Got an idea?",
       ctaText: "You bring the idea, I help you take it far.",
       ctaBtn: "Write me",
-      signature: "This is the place where you have to make mistakes.",
     },
     banner: {
       title: "Blog",

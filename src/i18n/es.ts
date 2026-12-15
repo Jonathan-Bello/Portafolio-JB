@@ -73,13 +73,6 @@ const es = {
         btn: "Leer",
       },
     },
-    signature: {
-      eyebrow: "Mi regla en clase",
-      before: "Aquí es donde te tienes que",
-      accent: "equivocar.",
-      description:
-        "Con proyectos propios se aprende más que con órdenes. Equivocarte aquí sale barato, y es la mejor forma de llegar lejos.",
-    },
     achievements: {
       title: "Logros desbloqueados",
       subtitle: "Concursos y reconocimientos de mi camino como estudiante y mentor.",
@@ -252,7 +245,6 @@ const es = {
       ctaTitle: "¿Tienes una idea?",
       ctaText: "Tú pon la idea, yo te ayudo a llevarla lejos.",
       ctaBtn: "Escríbeme",
-      signature: "Aquí es donde te tienes que equivocar.",
     },
     banner: {
       title: "Blog",

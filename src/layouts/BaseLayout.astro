@@ -35,6 +35,8 @@ const normalizedPath =
   Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
     ? Astro.url.pathname
     : `${Astro.url.pathname}/`;
+// WebSite solo en la portada, como recomienda Google para el nombre del sitio
+const isHome = normalizedPath === "/" || normalizedPath === "/en/";
 const siteTitle =
   normalizedPath === "/"
     ? `Jonathan Alexis Bello L${String.fromCharCode(243)}pez | Docente, mentor de proyectos y desarrollador de software`
@@ -170,7 +172,7 @@ const websiteSchema = {
 
 const schema = {
   "@context": "https://schema.org",
-  "@graph": jsonLd ? [personSchema, websiteSchema, jsonLd] : [personSchema, websiteSchema],
+  "@graph": [personSchema, ...(isHome ? [websiteSchema] : []), ...(jsonLd ? [jsonLd] : [])],
 };
 ---
 

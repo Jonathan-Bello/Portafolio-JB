@@ -6,6 +6,12 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
+  jsonLd={{
+    "@type": "ProfilePage",
+    "@id": "https://jonathanbello.com/about#profile",
+    mainEntity: { "@id": "https://jonathanbello.com/#person" },
+    dateModified: new Date().toISOString(),
+  }}
   title="About me"
   description="About Jonathan Alexis Bello López: teacher, project mentor and software developer. Master's in Computer Systems with an AI specialization (degree in process)."
 >
