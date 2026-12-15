@@ -8,6 +8,7 @@ import {
 import type { CollectionEntry } from "astro:content";
 import ButtonCategory from "@components/buttons/ButtonCategory.astro";
 import { getEntries } from "astro:content";
+import { CheckBadgeIcon } from "@heroicons/react/24/solid";
 
 const lang = getLangFromUrl(Astro.url);
 const translatePath = useTranslatedPath(lang);
@@ -57,6 +58,14 @@ const projectIdCleaned = project.id.replace(`${lang}/`, "");
         <p class="text-neutral-700 dark:text-neutral-200 mt-2 line-clamp-3">
           {project.data.description}
         </p>
+        {
+          project.data.result && (
+            <p class="mt-3 flex items-start gap-2 rounded-2xl bg-primary-50 px-3 py-2 font-text text-sm font-medium text-primary-900 dark:bg-primary-950 dark:text-primary-100">
+              <CheckBadgeIcon className="mt-0.5 size-4 shrink-0 text-primary-700 dark:text-primary-400" />
+              {project.data.result}
+            </p>
+          )
+        }
       </div>
     </a>
 

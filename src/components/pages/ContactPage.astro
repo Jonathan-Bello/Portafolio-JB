@@ -1,15 +1,14 @@
 ---
-import {
-  EnvelopeIcon,
-  MapPinIcon,
-  DocumentTextIcon,
-} from "@heroicons/react/24/outline";
+import { ClockIcon, DocumentTextIcon, EnvelopeIcon, MapPinIcon } from "@heroicons/react/24/outline";
 
+import BannerSmall from "@components/banners/BannerSmall.astro";
 import ContactForm from "@components/forms/ContactForm.astro";
-import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 const formLabels = {
   name: t("contact.form.name"),
   email: t("contact.form.email"),
@@ -18,94 +17,62 @@ const formLabels = {
   sending: t("contact.form.sending"),
   fallbackError: t("contact.form.error"),
 };
+const privacy = {
+  before: t("contact.privacy.before"),
+  link: t("contact.privacy.link"),
+  href: lang === "es" ? "/aviso-de-privacidad/" : "/en/privacy-notice/",
+};
+
+const info = [
+  { icon: EnvelopeIcon, title: t("contact.infoContact.emailTitle"), value: t("contact.infoContact.emailValue"), href: `mailto:${t("contact.infoContact.emailValue")}` },
+  { icon: MapPinIcon, title: t("contact.infoContact.locationTitle"), value: t("contact.infoContact.locationValue") },
+  { icon: ClockIcon, title: lang === "es" ? "Tiempo de respuesta" : "Response time", value: t("contact.response") },
+  { icon: DocumentTextIcon, title: t("contact.cv.title"), value: t("contact.cv.status") },
+];
 ---
 
-<section class={`container px-4 lg:px-0 py-16`}>
-  <div>
-    <div class="text-center mb-12">
-      <h1
-        class={`text-4xl lg:text-5xl font-title font-semibold text-neutral-900 dark:text-neutral-100 mb-4`}
-      >
-        {t("contact.title")}
-      </h1>
-      <p class="text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto">
-        {t("contact.description")}
-      </p>
-    </div>
+<BannerSmall title={t("contact.title")} description={t("contact.description")} />
 
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="flex flex-col gap-4">
-        <div class="bg-neutral-50 dark:bg-neutral-900 rounded-xl shadow-md p-6">
-          <h2
-            class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mb-4"
-          >
-            {t("contact.infoContact.title")}
-          </h2>
-          <div class="space-y-4">
-            <div class="flex items-center">
-              <div class="bg-primary-100 p-3 rounded-full mr-4">
-                <EnvelopeIcon
-                  className="h-6 w-6 text-primary-600 dark:text-primary-400"
-                />
-              </div>
+<section class="container px-4 py-12 lg:px-0 lg:py-16">
+  <RevealOnView class="block">
+    <div class="grid gap-6 lg:grid-cols-3">
+      <ul class="flex flex-col gap-4">
+        {
+          info.map((item, index) => (
+            <li
+              class="rise flex items-start gap-4 rounded-[2rem] border border-neutral-200 p-5 dark:border-neutral-700"
+              style={`--delay:${index * 0.1}s`}
+            >
+              <span class="rounded-full bg-primary-100 p-3 dark:bg-primary-950">
+                <item.icon className="size-6 text-primary-700 dark:text-primary-400" />
+              </span>
               <div>
-                <h3 class="text-neutral-900 dark:text-neutral-100 font-medium">
-                  {t("contact.infoContact.emailTitle")}
-                </h3>
-                <a
-                  href={`mailto:${t("contact.infoContact.emailValue")}`}
-                  class="text-neutral-600 dark:text-neutral-300 hover:underline"
-                >
-                  {t("contact.infoContact.emailValue")}
-                </a>
+                <h2 class="font-title font-semibold">{item.title}</h2>
+                {item.href ? (
+                  <a href={item.href} class="font-text text-neutral-600 hover:underline dark:text-neutral-300">
+                    {item.value}
+                  </a>
+                ) : (
+                  <p class="font-text text-neutral-600 dark:text-neutral-300">{item.value}</p>
+                )}
               </div>
-            </div>
-
-            <div class="flex items-center">
-              <div class="bg-primary-100 p-3 rounded-full mr-4">
-                <MapPinIcon
-                  className="h-6 w-6 text-primary-600 dark:text-primary-400"
-                />
-              </div>
-              <div>
-                <h3 class="text-neutral-900 dark:text-neutral-100 font-medium">
-                  {t("contact.infoContact.locationTitle")}
-                </h3>
-                <p class="text-neutral-600 dark:text-neutral-300">
-                  {t("contact.infoContact.locationValue")}
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center">
-              <div class="bg-primary-100 p-3 rounded-full mr-4">
-                <DocumentTextIcon
-                  className="h-6 w-6 text-primary-600 dark:text-primary-400"
-                />
-              </div>
-              <div>
-                <h3 class="text-neutral-900 dark:text-neutral-100 font-medium">
-                  {t("contact.cv.title")}
-                </h3>
-                <p class="text-neutral-600 dark:text-neutral-300">
-                  {t("contact.cv.status")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+            </li>
+          ))
+        }
+      </ul>
 
       <div
-        class="bg-neutral-50 dark:bg-neutral-900 rounded-xl shadow-md p-6 lg:col-span-2"
+        class="rise rounded-[2rem] bg-neutral-100 p-6 sm:p-8 lg:col-span-2 dark:bg-neutral-900"
+        style="--delay:0.2s"
       >
-        <h2
-          class="text-2xl font-semibold text-neutral-900 dark:text-neutral-100 mb-6"
-        >
-          {t("contact.form.title")}
-        </h2>
-        <ContactForm labels={formLabels} lang={lang} />
+        <ContactForm
+          labels={formLabels}
+          lang={lang}
+          intentsTitle={t("contact.intents.title")}
+          intents={t("contact.intents.items")}
+          privacy={privacy}
+        />
       </div>
     </div>
-  </div>
+  </RevealOnView>
 </section>

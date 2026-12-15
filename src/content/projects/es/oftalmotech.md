@@ -2,6 +2,7 @@
 id: "oftalmotech"
 title: "OftalmoTech"
 description: "Sistema de apoyo diagnóstico para detectar retinopatía diabética mediante imágenes de fondo de ojo, inteligencia artificial y un adaptador impreso en 3D, pensado para comunidades rurales."
+result: "Etapa nacional de InnovaTecNM 2025 en Pachuca."
 publishDate: 2025-11-28
 cover: "@assets/coversProjects/academicos/oftalmotech_thumbnail.webp"
 techs:

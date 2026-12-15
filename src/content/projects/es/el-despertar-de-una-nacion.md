@@ -2,6 +2,7 @@
 id: "el-despertar-de-una-nacion"
 title: "El despertar de una nación"
 description: "Videojuego educativo sobre la Independencia de México, desarrollado para acercar la historia a través de una experiencia interactiva."
+result: "1.er lugar estatal en Prototipos 2018."
 publishDate: 2018-05-25
 cover: "@assets/projects/academicos/prototipos-2018/cover-estatal.webp"
 techs:

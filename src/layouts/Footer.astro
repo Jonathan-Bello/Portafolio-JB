@@ -5,6 +5,7 @@ import iconLinkedin from "@assets/icons/linkedin.svg";
 import iconTwitter from "@assets/icons/twitter-x.svg";
 import iconInstagram from "@assets/icons/instagram.svg";
 import iconFacebook from "@assets/icons/facebook.svg";
+import iconYoutube from "@assets/icons/youtube.svg";
 
 import iconWordmark from "@assets/brand/Wordmark.svg";
 import iconDarkWordmark from "@assets/brand/WordMarkDark.svg";
@@ -72,6 +73,11 @@ const socialLabel = (network: string) =>
           label={socialLabel("Instagram")}
         />
         <ButtonSocial
+          href="https://www.youtube.com/@jonathan-bello"
+          icon={iconYoutube}
+          label={socialLabel("YouTube")}
+        />
+        <ButtonSocial
           href="https://www.facebook.com/JonathanBe110/"
           icon={iconFacebook}
           label={socialLabel("Facebook")}
@@ -135,7 +141,13 @@ const socialLabel = (network: string) =>
     <p
       class="text-neutral-50 font-title font-medium text-center text-base py-1"
     >
-      Jonathan Bello - 2026
+      Jonathan Bello - 2026 ·
+      <a
+        href={lang === "es" ? "/aviso-de-privacidad/" : "/en/privacy-notice/"}
+        class="underline hover:no-underline"
+      >
+        {t("footer.privacy")}
+      </a>
     </p>
   </div>
 </footer>

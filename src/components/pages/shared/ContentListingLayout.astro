@@ -29,18 +29,12 @@ const {
 } = Astro.props;
 ---
 
-<BannerSmall title={title} />
+<BannerSmall title={title} description={description} />
 
 <section
-  class="container px-4 lg:px-0 py-16 sm:py-20 lg:py-24
+  class="container px-4 lg:px-0 py-12 sm:py-14 lg:py-16
   grid grid-cols-1 lg:grid-cols-5 gap-4"
 >
-  <p
-    class="lg:col-span-5 max-w-3xl mx-auto -mt-8 mb-8 text-center text-neutral-700 dark:text-neutral-300"
-  >
-    {description}
-  </p>
-
   <CategoryNav
     title={categoryTitle}
     allLabel={categoryAllLabel}

@@ -2,6 +2,7 @@
 id: "cssgame-ai-thesis-en"
 title: "Educational CSS video game with AI"
 description: "A 2D metroidvania-style prototype for learning CSS through challenges, a code editor, AI-assisted feedback, and student evaluation."
+result: "With 50 students, the CSS score rose from 5.84 to 8.12 and usability reached 81.4 on the SUS scale."
 publishDate: 2026-05-30
 cover: "@assets/coversProjects/videojuegos/citadel_of_solar_souls_cover.png"
 techs:

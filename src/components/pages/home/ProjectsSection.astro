@@ -1,4 +1,5 @@
 ---
+import { FEATURED_PROJECTS } from "@data/featured";
 import Button from "@components/buttons/Button.astro";
 import ProjectCard from "@components/cards/ProjectCard.astro";
 import {
@@ -14,23 +15,12 @@ const translatePath = useTranslatedPath(lang);
 
 // Orden curado: primero mi tesis, luego cursos, juegos, IA y desarrollo web.
 // Si una entrada no existe en el idioma actual, simplemente se omite.
-const FEATURED_ORDER = [
-  "cssgame-tesis-ia",
-  "cursos-astro-edteam",
-  "taller-portafolio-astro-edteam",
-  "choosey-way",
-  "oftalmotech",
-  "gdd-css",
-  "volta-capital",
-  "thai-town",
-  "clinica-materno-fetal",
-];
 
 const entries = await getCollection("projects", ({ id, data }) => {
   return id.startsWith(lang) && data.isVisible !== false;
 });
 
-const currentProjects = FEATURED_ORDER.map((slug) =>
+const currentProjects = FEATURED_PROJECTS[lang].map((slug) =>
   entries.find((project) => project.id === `${lang}/${slug}`),
 )
   .filter((project) => project !== undefined)

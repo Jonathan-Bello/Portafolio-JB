@@ -93,7 +93,13 @@ const translatePath = useTranslatedPath(lang);
       </ul>
     </nav>
 
-    <div class="flex items-center gap-4 xl:w-32 2xl:w-36 justify-end">
+    <div class="flex items-center gap-4 justify-end">
+      <a
+        href={translatePath("/contact/")}
+        class="hidden lg:inline-flex items-center rounded-full bg-primary-700 px-4 py-1.5 font-text text-sm font-semibold text-white transition hover:bg-primary-800 hover:scale-105"
+      >
+        {t("nav.cta")}
+      </a>
       <LanguagePicker />
 
       <button

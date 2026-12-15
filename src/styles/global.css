@@ -4,9 +4,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-title: var(--font-poppins);
+  --font-text: var(--font-manrope);
+}
+
 @theme {
-  --font-title: Poppins, sans-serif;
-  --font-text: Manrope, sans-serif;
 
   --color-primary-50: #fff1f1;
   --color-primary-100: #ffe0e0;
@@ -176,6 +179,19 @@
 
 /* ===== Rediseño: animaciones SVG ===== */
 /* Los trazos usan pathLength="1" para dibujarse con un solo keyframe */
+.grow-y {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+[data-inview] .grow-y {
+  animation: grow-y var(--dur, 1.4s) cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) forwards;
+}
+@keyframes grow-y {
+  to {
+    transform: scaleY(1);
+  }
+}
+
 .draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -312,6 +328,10 @@
 @media (prefers-reduced-motion: reduce) {
   .draw {
     stroke-dashoffset: 0;
+    animation: none !important;
+  }
+  .grow-y {
+    transform: none;
     animation: none !important;
   }
   .pop,

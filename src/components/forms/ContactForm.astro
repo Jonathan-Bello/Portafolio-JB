@@ -9,9 +9,14 @@ interface Props {
     fallbackError: string;
   };
   lang: "es" | "en";
+  intentsTitle: string;
+  intents: { id: string; title: string; text: string }[];
+  privacy: { before: string; link: string; href: string };
 }
 
-const { labels, lang } = Astro.props;
+const { labels, lang, intentsTitle, intents, privacy } = Astro.props;
+const input =
+  "w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-neutral-800 transition duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100";
 ---
 
 <form
@@ -32,6 +37,31 @@ const { labels, lang } = Astro.props;
     class="hidden"
     aria-hidden="true"
   />
+  <fieldset>
+    <legend class="mb-3 font-title text-lg font-semibold">{intentsTitle}</legend>
+    <div class="grid gap-3 sm:grid-cols-2" data-intent-group>
+      {
+        intents.map((item, index) => (
+          <label class="cursor-pointer">
+            <input
+              type="radio"
+              name="intent"
+              value={item.id}
+              checked={index === 0}
+              class="peer sr-only"
+            />
+            <span class="block h-full rounded-2xl border border-neutral-300 p-4 transition peer-checked:border-primary-600 peer-checked:bg-primary-50 peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500 dark:border-neutral-700 dark:peer-checked:bg-primary-950">
+              <span class="block font-title font-semibold">{item.title}</span>
+              <span class="mt-1 block font-text text-sm text-neutral-600 dark:text-neutral-300">
+                {item.text}
+              </span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
   <div>
     <label
       for="name"
@@ -44,7 +74,7 @@ const { labels, lang } = Astro.props;
       id="name"
       name="name"
       required
-      class="w-full px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition duration-200 disabled:opacity-60"
+      class={input}
     />
   </div>
 
@@ -60,7 +90,7 @@ const { labels, lang } = Astro.props;
       id="email"
       name="email"
       required
-      class="w-full px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition duration-200 disabled:opacity-60"
+      class={input}
     />
   </div>
 
@@ -76,7 +106,7 @@ const { labels, lang } = Astro.props;
       name="message"
       rows="4"
       required
-      class="w-full px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 dark:focus:ring-neutral-600 transition duration-200 resize-y disabled:opacity-60"
+      class={input}
     ></textarea>
   </div>
 
@@ -84,11 +114,16 @@ const { labels, lang } = Astro.props;
     <button
       type="submit"
       data-contact-submit
-      class="font-semibold font-text rounded text-center inline-block hover:cursor-pointer bg-primary-700 text-neutral-100 py-3 px-5 text-base hover:bg-primary-800 transition-transform transform hover:scale-105 duration-200 ease-in-out disabled:cursor-wait disabled:opacity-60 disabled:transform-none"
+      class="inline-block rounded-full bg-primary-700 px-8 py-3 text-center font-text text-base font-semibold text-neutral-100 transition-transform duration-200 ease-in-out hover:scale-105 hover:cursor-pointer hover:bg-primary-800 disabled:transform-none disabled:cursor-wait disabled:opacity-60"
     >
       {labels.send}
     </button>
   </div>
+
+  <p class="text-center font-text text-sm text-neutral-600 dark:text-neutral-300">
+    {privacy.before}
+    <a href={privacy.href} class="underline hover:no-underline">{privacy.link}</a>.
+  </p>
 
   <p
     data-contact-status
@@ -132,6 +167,18 @@ const { labels, lang } = Astro.props;
     });
   }
 
+  // Si llegas desde "Avísame de la comunidad", la intención llega en la URL
+  function preselectIntent() {
+    const wanted = new URLSearchParams(location.search).get("intent");
+    if (!wanted) return;
+    const radio = document.querySelector<HTMLInputElement>(`input[name="intent"][value="${wanted}"]`);
+    if (radio) radio.checked = true;
+  }
+
   initContactForms();
-  document.addEventListener("astro:page-load", initContactForms);
+  preselectIntent();
+  document.addEventListener("astro:page-load", () => {
+    initContactForms();
+    preselectIntent();
+  });
 </script>

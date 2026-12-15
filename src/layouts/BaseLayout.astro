@@ -5,6 +5,8 @@ import Header from "./Header.astro";
 import { getLangFromUrl } from "../i18n/utils";
 import { ClientRouter } from "astro:transitions";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import Analytics from "@vercel/analytics/astro";
+import { Font } from "astro:assets";
 
 interface Props {
   title: string;
@@ -12,14 +14,16 @@ interface Props {
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description = `Jonathan Alexis Bello L${String.fromCharCode(243)}pez - docente, mentor de proyectos y desarrollador de software. T${String.fromCharCode(250)} pon la idea, yo te ayudo a llevarla lejos.`,
-  image = "/lettermark-dark.svg",
+  image = "/og-default.jpg",
   type = "website",
   noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -57,13 +61,19 @@ const staticHreflangPaths = new Set([
   "/en/blog/",
   "/en/contact/",
   "/en/projects/",
+  "/aviso-de-privacidad/",
+  "/en/privacy-notice/",
 ]);
-const esPath = normalizedPath.startsWith("/en")
-  ? normalizedPath.replace(/^\/en/, "") || "/"
-  : normalizedPath;
-const enPath = normalizedPath.startsWith("/en")
-  ? normalizedPath
-  : `/en${normalizedPath === "/" ? "/" : normalizedPath}`;
+const esPath = normalizedPath === "/en/privacy-notice/"
+  ? "/aviso-de-privacidad/"
+  : normalizedPath.startsWith("/en")
+    ? normalizedPath.replace(/^\/en/, "") || "/"
+    : normalizedPath;
+const enPath = normalizedPath === "/aviso-de-privacidad/"
+  ? "/en/privacy-notice/"
+  : normalizedPath.startsWith("/en")
+    ? normalizedPath
+    : `/en${normalizedPath === "/" ? "/" : normalizedPath}`;
 const alternateLinks = staticHreflangPaths.has(normalizedPath)
   ? [
       { lang: "es-MX", href: new URL(esPath, site).toString() },
@@ -117,6 +127,7 @@ const personSchema = {
     "https://www.instagram.com/jonathanbe110/",
     "https://x.com/Jonathan_Be110",
     "https://www.facebook.com/JonathanBe110/",
+    "https://www.youtube.com/@jonathan-bello",
     "https://www.linkedin.com/in/jonathan-alexis-bello/",
     "https://github.com/Jonathan-Bello",
   ],
@@ -146,7 +157,7 @@ const websiteSchema = {
 
 const schema = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, websiteSchema],
+  "@graph": jsonLd ? [personSchema, websiteSchema, jsonLd] : [personSchema, websiteSchema],
 };
 ---
 
@@ -225,12 +236,8 @@ const schema = {
     <link rel="manifest" href="/site.webmanifest" />
     <!--  -->
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=optional"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-poppins" preload />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
     <ClientRouter />
@@ -244,6 +251,7 @@ const schema = {
     </main>
     <Footer />
     <SpeedInsights />
+    <Analytics />
   </body>
 </html>
 

@@ -2,8 +2,11 @@
 import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import { getLangFromUrl } from "@i18n/utils";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
+import { getCollection } from "astro:content";
+import { useTranslations, useTranslatedPath } from "@i18n/utils";
 import Prose from "./Prose.astro";
+import Button from "@components/buttons/Button.astro";
 
 interface entry {
   title: string;
@@ -19,11 +22,46 @@ interface entry {
 interface Props {
   entry: entry;
   transitionName: string;
+  /** Solo para blog: id de la entrada (es/slug) y cuerpo en markdown. */
+  blog?: { id: string; body?: string };
 }
 
-const { entry, transitionName } = Astro.props;
+const { entry, transitionName, blog } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+// Imagen para redes: portada recortada a 1200x630 en JPG
+const og = await getImage({
+  src: entry.cover,
+  format: "jpeg",
+  width: 1200,
+  height: 630,
+  fit: "cover",
+});
+
+const words = blog?.body ? blog.body.split(/\s+/).filter(Boolean).length : 0;
+const readMinutes = Math.max(1, Math.round(words / 200));
+
+const related = blog
+  ? (await getCollection("blogs", ({ id }) => id.startsWith(`${lang}/`) && id !== blog.id))
+      .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+      .slice(0, 2)
+  : [];
+
+const jsonLd = blog
+  ? {
+      "@type": "BlogPosting",
+      headline: entry.title,
+      description: entry.description,
+      datePublished: entry.publishDate.toISOString(),
+      inLanguage: lang,
+      image: new URL(og.src, Astro.site).toString(),
+      author: { "@type": "Person", name: "Jonathan Bello", url: "https://jonathanbello.com" },
+      mainEntityOfPage: Astro.url.href,
+    }
+  : undefined;
 
 const formattedDate = new Intl.DateTimeFormat(lang, {
   dateStyle: "long",
@@ -38,7 +76,13 @@ const showEntryUrl = entryUrl && !isSamePage;
 const entryUrlLabel = entry.urlLabel ?? (lang === "es" ? "Ver sitio publicado" : "View live site");
 ---
 
-<BaseLayout title={entry.title} description={entry.description} type="article">
+<BaseLayout
+  title={entry.title}
+  description={entry.description}
+  type="article"
+  image={og.src}
+  jsonLd={jsonLd}
+>
   <section class="bg-neutral-100 dark:bg-neutral-950 rounded-2xl py-12 container mb-12">
     <Image
       class="w-full aspect-video object-cover h-96 lg:h-[30rem] xl:h-[36rem] rounded-2xl mb-8"
@@ -46,65 +90,92 @@ const entryUrlLabel = entry.urlLabel ?? (lang === "es" ? "Ver sitio publicado" :
       alt={entry.title}
       transition:name={transitionName}
     />
-    <h1 class="text-center font-title font-semibold text-4xl lg:text-5xl mb-8">
-      {entry.title}
-    </h1>
+    <h1 class="text-center font-title font-semibold text-4xl lg:text-5xl mb-8">{entry.title}</h1>
 
-    <p class="text-center font-title text-xl">{formattedDate}</p>
+    <p class="text-center font-title text-xl">
+      {blog && `${t("blog.entry.by")} Jonathan Bello · `}
+      {formattedDate}
+      {blog && ` · ${readMinutes} ${t("blog.entry.readMin")}`}
+    </p>
     <p class="max-w-3xl mx-auto mt-4 text-center text-neutral-700 dark:text-neutral-300">
       {entry.description}
     </p>
 
-    {
-      showEntryUrl && (
-        <div class="mt-6 flex justify-center">
-          <a
-            href={entryUrl.toString()}
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex items-center justify-center rounded-lg border border-neutral-300
+    {showEntryUrl && (
+      <div class="mt-6 flex justify-center">
+        <a
+          href={entryUrl.toString()}
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center justify-center rounded-lg border border-neutral-300
             bg-neutral-50 px-5 py-2 font-text font-semibold text-neutral-900 transition-colors
             hover:border-neutral-900 hover:bg-neutral-100 dark:border-neutral-700
             dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-100
             dark:hover:bg-neutral-800"
-          >
-            {entryUrlLabel}
-          </a>
-        </div>
-      )
-    }
+        >
+          {entryUrlLabel}
+        </a>
+      </div>
+    )}
   </section>
   <hr />
 
   <Prose>
     <slot />
 
-    {
-      entry.screenshots && entry.screenshots.length > 0 && (
-        <section>
-          <div class="grid gap-6">
-            {entry.screenshots.map((screenshot, index) => (
-              <figure>
-                <Image
-                  src={screenshot}
-                  alt={
-                    entry.screenshotCaptions?.[index] ??
-                    `Captura de ${entry.title}`
-                  }
-                  class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800"
-                />
-                {entry.screenshotCaptions?.[index] && (
-                  <figcaption class="mt-3 text-center text-sm text-neutral-600 dark:text-neutral-400">
-                    {entry.screenshotCaptions[index]}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
-        </section>
-      )
-    }
+    {entry.screenshots && entry.screenshots.length > 0 && (
+      <section>
+        <div class="grid gap-6">
+          {entry.screenshots.map((screenshot, index) => (
+            <figure>
+              <Image
+                src={screenshot}
+                alt={entry.screenshotCaptions?.[index] ?? `Captura de ${entry.title}`}
+                class="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800"
+              />
+              {entry.screenshotCaptions?.[index] && (
+                <figcaption class="mt-3 text-center text-sm text-neutral-600 dark:text-neutral-400">
+                  {entry.screenshotCaptions[index]}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
   </Prose>
 
+  {blog && (
+    <section class="container my-16 grid gap-8">
+      <div class="rounded-[2rem] bg-neutral-950 p-8 text-center text-white lg:p-12">
+        <p class="font-title text-2xl font-semibold lg:text-3xl">{t("blog.entry.ctaTitle")}</p>
+        <p class="mt-3 text-neutral-300">{t("blog.entry.ctaText")}</p>
+        <div class="mt-6 flex justify-center">
+          <Button href={translatePath("/contact")} text={t("blog.entry.ctaBtn")} />
+        </div>
+        <p class="mt-6 font-title text-sm text-primary-400">{t("blog.entry.signature")}</p>
+      </div>
+      {related.length > 0 && (
+        <div>
+          <h2 class="mb-4 font-title text-2xl font-semibold">{t("blog.entry.related")}</h2>
+          <ul class="grid gap-4 md:grid-cols-2">
+            {related.map((post) => (
+              <li>
+                <a
+                  href={translatePath(`/blogs/${post.id.split("/")[1]}`)}
+                  class="block rounded-[1.5rem] border border-neutral-200 p-5 transition-colors hover:border-primary-600 dark:border-neutral-800"
+                >
+                  <p class="font-title font-semibold">{post.data.title}</p>
+                  <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                    {post.data.description}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )}
   <slot name="footer" />
 </BaseLayout>

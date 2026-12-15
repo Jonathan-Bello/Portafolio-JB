@@ -27,6 +27,10 @@ if (!blog) {
 const { Content } = await render(blog);
 ---
 
-<EntryLayout entry={blog.data} transitionName={`blog-cover-${slug}`}>
+<EntryLayout
+  entry={blog.data}
+  transitionName={`blog-cover-${slug}`}
+  blog={{ id: blog.id, body: blog.body }}
+>
   <Content />
 </EntryLayout>

@@ -2,6 +2,7 @@
 id: "choosey-way"
 title: "El Viaje / Choosey Way"
 description: "Videojuego educativo de decisiones ramificadas para promover la reflexión sobre problemáticas que enfrentan las juventudes."
+result: "2.º lugar nacional en el ENEIT 2019."
 publishDate: 2020-09-25
 cover: "@assets/projects/academicos/choosey-way/juego/porta.webp"
 techs:

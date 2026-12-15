@@ -1,57 +1,122 @@
 ---
-import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
+
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 
-import { Image } from "astro:assets";
-import MyImage from "@assets/brand/me.svg";
-import CharacterCard from "./about/CharacterCard.astro";
-import Stats from "./about/Stats.astro";
-import AboutCard from "@components/cards/AboutCard.astro";
+type TimelineItem = { year: string; title: string; text: string };
+type WorkItem = { title: string; text: string };
+
+const paragraphs: string[] = t("about.story.paragraphs");
+const timeline: TimelineItem[] = t("about.timeline.items");
+const work: WorkItem[] = t("about.work.items");
+const roles: string[] = t("home.hero.roles");
 ---
 
-<section class={`container px-4 lg:px-0 py-16 `}>
-  <div class={`mx-auto`}>
-    <!-- Hero estilo menú de videojuego -->
-    <header class={`text-center mb-8`}>
-      <h1
-        class={`text-4xl lg:text-5xl font-title font-bold text-neutral-900 dark:text-neutral-100 mb-4`}
-      >
-        {t("about.title")}
-      </h1>
-      <p class={`text-lg text-neutral-800 dark:text-neutral-300`}>
-        {t("about.description")}
+<!-- Portada -->
+<section class="w-full px-3 pt-3 lg:pt-6 xl:px-0">
+  <RevealOnView class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 px-6 py-14 text-neutral-50 sm:px-10 lg:rounded-[3rem] lg:px-14 lg:py-20">
+    <div
+      class="pointer-events-none absolute -right-24 -bottom-32 size-[30rem] rounded-full bg-primary-600/25 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-3xl">
+      <p class="rise font-text text-sm font-semibold tracking-widest text-primary-400 uppercase">
+        {t("about.hero.eyebrow")}
       </p>
-    </header>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Avatar flotante 3D -->
-      <CharacterCard />
-
-      <Stats />
-
-      <!-- Tarjetas estilo stats de personaje -->
-      <div
-        class={`grid grid-cols-1 md:grid-cols-3 md:col-span-2 lg:col-span-3 gap-8`}
+      <h1
+        class="rise mt-4 font-title text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+        style="--delay:0.1s"
       >
-        <!-- Historia -->
-        <AboutCard
-          title={t("about.myHistory.title")}
-          description={t("about.myHistory.description")}
-        />
-
-        <!-- Experiencia -->
-        <AboutCard
-          title={t("about.myExperience.title")}
-          description={t("about.myExperience.description")}
-        />
-
-        <!-- Visión -->
-        <AboutCard
-          title={t("about.myVision.title")}
-          description={t("about.myVision.description")}
-        />
-      </div>
+        {t("about.hero.title")}
+      </h1>
+      <p class="rise mt-6 font-text text-lg text-neutral-300 lg:text-xl" style="--delay:0.25s">
+        {t("about.hero.text")}
+      </p>
+      <ul class="rise mt-6 flex flex-wrap gap-2 font-text text-sm" style="--delay:0.4s">
+        {roles.map((role) => (
+          <li class="rounded-full border border-neutral-700 px-3 py-1 text-neutral-200">{role}</li>
+        ))}
+      </ul>
     </div>
+  </RevealOnView>
+</section>
+
+<!-- Historia -->
+<section class="container px-4 py-16 lg:px-0 lg:py-24">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <h2 class="font-title text-3xl font-semibold tracking-tight lg:text-5xl">
+      {t("about.story.title")}
+    </h2>
+    <div class="flex flex-col gap-5 font-text text-lg text-neutral-700 dark:text-neutral-300">
+      {paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Línea de tiempo animada: la línea se dibuja y cada hito sube al aparecer -->
+<section class="container px-4 pb-16 lg:px-0 lg:pb-24">
+  <h2 class="mb-10 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+    {t("about.timeline.title")}
+  </h2>
+  <RevealOnView class="block">
+    <ol class="relative ml-3 flex flex-col gap-8 border-l-0 pl-8 lg:ml-6 lg:pl-12">
+      <div
+        class="grow-y absolute top-2 bottom-2 left-[0.1rem] w-[3px] rounded-full bg-primary-500"
+        style="--dur:2.4s"
+        aria-hidden="true"
+      ></div>
+      {timeline.map((item, index) => (
+        <li class="rise relative" style={`--delay:${0.25 + index * 0.18}s`}>
+          <span class="absolute top-1.5 -left-[2.65rem] size-4 rounded-full border-4 border-primary-600 bg-neutral-50 lg:-left-[3.65rem] dark:bg-neutral-800" />
+          <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
+            {item.year}
+          </p>
+          <h3 class="font-title text-xl font-semibold">{item.title}</h3>
+          <p class="mt-1 max-w-2xl font-text text-neutral-600 dark:text-neutral-300">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </RevealOnView>
+</section>
+
+<!-- Cómo trabajo -->
+<section class="container px-4 pb-16 lg:px-0 lg:pb-24">
+  <h2 class="mb-10 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+    {t("about.work.title")}
+  </h2>
+  <RevealOnView class="block">
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {work.map((item, index) => (
+        <li
+          class="rise rounded-[2rem] bg-neutral-100 p-6 dark:bg-neutral-900"
+          style={`--delay:${index * 0.1}s`}
+        >
+          <h3 class="font-title text-lg font-semibold">{item.title}</h3>
+          <p class="mt-2 font-text text-sm text-neutral-600 lg:text-base dark:text-neutral-300">
+            {item.text}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </RevealOnView>
+</section>
+
+<!-- Cierre -->
+<section class="w-full px-3 pb-12 xl:px-0">
+  <div class="container mx-auto flex flex-col items-start gap-6 rounded-[2rem] bg-primary-700 px-6 py-12 text-white sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:rounded-[3rem] lg:px-14">
+    <h2 class="max-w-xl font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+      {t("about.cta.title")}
+    </h2>
+    <a
+      href={translatePath("/contact")}
+      class="rounded-full bg-white px-7 py-3 font-text font-semibold text-primary-800 transition hover:scale-105"
+    >
+      {t("about.cta.btn")}
+    </a>
   </div>
 </section>

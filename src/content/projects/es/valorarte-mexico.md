@@ -2,6 +2,7 @@
 id: "valorarte-mexico"
 title: "ValorArte México: artesanos a la mano"
 description: "Aplicación móvil desarrollada para conectar directamente a artesanos con turistas y compradores, impulsar precios justos y visibilizar procesos artesanales."
+result: "Mejor Empresa del Año en JA Puebla 2020 y bronce en Infomatrix México 2022."
 publishDate: 2022-10-28
 cover: "@assets/coversProjects/academicos/valorarte_thumbnail.webp"
 techs:

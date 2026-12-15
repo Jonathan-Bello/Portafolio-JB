@@ -5,10 +5,12 @@ const en = {
     blog: "Blog",
     about: "About",
     contact: "Contact",
+    cta: "Write me",
   },
   footer: {
     title: "Want to build something clear, useful, and well made?",
     btn: "Let's talk",
+    privacy: "Privacy notice",
   },
   home: {
     banner: {
@@ -111,27 +113,17 @@ const en = {
       title: "Experience",
       card0: {
         title: "Instituto Tecnológico Superior de Teziutlán",
-        duration: "August 2026 - Present",
-        role: "Teacher, animation academy",
+        duration: "Teacher since 2026 · Master's 2024 - 2026",
+        role: "Teacher at the animation academy and Master's in Computer Systems (AI)",
         funciones: [
           "I teach data structures, computer graphics and virtual reality with Unreal",
           "I mentor 4 InnovaTecNM teams, including Pictia, a pictogram app for children with verbal disabilities",
           "I support animation students with public speaking and project pitches",
-          "My 3rd-semester students showed their games with an animated trailer and my 7th-semester students built four VR games",
+          "Master's with an AI specialization and a SECIHTI scholarship (degree in process)",
+          "Thesis: Citadel of the Solar Souls, a game to learn CSS with AI. With 50 students, their CSS score rose from 5.84 to 8.12 and usability reached 81.4 on the SUS scale",
         ],
       },
       card1: {
-        title: "Master's in Computer Systems",
-        duration: "2024 - 2026",
-        role: "AI specialization (degree in process)",
-        funciones: [
-          "SECIHTI scholarship holder at the Instituto Tecnológico Superior de Teziutlán",
-          "Thesis: Citadel of the Solar Souls, a game to learn CSS with an AI assistant",
-          "Tested with 50 students: their CSS score rose from 5.84 to 8.12 and usability reached 81.4 on the SUS scale",
-          "Presented the thesis at CIIDTec 2025 and 2026",
-        ],
-      },
-      card2: {
         title: "YGU COMUNICAXION",
         duration: "2022 - 2026",
         role: "Software Development Area Director",
@@ -142,7 +134,7 @@ const en = {
           "Team coordination, delivery timelines, technical SEO and performance",
         ],
       },
-      card3: {
+      card2: {
         title: "EDteam",
         duration: "2024 - Present",
         role: "Astro instructor",
@@ -152,7 +144,7 @@ const en = {
           "Hands-on learning paths for web development students",
         ],
       },
-      card4: {
+      card3: {
         title: "AppDeux",
         duration: "2025 - Present",
         role: "Co-founder",
@@ -180,6 +172,33 @@ const en = {
       titleStack: "Main stack",
       quoteFallback: "Good ideas become results when they are built with consistency.",
     },
+    testimonials: {
+      title: "What my students say",
+      subtitle: "Public reviews of my course \"Astro from scratch\" on EDteam (in Spanish).",
+      stats: [
+        { value: "4.5", label: "out of 5 rating" },
+        { value: "37", label: "ratings" },
+        { value: "424", label: "students" },
+      ],
+      items: [
+        { quote: "El curso fue genial. Tenía curiosidad por Astro y ahora me parece una herramienta imprescindible.", name: "Juan G.", date: "November 2025" },
+        { quote: "Excelente curso. Da una buena idea de cómo utilizar Astro de manera sencilla, clara y bien explicada.", name: "Carlos H.", date: "August 2026" },
+        { quote: "Excelente curso para comenzar con el framework.", name: "Sergio G.", date: "July 2026" },
+      ],
+      source: "EDteam reviews",
+      cta: "See the course",
+    },
+    aboutStrip: {
+      eyebrow: "Who is behind this",
+      title: "Someone trusted me without adding \"buts\"",
+      text: "Today I do the same: I let my students try, fail and discover their calling with projects of their own.",
+      btn: "Read my story",
+    },
+    community: {
+      title: "I'm building a community",
+      text: "When I open the space for students and people who want to take their ideas far, I'll let you know. Just that one email, no spam.",
+      btn: "Let me know",
+    },
     techs: {
       title: "Technologies",
       titleFrontend: "Core",
@@ -192,12 +211,13 @@ const en = {
     banner: {
       title: "Projects",
       description:
-        "A curated collection of websites, educational products, integrations, and AI experiments.",
+        "Games, courses, contests and websites, each with what it achieved.",
     },
     categories: {
       title: "Categories",
       all: "All",
     },
+    spotlight: { label: "Star project", btn: "View project" },
     sort: {
       label: "Sort projects",
       date: "Date",
@@ -215,6 +235,15 @@ const en = {
     },
   },
   blog: {
+    entry: {
+      by: "By",
+      readMin: "min read",
+      related: "Keep reading",
+      ctaTitle: "Got an idea?",
+      ctaText: "You bring the idea, I help you take it far.",
+      ctaBtn: "Write me",
+      signature: "This is the place where you have to make mistakes.",
+    },
     banner: {
       title: "Blog",
       description:
@@ -227,60 +256,61 @@ const en = {
   },
   about: {
     title: "About me",
-    description:
-      "I am a teacher, project mentor and software developer. I teach at an animation academy, mentor contest teams and build websites and video games. I believe you learn more from projects of your own than from orders.",
-    cardCharacter: {
-      header: {
-        name: "Jonathan Bello",
-        class: "Class: Teacher and developer",
-        level: "Region: Puebla, Mexico",
-        description: `"You bring the idea, I help you take it far."`,
-      },
-      mainStats: {
-        language: "Main language",
-        framework: "Favorite framework",
-        skill: "Unique skill",
-        arm: "Specialty",
-        languageValue: "JavaScript / Go",
-        frameworkValue: "Astro.js",
-        skillValue: "Public speaking + AI",
-        armValue: "Project mentoring",
-      },
+    hero: {
+      eyebrow: "About me",
+      title: "Someone trusted me without adding \"buts\"",
+      text: "I'm a teacher, project mentor and software developer. I believe you learn more from projects of your own than from orders, and that failing early is cheap.",
     },
-    stats: {
-      dev: "Web Development",
-      charisma: "Public speaking",
-      logic: "Logic",
-      english: "Learning",
-      luck: "Creativity",
-    },
-    myHistory: {
+    story: {
       title: "My story",
-      description:
-        "I started building interfaces and websites for real clients, then moved on to lead the software area of a web studio. Today my work is about helping others take their ideas far: I teach at an animation academy, mentor contest projects, give courses and workshops, and keep building software and video games.",
+      paragraphs: [
+        "I started helping classmates in programming class when the teacher was away, and found out that explaining was my thing. Since high school I took projects to contests: a state first place in 2018 and a national second place at ENEIT 2019.",
+        "Then I built websites for real clients and ended up leading the software area of a web studio. There I learned to coordinate teams, care for SEO and migrate a whole stack to Astro.",
+        "Today I teach at an animation academy, mentor InnovaTecNM teams, teach Astro courses at EDteam and keep building video games. I want to be the teacher someone once needed: one who trusts, lets you fail and helps your ideas go far.",
+      ],
     },
-    myExperience: {
-      title: "Current experience",
-      description: `<ul>
-          <li>Teacher at the Instituto Tecnológico Superior de Teziutlán since August 2026, in the animation academy.</li>
-          <li>Master's in Computer Systems with an AI specialization (degree in process).</li>
-          <li>Software Development Area Director at a web studio from 2022 to 2026.</li>
-          <li>Astro instructor at EDteam: one course and one workshop.</li>
-          <li>Co-founder of AppDeux, a studio under construction.</li>
-          <li>National 2nd place at ENEIT 2019 and five projects led to national stages.</li>
-        </ul>
-        `,
+    timeline: {
+      title: "The road so far",
+      items: [
+        { year: "2018", title: "State first place", text: "My game about Mexican Independence wins at Prototypes and I start Computer Systems Engineering." },
+        { year: "2019", title: "National second place", text: "Choosey Way, a mental health game, reaches ENEIT in Zacatecas." },
+        { year: "2020", title: "Company of the Year", text: "ValorArte México wins at JA Puebla." },
+        { year: "2022", title: "First software job", text: "I join a web studio and win bronze at Infomatrix Mexico." },
+        { year: "2024", title: "Master's and first course", text: "I start an AI master's with a scholarship and publish \"Astro from scratch\" on EDteam." },
+        { year: "2025", title: "National stage", text: "OftalmoTech reaches the InnovaTecNM national stage in Pachuca." },
+        { year: "2026", title: "Animation teacher", text: "I finish my master's with Citadel of the Solar Souls and start teaching." },
+      ],
     },
-    myVision: {
-      title: "Vision",
-      description:
-        "I want to be the teacher someone once needed: one who trusts, lets you fail and helps your ideas go far. I'm interested in joining education, video games and AI, using AI as a tool and not as a shortcut.",
+    work: {
+      title: "How I work with you",
+      items: [
+        { title: "I start by listening", text: "Before explaining, I ask what was the last thing you watched or built." },
+        { title: "Projects of your own", text: "You learn more from an idea of yours than from an order of mine." },
+        { title: "AI with judgment", text: "I allow it and teach how to use it. If you use it, I expect more, because you can do more." },
+        { title: "I fail with you", text: "I have filler words and sometimes say \"let's find out\". That's how you learn." },
+      ],
+    },
+    cta: {
+      title: "Which idea do you want to take far?",
+      btn: "Write me",
     },
   },
   contact: {
     title: "Contact",
     description:
-      "If you have an idea, a project or a team that wants to go further, write to me. I take on project mentoring, courses, workshops, talks and software collaborations, with limited availability because of my teaching load.",
+      "If you have an idea, a project or a team that wants to go further, write to me. First pick how I can help.",
+    intents: {
+      title: "How can I help?",
+      items: [
+        { id: "project", title: "Project mentoring", text: "Your idea, your contest project or your thesis." },
+        { id: "course", title: "Course or workshop", text: "For your school, company or community." },
+        { id: "talk", title: "Talk or keynote", text: "Public speaking, AI with judgment, learning by projects." },
+        { id: "software", title: "Software or website", text: "Development collaborations." },
+        { id: "community", title: "Tell me about the community", text: "I want in when it opens." },
+      ],
+    },
+    response: "I reply within 2 to 3 business days. My availability is limited by my teaching load.",
+    privacy: { before: "By sending you accept the", link: "privacy notice" },
     form: {
       title: "Send me a message",
       name: "Name",
@@ -298,7 +328,7 @@ const en = {
       emailTitle: "Email",
       emailValue: "jonathan.bellofg@gmail.com",
       locationTitle: "Location",
-      locationValue: "Mexico",
+      locationValue: "Puebla, Mexico",
     },
     social: {
       title: "Official networks",

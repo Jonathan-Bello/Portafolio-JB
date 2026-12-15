@@ -1,14 +1,13 @@
 ---
+import { FEATURED_PROJECTS } from "@data/featured";
 import { getCollection } from "astro:content";
 import ContentListingLayout from "@components/pages/shared/ContentListingLayout.astro";
 
-import {
-  getLangFromUrl,
-  useTranslations,
-  useTranslatedPath,
-} from "@i18n/utils";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
 import type { CollectionEntry } from "astro:content";
 import ProjectCard from "@components/cards/ProjectCard.astro";
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -33,12 +32,17 @@ interface Props {
 const { projects, activeCategory, pageTitle } = Astro.props;
 const pageSize = 12;
 
-const sortedProjects = [...projects].sort((a, b) => {
-  return (
-    new Date(b.data.publishDate).getTime() -
-    new Date(a.data.publishDate).getTime()
-  );
-});
+// Proyecto estrella: solo en el listado completo y si existe en este idioma
+const spotlight = activeCategory
+  ? undefined
+  : await getEntry("projects", `${lang}/${FEATURED_PROJECTS[lang][0]}`);
+const spotlightSlug = spotlight?.id.replace(`${lang}/`, "");
+
+const sortedProjects = projects
+  .filter((project) => project.id !== spotlight?.id)
+  .sort((a, b) => {
+    return new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime();
+  });
 const initialProjects = sortedProjects.slice(0, pageSize);
 const hasMoreProjects = sortedProjects.length > pageSize;
 ---
@@ -52,16 +56,42 @@ const hasMoreProjects = sortedProjects.length > pageSize;
   categories={navCategories}
   activeCategory={activeCategory}
 >
+  {spotlight && (
+    <a
+      href={translatePath(`/projects/${spotlightSlug}`)}
+      class="group md:col-span-2 lg:col-span-3 grid overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 transition duration-300 hover:-translate-y-1 hover:shadow-xl md:grid-cols-2"
+    >
+      <Image
+        src={spotlight.data.cover}
+        alt={spotlight.data.title}
+        class="h-56 w-full object-cover md:h-full"
+      />
+      <div class="flex flex-col justify-center gap-3 p-6 sm:p-10">
+        <span class="w-fit rounded-full bg-primary-600 px-3 py-1 font-text text-xs font-semibold">
+          {t("projects.spotlight.label")}
+        </span>
+        <h2 class="font-title text-2xl font-semibold lg:text-3xl">{spotlight.data.title}</h2>
+        <p class="font-text text-neutral-300">{spotlight.data.description}</p>
+        {spotlight.data.result && (
+          <p class="font-text text-sm font-semibold text-primary-300">{spotlight.data.result}</p>
+        )}
+        <span class="mt-2 w-fit rounded-full border border-neutral-600 px-5 py-2 font-text text-sm font-semibold transition group-hover:border-neutral-300">
+          {t("projects.spotlight.btn")}
+        </span>
+      </div>
+    </a>
+  )}
+
   <div
     class="md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3
-    rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-3"
+    rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 px-4 py-3"
   >
     <p class="font-title font-semibold text-neutral-950 dark:text-neutral-100">
       {t("projects.sort.label")}
     </p>
     <div
       data-project-sort-controls
-      class="inline-flex w-full sm:w-auto rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden"
+      class="inline-flex w-full sm:w-auto rounded-full border border-neutral-200 dark:border-neutral-800 overflow-hidden"
       aria-label={t("projects.sort.label")}
     >
       <button
@@ -87,20 +117,18 @@ const hasMoreProjects = sortedProjects.length > pageSize;
   </div>
 
   <div data-project-grid class="contents">
-    {initialProjects.map((project) => <ProjectCard project={project} />)}
+    {initialProjects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
   </div>
-  {
-    initialProjects.length === 0 && (
-      <div class="md:col-span-2 lg:col-span-3 rounded-lg border border-dashed border-neutral-300 bg-neutral-50 px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
-        <h2 class="font-title text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-          {t("projects.empty.title")}
-        </h2>
-        <p class="mt-2 text-neutral-700 dark:text-neutral-300">
-          {t("projects.empty.description")}
-        </p>
-      </div>
-    )
-  }
+  {initialProjects.length === 0 && (
+    <div class="md:col-span-2 lg:col-span-3 rounded-[2rem] border border-dashed border-neutral-300 bg-neutral-50 px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
+      <h2 class="font-title text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+        {t("projects.empty.title")}
+      </h2>
+      <p class="mt-2 text-neutral-700 dark:text-neutral-300">{t("projects.empty.description")}</p>
+    </div>
+  )}
   {hasMoreProjects && (
     <div class="md:col-span-2 lg:col-span-3 flex justify-center pt-4">
       <button
@@ -108,7 +136,7 @@ const hasMoreProjects = sortedProjects.length > pageSize;
         data-project-load-more
         data-project-offset={initialProjects.length}
         data-project-category={activeCategory ?? ""}
-        class="rounded-lg border border-neutral-900 bg-neutral-900 px-5 py-3 hover:cursor-pointer
+        class="rounded-full border border-neutral-900 bg-neutral-900 px-6 py-3 hover:cursor-pointer
         font-semibold text-white transition hover:bg-neutral-700 disabled:cursor-wait disabled:opacity-60 dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-300"
       >
         {lang === "es" ? `Mostrar m${String.fromCharCode(225)}s proyectos` : "Show more projects"}
@@ -146,14 +174,19 @@ const hasMoreProjects = sortedProjects.length > pageSize;
             card.dataset.projectCard = "true";
             card.dataset.projectTitle = project.title;
             card.dataset.projectDate = project.publishDate;
-            card.className = "inline-block bg-neutral-50 dark:bg-neutral-900 shadow-lg rounded-lg overflow-hidden transition-transform transform hover:scale-105";
+            card.className =
+              "inline-block bg-neutral-50 dark:bg-neutral-900 shadow-lg rounded-lg overflow-hidden transition-transform transform hover:scale-105";
             const categories = project.categories
-              .map((item) => `<a href="${prefix}/projects/category/${item.id}/" class="rounded-lg border border-neutral-200 px-3 py-1 text-sm text-neutral-700 dark:border-neutral-800 dark:text-neutral-300">${item.name}</a>`)
+              .map(
+                (item) =>
+                  `<a href="${prefix}/projects/category/${item.id}/" class="rounded-lg border border-neutral-200 px-3 py-1 text-sm text-neutral-700 dark:border-neutral-800 dark:text-neutral-300">${item.name}</a>`,
+              )
               .join("");
             card.innerHTML = `<div class="flex flex-col"><a href="${prefix}/projects/${project.slug}/"><img src="${project.cover}" alt="${project.title}" loading="lazy" decoding="async" style="view-transition-name: project-cover-${project.slug}" class="w-full h-48 object-cover rounded-t-lg"><div class="p-4"><h3 class="font-title text-lg font-semibold text-neutral-900 dark:text-neutral-100 line-clamp-1 overflow-hidden">${project.title}</h3><p class="text-neutral-700 dark:text-neutral-200 mt-2 line-clamp-3">${project.description}</p></div></a><div class="p-4 flex items-start justify-start gap-2 flex-wrap">${categories}</div></div>`;
             grid.appendChild(card);
           });
-          const nextOffset = Number(loadMore.dataset.projectOffset ?? "0") + result.data.projects.length;
+          const nextOffset =
+            Number(loadMore.dataset.projectOffset ?? "0") + result.data.projects.length;
           loadMore.dataset.projectOffset = String(nextOffset);
           if (!result.data.hasMore) loadMore.remove();
           else loadMore.disabled = false;
@@ -164,16 +197,13 @@ const hasMoreProjects = sortedProjects.length > pageSize;
       });
     }
 
-    const buttons = Array.from(
-      controls.querySelectorAll("[data-project-sort]"),
-    ).filter(
-      (button): button is HTMLButtonElement =>
-        button instanceof HTMLButtonElement,
+    const buttons = Array.from(controls.querySelectorAll("[data-project-sort]")).filter(
+      (button): button is HTMLButtonElement => button instanceof HTMLButtonElement,
     );
 
-    const cards = Array.from(
-      grid.querySelectorAll("[data-project-card]"),
-    ).filter((card): card is HTMLElement => card instanceof HTMLElement);
+    const cards = Array.from(grid.querySelectorAll("[data-project-card]")).filter(
+      (card): card is HTMLElement => card instanceof HTMLElement,
+    );
 
     const setActiveButton = (activeSort: string) => {
       buttons.forEach((button) => {
@@ -201,10 +231,7 @@ const hasMoreProjects = sortedProjects.length > pageSize;
           );
         }
 
-        return (
-          Date.parse(b.dataset.projectDate ?? "") -
-          Date.parse(a.dataset.projectDate ?? "")
-        );
+        return Date.parse(b.dataset.projectDate ?? "") - Date.parse(a.dataset.projectDate ?? "");
       });
 
       sortedCards.forEach((card) => grid.appendChild(card));
