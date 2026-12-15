@@ -1,0 +1,73 @@
+---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+interface Service {
+  title: string;
+  text: string;
+  audience: string;
+}
+const items: Service[] = t("home.services.items");
+
+// Intención del formulario de contacto para cada servicio
+const intents = ["course", "course", "talk", "course", "project"];
+---
+
+<section class="w-full px-3 pt-3 lg:pt-6 xl:px-0">
+  <RevealOnView class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 px-6 py-14 text-neutral-50 sm:px-10 lg:rounded-[3rem] lg:px-14 lg:py-20">
+    <div
+      class="pointer-events-none absolute -right-24 -bottom-32 size-[30rem] rounded-full bg-primary-600/25 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div class="relative max-w-3xl">
+      <h1 class="rise font-title text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+        {t("services.hero.title")}
+      </h1>
+      <p class="rise mt-6 font-text text-lg text-neutral-300 lg:text-xl" style="--delay:0.15s">
+        {t("services.hero.text")}
+      </p>
+      <p
+        class="rise mt-6 inline-flex rounded-full border border-neutral-700 px-4 py-1.5 font-text text-sm text-neutral-200"
+        style="--delay:0.3s"
+      >
+        {t("services.format")}
+      </p>
+    </div>
+  </RevealOnView>
+</section>
+
+<section class="container px-4 py-16 lg:px-0 lg:py-24">
+  <RevealOnView class="block">
+    <ul class="grid gap-4 md:grid-cols-2">
+      {items.map((item, index) => (
+        <li
+          class="rise flex flex-col rounded-[2rem] border border-neutral-200 bg-white p-6 lg:p-8 dark:border-neutral-700 dark:bg-neutral-900"
+          style={`--delay:${index * 0.1}s`}
+        >
+          <h2 class="font-title text-2xl font-semibold">{item.title}</h2>
+          <p class="mt-2 flex-1 font-text text-lg text-neutral-600 dark:text-neutral-300">
+            {item.text}
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <p class="rounded-full bg-primary-100 px-3 py-1 font-text text-xs font-semibold text-primary-800 dark:bg-primary-950 dark:text-primary-300">
+              {item.audience}
+            </p>
+            <a
+              href={translatePath(`/contact?intent=${intents[index]}`)}
+              class="inline-flex rounded-full bg-primary-700 px-5 py-2.5 font-text text-sm font-semibold text-white transition hover:scale-105 hover:bg-primary-600"
+            >
+              {t("services.btn")}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </RevealOnView>
+  <p class="mt-8 text-center font-text text-neutral-600 dark:text-neutral-300">
+    {t("services.note")}
+  </p>
+</section>

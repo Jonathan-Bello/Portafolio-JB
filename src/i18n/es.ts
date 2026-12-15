@@ -1,14 +1,15 @@
 const es = {
   nav: {
+    services: "Servicios",
     home: "Inicio",
     projects: "Proyectos",
     blog: "Blog",
-    about: "Sobre mi",
+    about: "Sobre mí",
     contact: "Contacto",
     cta: "Escríbeme",
   },
   footer: {
-    title: "¿Construimos algo claro, útil y bien hecho?",
+    title: "Jonathan Bello · Equivocarte no quita puntos: te enseña a ganar.",
     btn: "Hablemos",
     privacy: "Aviso de privacidad",
   },
@@ -67,7 +68,8 @@ const es = {
       },
       projects: {
         title: "Proyectos",
-        description: "Sitios, plataformas educativas y experimentos con IA que construyo y asesoro.",
+        description:
+          "Sitios, plataformas educativas y experimentos con IA que construyo y asesoro.",
         btn: "Explorar",
       },
       blog: {
@@ -76,15 +78,142 @@ const es = {
         btn: "Leer",
       },
     },
+    teach: {
+      title: "Cómo enseño",
+      subtitle:
+        "En un juego nadie te regaña por perder: vuelves a intentarlo hasta que sale. Así se aprende tecnología.",
+      steps: [
+        {
+          title: "Juega",
+          text: "Empiezas con un reto, no con un temario. La curiosidad hace el resto.",
+        },
+        {
+          title: "Construye",
+          text: "Haces un proyecto tuyo, no uno que te ordené. Ahí es donde se aprende de verdad.",
+        },
+        {
+          title: "Preséntalo",
+          text: "Lo muestras con orgullo, en clase, en tu portafolio o en un concurso nacional.",
+        },
+      ],
+    },
+    levels: {
+      title: "Cada nivel que he pasado",
+      subtitle:
+        "Empecé haciendo videojuegos en la prepa, llegué a nacionales con mis proyectos y hoy enseño a otros a hacer lo mismo.",
+      items: [
+        {
+          year: "2018",
+          title: "Mi primer videojuego",
+          text: "El despertar de una nación ganó el primer lugar estatal en Cholula y me llevó a mi primera nacional, en Mérida.",
+        },
+        {
+          year: "2019",
+          title: "Segundo lugar nacional",
+          text: "Con Choosey Way, un juego sobre salud mental en jóvenes, ganamos el 2.º lugar nacional del ENEIT en Zacatecas.",
+        },
+        {
+          year: "2020–2022",
+          title: "De la idea a la empresa",
+          text: "ValorArte México ganó Mejor Empresa en JA Puebla y Bronce en Infomatrix, y llegó a la nacional de InnovaTecNM.",
+        },
+        {
+          year: "2022",
+          title: "Desarrollo profesional",
+          text: "Entré a una agencia de marketing, donde terminé dirigiendo el área de desarrollo web.",
+        },
+        {
+          year: "2024",
+          title: "Mi primer curso",
+          text: "Publiqué Astro desde cero en EDteam, la plataforma donde yo mismo aprendí a programar.",
+        },
+        {
+          year: "2025",
+          title: "Otra nacional",
+          text: "Llevé OftalmoTech a la nacional de InnovaTecNM, ahora en nivel posgrado, en Pachuca.",
+        },
+        {
+          year: "2026",
+          title: "Investigación y aula",
+          text: "Terminé mi maestría con un videojuego para aprender CSS, y empecé a dar clase de videojuegos y animación.",
+        },
+      ],
+    },
+    services: {
+      title: "¿En qué te puedo ayudar?",
+      btn: "Ver todos los servicios",
+      items: [
+        {
+          title: "Talleres",
+          text: "Haz tu primer videojuego o tu portafolio web en un taller práctico, de cero a algo que puedas mostrar.",
+          audience: "Estudiantes",
+        },
+        {
+          title: "Cursos",
+          text: "Programación, videojuegos y desarrollo web, con retos en lugar de temarios.",
+          audience: "Estudiantes y autodidactas",
+        },
+        {
+          title: "Charlas",
+          text: "Aprender jugando, IA en el aula y cómo presentar un proyecto sin miedo.",
+          audience: "Escuelas y eventos",
+        },
+        {
+          title: "Para docentes",
+          text: "Cómo usar juegos e IA en tu clase sin perder el control del aprendizaje.",
+          audience: "Docentes e instituciones",
+        },
+        {
+          title: "Asesoría de proyectos",
+          text: "Te acompaño a preparar tu proyecto, tu pitch y tu stand para concursos como InnovaTecNM.",
+          audience: "Equipos de concurso",
+        },
+      ],
+    },
+    closing: {
+      title: "¿Listo para jugar?",
+      text: "Si quieres aprender, o enseñar, de una forma que sí se disfruta, empecemos.",
+    },
     achievements: {
       title: "Logros desbloqueados",
-      subtitle: "Concursos y reconocimientos de mi camino como estudiante y mentor.",
+      subtitle: "No son trofeos para presumir: son la prueba de que aprender jugando lleva lejos.",
       items: [
-        { year: "2018", title: "1.er lugar estatal", place: "Concurso Nacional de Prototipos", tone: "gold" },
-        { year: "2019", title: "2.º lugar nacional", place: "ENEIT, Zacatecas", tone: "silver" },
-        { year: "2020", title: "Mejor Empresa del Año", place: "JA Puebla", tone: "gold" },
-        { year: "2022", title: "Medalla de bronce", place: "Infomatrix México", tone: "bronze" },
-        { year: "2022 · 2025", title: "Etapas nacionales", place: "InnovaTecNM, Durango y Pachuca", tone: "red" },
+        {
+          year: "ENEIT 2019",
+          title: "2.º lugar nacional",
+          place: "Choosey Way",
+          tone: "silver",
+        },
+        {
+          year: "JA Puebla 2020",
+          title: "Mejor Empresa",
+          place: "ValorArte México",
+          tone: "gold",
+        },
+        {
+          year: "Infomatrix México 2022",
+          title: "Bronce",
+          place: "Medalla de bronce",
+          tone: "bronze",
+        },
+        {
+          year: "Como líder",
+          title: "5 nacionales",
+          place: "Proyectos llevados a etapa nacional",
+          tone: "red",
+        },
+        {
+          year: "Mi videojuego de tesis",
+          title: "De 5.84 a 8.12",
+          place: "Mejora en CSS de 50 estudiantes",
+          tone: "red",
+        },
+        {
+          year: "EDteam",
+          title: "Curso publicado",
+          place: "Astro desde cero",
+          tone: "red",
+        },
       ],
     },
     hability: {
@@ -158,12 +287,35 @@ const es = {
       title: "Sobre mi",
       bio: [
         { title: "Nombre", description: "Jonathan Alexis Bello López" },
-        { title: "Perfil", description: "Docente, mentor de proyectos y desarrollador de software" },
-        { title: "Experiencia", description: "Desde 2022 creo software y sitios web; desde 2026 doy clase en una academia de animación" },
-        { title: "Formación", description: "Maestro en Sistemas Computacionales con especialidad en IA (título en trámite)" },
-        { title: "Especialidad", description: "Astro y desarrollo web, videojuegos (Unity, Unreal, Godot), oratoria y mentoría para concursos" },
-        { title: "Valores", description: "Libertad para equivocarse, pensamiento crítico, aprender con proyectos propios y exigir el porqué" },
-        { title: "Identidad", description: "Creo que jugar es la forma natural de aprender, por eso mis clases y mis proyectos se parecen a un juego." },
+        {
+          title: "Perfil",
+          description: "Docente, mentor de proyectos y desarrollador de software",
+        },
+        {
+          title: "Experiencia",
+          description:
+            "Desde 2022 creo software y sitios web; desde 2026 doy clase en una academia de animación",
+        },
+        {
+          title: "Formación",
+          description:
+            "Maestro en Sistemas Computacionales con especialidad en IA (título en trámite)",
+        },
+        {
+          title: "Especialidad",
+          description:
+            "Astro y desarrollo web, videojuegos (Unity, Unreal, Godot), oratoria y mentoría para concursos",
+        },
+        {
+          title: "Valores",
+          description:
+            "Libertad para equivocarse, pensamiento crítico, aprender con proyectos propios y exigir el porqué",
+        },
+        {
+          title: "Identidad",
+          description:
+            "Creo que jugar es la forma natural de aprender, por eso mis clases y mis proyectos se parecen a un juego.",
+        },
       ],
       titleStack: "Stack principal",
       quoteFallback: "Cargando...",
@@ -177,9 +329,23 @@ const es = {
         { value: "424", label: "estudiantes" },
       ],
       items: [
-        { quote: "El curso fue genial. Tenía curiosidad por Astro y ahora me parece una herramienta imprescindible.", name: "Juan G.", date: "noviembre 2025" },
-        { quote: "Excelente curso. Da una buena idea de cómo utilizar Astro de manera sencilla, clara y bien explicada.", name: "Carlos H.", date: "agosto 2026" },
-        { quote: "Excelente curso para comenzar con el framework.", name: "Sergio G.", date: "julio 2026" },
+        {
+          quote:
+            "El curso fue genial. Tenía curiosidad por Astro y ahora me parece una herramienta imprescindible.",
+          name: "Juan G.",
+          date: "noviembre 2025",
+        },
+        {
+          quote:
+            "Excelente curso. Da una buena idea de cómo utilizar Astro de manera sencilla, clara y bien explicada.",
+          name: "Carlos H.",
+          date: "agosto 2026",
+        },
+        {
+          quote: "Excelente curso para comenzar con el framework.",
+          name: "Sergio G.",
+          date: "julio 2026",
+        },
       ],
       source: "Reseñas de EDteam",
       cta: "Ver el curso",
@@ -194,9 +360,21 @@ const es = {
       title: "Aprende conmigo",
       text: "Cursos, talleres y videos para aprender construyendo.",
       items: [
-        { title: "Astro desde cero", text: "Mi curso en EDteam: 4.5 de 5 con 424 estudiantes.", cta: "Ver el curso" },
-        { title: "Taller de portafolio", text: "Armas tu portafolio profesional con Astro, paso a paso.", cta: "Ver el taller" },
-        { title: "Canal de YouTube", text: "Unity, Unreal, Git e IA explicados con proyectos.", cta: "Ir al canal" },
+        {
+          title: "Astro desde cero",
+          text: "Mi curso en EDteam: 4.5 de 5 con 424 estudiantes.",
+          cta: "Ver el curso",
+        },
+        {
+          title: "Taller de portafolio",
+          text: "Armas tu portafolio profesional con Astro, paso a paso.",
+          cta: "Ver el taller",
+        },
+        {
+          title: "Canal de YouTube",
+          text: "Unity, Unreal, Git e IA explicados con proyectos.",
+          cta: "Ir al canal",
+        },
       ],
     },
     community: {
@@ -216,7 +394,7 @@ const es = {
     banner: {
       title: "Proyectos",
       description:
-        "Juegos, cursos, concursos y sitios web, cada uno con lo que logró.",
+        "Juegos, sitios y prototipos que sí se terminaron, hechos por mí y con mis alumnos.",
     },
     categories: {
       title: "Categorías",
@@ -252,7 +430,7 @@ const es = {
     banner: {
       title: "Blog",
       description:
-        "Notas personales sobre desarrollo web, educación, inteligencia artificial, videojuegos y las ideas que se quedan dando vueltas.",
+        "Tutoriales, ideas y lo que aprendo en el aula y en el código, para aprender tecnología jugando.",
     },
     categories: {
       title: "Categorías",
@@ -260,61 +438,122 @@ const es = {
     },
   },
   about: {
-    title: "Sobre mi",
+    title: "Sobre mí",
     hero: {
       eyebrow: "Sobre mí",
-      title: "Alguien confió en mí sin ponerme peros",
-      text: "Soy docente, mentor de proyectos y desarrollador de software. Creo que se aprende más con proyectos propios que con órdenes, y que equivocarse a tiempo sale barato.",
+      title: "Sobre mí",
+      text: "Soy Jonathan Bello, desarrollador y maestro de videojuegos y animación. Creo que jugar es la forma más natural de aprender, y lo aplico en cada clase, curso y proyecto.",
     },
     story: {
       title: "Mi historia",
       paragraphs: [
-        "Empecé ayudando a mis compañeros en la clase de programación cuando el profesor no estaba, y descubrí que lo mío era explicar. Desde la prepa llevé proyectos a concursos: un primer lugar estatal en 2018 y un segundo lugar nacional en el ENEIT 2019.",
-        "Después construí sitios web para clientes reales y llegué a dirigir el área de software de un estudio web. Ahí aprendí a coordinar equipos, cuidar el SEO y migrar un stack completo a Astro.",
-        "Hoy doy clase en una academia de animación, asesoro equipos de InnovaTecNM, imparto cursos de Astro en EDteam y sigo construyendo videojuegos. Quiero ser el maestro que alguien necesitó: uno que confía, deja equivocarse y ayuda a llevar las ideas lejos.",
+        "De niño me regalaron un PlayStation y desde entonces los videojuegos fueron mi forma de entender el mundo. Jugando con mis amigos me tocó ser «fuego», y el rojo se quedó conmigo.",
+        "En la prepa un maestro me juntó con un compañero para hacer un videojuego, y ese proyecto me llevó a mi primera nacional. Desde entonces usé cada proyecto escolar como excusa para hacer juegos. Con ellos llegué cinco veces a etapas nacionales, y en 2019 ganamos el segundo lugar nacional del ENEIT.",
+        "Estudié Ingeniería en Sistemas Computacionales en el Instituto Tecnológico Superior de Teziutlán (ITST), donde también hice la maestría con especialidad en inteligencia artificial. Mi tesis fue un videojuego para aprender CSS, y lo probé con 50 estudiantes. Su promedio subió de 5.84 a 8.12.",
+        "Trabajé cuatro años como desarrollador web, hasta dirigir el área de desarrollo de una agencia. Enseño Astro en EDteam y hoy doy clase de videojuegos y animación en el ITST.",
+        "Hubo maestros que creyeron en mis proyectos antes de que fueran buenos. Ahora me toca hacer lo mismo.",
       ],
     },
-    timeline: {
-      title: "El camino hasta aquí",
+    beliefs: {
+      title: "Lo que creo",
       items: [
-        { year: "2018", title: "Primer lugar estatal", text: "Mi juego sobre la Independencia gana en Prototipos y entro a Ingeniería en Sistemas." },
-        { year: "2019", title: "Segundo lugar nacional", text: "Choosey Way, un juego sobre salud mental, llega al ENEIT en Zacatecas." },
-        { year: "2020", title: "Mejor Empresa del Año", text: "ValorArte México gana en JA Puebla." },
-        { year: "2022", title: "Primer trabajo en software", text: "Entro a un estudio web y gano bronce en Infomatrix México." },
-        { year: "2024", title: "Maestría y primer curso", text: "Empiezo la maestría en IA con beca y publico «Astro desde cero» en EDteam." },
-        { year: "2025", title: "Etapa nacional", text: "OftalmoTech llega a la etapa nacional de InnovaTecNM en Pachuca." },
-        { year: "2026", title: "Docente de animación", text: "Termino la maestría con Citadel of the Solar Souls y empiezo a dar clase." },
+        {
+          title: "Jugar es aprender",
+          text: "En un juego, equivocarse no quita puntos: te enseña a ganar.",
+        },
+        {
+          title: "La IA se enseña, no se prohíbe",
+          text: "Primero las bases, después la herramienta, y siempre con criterio.",
+        },
+        {
+          title: "Los proyectos propios enseñan más",
+          text: "Aprendes más haciendo lo tuyo que lo que te ordenan.",
+        },
       ],
     },
-    work: {
-      title: "Cómo trabajo contigo",
+    experience: {
+      title: "Experiencia",
       items: [
-        { title: "Empiezo escuchando", text: "Antes de explicar, pregunto qué fue lo último que viste o construiste." },
-        { title: "Proyectos propios", text: "Aprendes más con una idea tuya que con una orden mía." },
-        { title: "IA con criterio", text: "La permito y la enseño a usar. Si la usas, te exijo más, porque puedes hacer más." },
-        { title: "Me equivoco contigo", text: "Tengo muletillas y a veces digo «vamos a investigarlo». Así se aprende." },
+        {
+          period: "2022–2026",
+          role: "Desarrollador y director del área de desarrollo web",
+          place: "Agencia de marketing, hasta el cierre de la empresa",
+        },
+        {
+          period: "2024–hoy",
+          role: "Instructor de Astro",
+          place: "EDteam",
+        },
+        {
+          period: "2025–hoy",
+          role: "Fundador",
+          place:
+            "AppDeux · estudio en construcción; primer producto: un juego de cartas de leyendas mexicanas",
+        },
+        {
+          period: "2026–hoy",
+          role: "Docente de videojuegos y animación",
+          place: "Instituto Tecnológico Superior de Teziutlán (ITST)",
+        },
+      ],
+    },
+    education: {
+      title: "Formación",
+      items: [
+        {
+          period: "2018",
+          role: "Técnico en Programación",
+          place: "CBTis No. 44",
+        },
+        {
+          period: "2018–2022",
+          role: "Ingeniería en Sistemas Computacionales",
+          place: "ITST",
+        },
+        {
+          period: "2024–2026",
+          role: "Maestría en Sistemas Computacionales, especialidad en IA",
+          place: "ITST · beca SECIHTI",
+        },
       ],
     },
     cta: {
-      title: "¿Qué idea quieres llevar lejos?",
+      title: "¿Quieres que trabajemos juntos?",
       btn: "Escríbeme",
     },
   },
+  services: {
+    title: "¿En qué te puedo ayudar?",
+    hero: {
+      title: "¿En qué te puedo ayudar?",
+      text: "Llevo el aprendizaje con juegos a estudiantes, docentes y escuelas: en talleres prácticos, cursos, charlas y asesorías de proyectos.",
+    },
+    format: "Presencial y en línea",
+    btn: "Pide información",
+    note: "Mi disponibilidad es limitada por mi carga docente. Escríbeme y vemos fechas.",
+  },
   contact: {
-    title: "Contacto",
-    description:
-      "Si tienes una idea, un proyecto o un equipo que quiere llegar más lejos, escríbeme. Elige primero en qué te puedo ayudar.",
+    title: "Hablemos",
+    description: "¿Un taller, una charla o un proyecto? Escríbeme y lo platicamos.",
     intents: {
       title: "¿En qué te puedo ayudar?",
       items: [
-        { id: "project", title: "Asesoría de proyecto", text: "Tu idea, tu proyecto de concurso o tu tesis." },
+        {
+          id: "project",
+          title: "Asesoría de proyecto",
+          text: "Tu idea, tu proyecto de concurso o tu tesis.",
+        },
         { id: "course", title: "Curso o taller", text: "Para tu escuela, empresa o comunidad." },
-        { id: "talk", title: "Plática o conferencia", text: "Oratoria, IA con criterio, aprender con proyectos." },
+        {
+          id: "talk",
+          title: "Plática o conferencia",
+          text: "Oratoria, IA con criterio, aprender con proyectos.",
+        },
         { id: "software", title: "Software o sitio web", text: "Colaboraciones de desarrollo." },
         { id: "community", title: "Avísame de la comunidad", text: "Quiero entrar cuando abra." },
       ],
     },
-    response: "Respondo en 2 a 3 días hábiles. Mi disponibilidad es limitada por mi carga docente.",
+    response: "Respondo en cuanto pueda; mi disponibilidad depende de mi carga docente.",
     privacy: { before: "Al enviar aceptas el", link: "aviso de privacidad" },
     form: {
       title: "Envíame un mensaje",
@@ -323,8 +562,7 @@ const es = {
       message: "Mensaje",
       send: "Enviar",
       sending: "Enviando...",
-      success:
-        "Gracias. Tu mensaje fue enviado correctamente.",
+      success: "Gracias. Tu mensaje fue enviado correctamente.",
       error:
         "No se pudo enviar el formulario. Escríbeme directamente a jonathan.bellofg@gmail.com.",
     },

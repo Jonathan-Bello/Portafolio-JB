@@ -27,26 +27,24 @@ const items: Achievement[] = t("home.achievements.items");
   </div>
 
   <RevealOnView class="block">
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-      {
-        items.map((item, index) => (
-          <li
-            class="rise flex flex-col gap-4 rounded-[2rem] border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900"
-            style={`--delay:${index * 0.12}s`}
-          >
-            <Medal tone={item.tone} delay={`${index * 0.12}s`} />
-            <div>
-              <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
-                {item.year}
-              </p>
-              <h3 class="mt-1 font-title text-lg leading-snug font-semibold">{item.title}</h3>
-              <p class="mt-1 font-text text-sm text-neutral-600 dark:text-neutral-300">
-                {item.place}
-              </p>
-            </div>
-          </li>
-        ))
-      }
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {items.map((item, index) => (
+        <li
+          class="rise flex flex-col gap-4 rounded-[2rem] border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900"
+          style={`--delay:${index * 0.12}s`}
+        >
+          <Medal tone={item.tone} delay={`${index * 0.12}s`} />
+          <div>
+            <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
+              {item.year}
+            </p>
+            <h3 class="mt-1 font-title text-lg leading-snug font-semibold">{item.title}</h3>
+            <p class="mt-1 font-text text-sm text-neutral-600 dark:text-neutral-300">
+              {item.place}
+            </p>
+          </div>
+        </li>
+      ))}
     </ul>
   </RevealOnView>
 </section>

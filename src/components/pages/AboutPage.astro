@@ -6,37 +6,25 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-type TimelineItem = { year: string; title: string; text: string };
-type WorkItem = { title: string; text: string };
+type Belief = { title: string; text: string };
+type Row = { period: string; role: string; place: string };
 
 const paragraphs: string[] = t("about.story.paragraphs");
-const timeline: TimelineItem[] = t("about.timeline.items");
+const beliefs: Belief[] = t("about.beliefs.items");
+const experience: Row[] = t("about.experience.items");
+const education: Row[] = t("about.education.items");
 
-// Camino en S: cada fila mide ROW rem y el viewBox usa 16 unidades por rem
-const ROW = 8.5;
-const ROW_UNITS = ROW * 16;
-const points = timeline.map((_, index) => ({
-  x: index % 2 === 0 ? 12 : 68,
-  y: ROW_UNITS * index + ROW_UNITS / 2,
-}));
-const snake = points
-  .map((point, index) => {
-    if (index === 0) return `M ${point.x} ${point.y}`;
-    const prev = points[index - 1];
-    const mid = ROW_UNITS / 2;
-    return `C ${prev.x} ${prev.y + mid} ${point.x} ${point.y - mid} ${point.x} ${point.y}`;
-  })
-  .join(" ");
-
-// Iconos de "Cómo trabajo contigo", en el mismo orden que los textos
-const workIcons = [
-  "M4 5h16v11H9l-4 4v-4H4z",
-  "M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3zM9.5 20h5",
+// Iconos de "Lo que creo": juego, IA y proyecto propio
+const beliefIcons = [
+  "M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5v2a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-2a5 5 0 0 1 5-5z",
   "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v4M17 18h4",
-  "M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4",
+  "M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3zM9.5 20h5",
 ];
-const work: WorkItem[] = t("about.work.items");
-const roles: string[] = t("home.hero.roles");
+
+const lists = [
+  { title: t("about.experience.title"), rows: experience },
+  { title: t("about.education.title"), rows: education },
+];
 ---
 
 <!-- Portada -->
@@ -47,9 +35,6 @@ const roles: string[] = t("home.hero.roles");
       aria-hidden="true"
     ></div>
     <div class="relative max-w-3xl">
-      <p class="rise font-text text-sm font-semibold tracking-widest text-primary-400 uppercase">
-        {t("about.hero.eyebrow")}
-      </p>
       <h1
         class="rise mt-4 font-title text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
         style="--delay:0.1s"
@@ -59,11 +44,6 @@ const roles: string[] = t("home.hero.roles");
       <p class="rise mt-6 font-text text-lg text-neutral-300 lg:text-xl" style="--delay:0.25s">
         {t("about.hero.text")}
       </p>
-      <ul class="rise mt-6 flex flex-wrap gap-2 font-text text-sm" style="--delay:0.4s">
-        {roles.map((role) => (
-          <li class="rounded-full border border-neutral-700 px-3 py-1 text-neutral-200">{role}</li>
-        ))}
-      </ul>
     </div>
   </RevealOnView>
 </section>
@@ -82,75 +62,17 @@ const roles: string[] = t("home.hero.roles");
   </div>
 </section>
 
-<!-- Línea de tiempo serpenteante: el camino se dibuja y cada hito aparece sobre la curva -->
+<!-- Lo que creo -->
 <section class="container px-4 pb-16 lg:px-0 lg:pb-24">
   <h2 class="mb-10 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
-    {t("about.timeline.title")}
+    {t("about.beliefs.title")}
   </h2>
   <RevealOnView class="block">
-    <div class="relative">
-      <svg
-        class="absolute top-0 left-0 w-16 lg:w-24"
-        style={`height:${timeline.length * ROW}rem`}
-        viewBox={`0 0 80 ${timeline.length * ROW_UNITS}`}
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          class="draw"
-          pathLength="1"
-          d={snake}
-          stroke="#fd3836"
-          stroke-width="3"
-          stroke-linecap="round"
-          style="--dur:3s"
-        ></path>
-        {points.map((point, index) => (
-          <g transform={`translate(${point.x} ${point.y})`}>
-            <g class="pop" style={`--delay:${0.3 + index * 0.35}s`}>
-              <circle
-                r="8"
-                class="fill-neutral-50 dark:fill-neutral-900"
-                stroke="#c20f0f"
-                stroke-width="4"
-              ></circle>
-            </g>
-          </g>
-        ))}
-      </svg>
-      <ol>
-        {timeline.map((item, index) => (
-          <li
-            class="rise flex items-center pl-20 lg:pl-32"
-            style={`height:${ROW}rem;--delay:${0.25 + index * 0.35}s`}
-          >
-            <div>
-              <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
-                {item.year}
-              </p>
-              <h3 class="font-title text-xl font-semibold">{item.title}</h3>
-              <p class="mt-1 max-w-2xl font-text text-neutral-600 dark:text-neutral-300">
-                {item.text}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </RevealOnView>
-</section>
-
-<!-- Cómo trabajo -->
-<section class="container px-4 pb-16 lg:px-0 lg:pb-24">
-  <h2 class="mb-10 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
-    {t("about.work.title")}
-  </h2>
-  <RevealOnView class="block">
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {work.map((item, index) => (
+    <ul class="grid gap-4 md:grid-cols-3">
+      {beliefs.map((item, index) => (
         <li
-          class="rise rounded-[2rem] bg-neutral-100 p-6 dark:bg-neutral-900"
-          style={`--delay:${index * 0.1}s`}
+          class="rise rounded-[2rem] bg-neutral-100 p-6 lg:p-8 dark:bg-neutral-900"
+          style={`--delay:${index * 0.12}s`}
         >
           <svg
             class="mb-4 size-10 rounded-full bg-primary-100 p-2 text-primary-700 dark:bg-primary-950 dark:text-primary-400"
@@ -165,18 +87,43 @@ const roles: string[] = t("home.hero.roles");
             <path
               class="draw"
               pathLength="1"
-              d={workIcons[index]}
-              style={`--delay:${0.3 + index * 0.1}s`}
+              d={beliefIcons[index]}
+              style={`--delay:${0.3 + index * 0.15}s`}
             />
           </svg>
-          <h3 class="font-title text-lg font-semibold">{item.title}</h3>
-          <p class="mt-2 font-text text-sm text-neutral-600 lg:text-base dark:text-neutral-300">
-            {item.text}
-          </p>
+          <h3 class="font-title text-xl font-semibold">{item.title}</h3>
+          <p class="mt-2 font-text text-neutral-600 dark:text-neutral-300">{item.text}</p>
         </li>
       ))}
     </ul>
   </RevealOnView>
+</section>
+
+<!-- Experiencia y formación, en orden cronológico -->
+<section class="container px-4 pb-16 lg:px-0 lg:pb-24">
+  <div class="grid gap-10 lg:grid-cols-2">
+    {lists.map((list) => (
+      <RevealOnView class="block">
+        <h2 class="mb-6 font-title text-3xl font-semibold tracking-tight lg:text-4xl">
+          {list.title}
+        </h2>
+        <ol class="flex flex-col gap-3">
+          {list.rows.map((row, index) => (
+            <li
+              class="rise rounded-[1.5rem] border border-neutral-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900"
+              style={`--delay:${index * 0.12}s`}
+            >
+              <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
+                {row.period}
+              </p>
+              <h3 class="mt-1 font-title text-lg font-semibold">{row.role}</h3>
+              <p class="mt-1 font-text text-neutral-600 dark:text-neutral-300">{row.place}</p>
+            </li>
+          ))}
+        </ol>
+      </RevealOnView>
+    ))}
+  </div>
 </section>
 
 <!-- Cierre -->

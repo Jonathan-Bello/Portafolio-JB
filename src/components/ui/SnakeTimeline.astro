@@ -1,0 +1,83 @@
+---
+import RevealOnView from "@components/ui/RevealOnView.astro";
+
+interface Item {
+  year: string;
+  title: string;
+  text: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+
+// Camino en S: cada fila mide ROW rem y el viewBox usa 16 unidades por rem
+const ROW = 8.5;
+const ROW_UNITS = ROW * 16;
+const points = items.map((_, index) => ({
+  x: index % 2 === 0 ? 12 : 68,
+  y: ROW_UNITS * index + ROW_UNITS / 2,
+}));
+const snake = points
+  .map((point, index) => {
+    if (index === 0) return `M ${point.x} ${point.y}`;
+    const prev = points[index - 1];
+    const mid = ROW_UNITS / 2;
+    return `C ${prev.x} ${prev.y + mid} ${point.x} ${point.y - mid} ${point.x} ${point.y}`;
+  })
+  .join(" ");
+---
+
+<RevealOnView class="block">
+  <div class="relative">
+    <svg
+      class="absolute top-0 left-0 w-16 lg:w-24"
+      style={`height:${items.length * ROW}rem`}
+      viewBox={`0 0 80 ${items.length * ROW_UNITS}`}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        class="draw"
+        pathLength="1"
+        d={snake}
+        stroke="#fd3836"
+        stroke-width="3"
+        stroke-linecap="round"
+        style="--dur:3s"
+      ></path>
+      {points.map((point, index) => (
+        <g transform={`translate(${point.x} ${point.y})`}>
+          <g class="pop" style={`--delay:${0.3 + index * 0.35}s`}>
+            <circle
+              r="8"
+              class="fill-neutral-50 dark:fill-neutral-900"
+              stroke="#c20f0f"
+              stroke-width="4"
+            ></circle>
+          </g>
+        </g>
+      ))}
+    </svg>
+    <ol>
+      {items.map((item, index) => (
+        <li
+          class="rise flex items-center pl-20 lg:pl-32"
+          style={`height:${ROW}rem;--delay:${0.25 + index * 0.35}s`}
+        >
+          <div>
+            <p class="font-text text-sm font-semibold text-primary-700 dark:text-primary-400">
+              {item.year}
+            </p>
+            <h3 class="font-title text-xl font-semibold">{item.title}</h3>
+            <p class="mt-1 max-w-2xl font-text text-neutral-600 dark:text-neutral-300">
+              {item.text}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</RevealOnView>
