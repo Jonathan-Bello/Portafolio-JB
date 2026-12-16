@@ -24,7 +24,7 @@ interface Props {
 }
 
 const { role, collaborators, milestones = [], evidences = [] } = Astro.props;
-const hasContent = role || collaborators?.length || milestones.length || evidences.length;
+const hasContent = Boolean(role) || (collaborators?.length ?? 0) > 0 || milestones.length > 0 || evidences.length > 0;
 ---
 
 {
@@ -35,7 +35,7 @@ const hasContent = role || collaborators?.length || milestones.length || evidenc
       </h2>
 
       {role && <p class="mt-3 text-neutral-700 dark:text-neutral-300"><strong>Mi rol:</strong> {role}</p>}
-      {collaborators?.length && <p class="mt-2 text-neutral-700 dark:text-neutral-300"><strong>Colaboradores:</strong> {collaborators.join(", ")}</p>}
+      {collaborators && collaborators.length > 0 && <p class="mt-2 text-neutral-700 dark:text-neutral-300"><strong>Colaboradores:</strong> {collaborators.join(", ")}</p>}
 
       {milestones.length > 0 && (
         <ol class="mt-6 space-y-4 border-l-2 border-primary-300 pl-5 dark:border-primary-700">
