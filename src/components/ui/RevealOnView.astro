@@ -22,7 +22,8 @@ const { class: className } = Astro.props;
           this.setAttribute("data-inview", "");
           this.observer?.disconnect();
         },
-        { threshold: 0.25 },
+        // threshold 0 + margen: los bloques altos se revelan en cuanto asoman, sin dejar huecos en blanco
+        { threshold: 0, rootMargin: "0px 0px 15% 0px" },
       );
       this.observer.observe(this);
     }

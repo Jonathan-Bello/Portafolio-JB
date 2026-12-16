@@ -5,9 +5,13 @@ description: "Web-based Game Design Document for Citadel of the Solar Souls, cov
 publishDate: 2026-03-02
 cover: "@assets/coversProjects/sitios-web/gdd-css-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/gdd-css-detail.png"
+  - "@assets/coversProjects/sitios-web/gdd-css-hero.webp"
+  - "@assets/coversProjects/sitios-web/gdd-css-caracteristicas.webp"
+  - "@assets/coversProjects/sitios-web/gdd-css-tesis-cierre.webp"
 screenshotCaptions:
-  - "Documentation website for the Citadel of the Solar Souls GDD."
+  - "Site home: the game and its educational proposal."
+  - "Why Citadel of Solar Souls: learning by playing, with AI, goals and progress."
+  - "Thesis project and call to explore the GDD."
 techs:
   - Astro.js
   - React
