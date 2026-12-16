@@ -13,7 +13,7 @@ techs:
   - Tailwind CSS
   - CSS
 category: ["web"]
-url: "https://eco-ygu.netlify.app/"
+url: "https://escuelaeco.com/"
 author: "jonathan-bello"
 isRelevant: false
 ---
