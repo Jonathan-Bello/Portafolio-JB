@@ -5,9 +5,11 @@ description: "Landing page creada en menos de un dia para comunicar una propuest
 publishDate: 2026-01-19
 cover: "@assets/coversProjects/sitios-web/re-conecta-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/re-conecta-detail.png"
+  - "@assets/coversProjects/sitios-web/re-conecta-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/re-conecta-seccion-2.webp"
 screenshotCaptions:
-  - "Landing page de Re Conecta con formulario de contacto."
+  - "Portada del retiro con fechas y ubicación."
+  - "Formulario de inscripción sobre una imagen de fogata."
 techs:
   - Astro.js
   - Tailwind CSS

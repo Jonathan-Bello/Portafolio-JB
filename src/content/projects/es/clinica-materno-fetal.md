@@ -5,9 +5,13 @@ description: "Sitio institucional medico para una clinica materno fetal, con cat
 publishDate: 2025-10-17
 cover: "@assets/coversProjects/sitios-web/clinica-materno-fetal-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/clinica-materno-fetal-detail.png"
+  - "@assets/coversProjects/sitios-web/clinica-materno-fetal-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/clinica-materno-fetal-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/clinica-materno-fetal-seccion-3.webp"
 screenshotCaptions:
-  - "Pagina de servicios y equipo medico de Clinica Materno Fetal."
+  - "Portada con la certificación internacional de la clínica."
+  - "Estudios para cada etapa del embarazo en tarjetas con imagen clínica."
+  - "Equipo de especialistas con fotografía circular."
 techs:
   - Astro.js
   - React

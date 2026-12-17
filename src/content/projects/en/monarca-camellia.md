@@ -2,12 +2,16 @@
 id: "monarca-camellia-en"
 title: "Monarca Camellia"
 description: "Simple Astro landing page deployed manually to Bluehost through FTP for a tea-related brand."
-publishDate: 2025-05-03
+publishDate: 2026-02-26
 cover: "@assets/coversProjects/sitios-web/monarca-camellia-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/monarca-camellia-detail.png"
+  - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-3.webp"
 screenshotCaptions:
-  - "Monarca Camellia landing page."
+  - "Cover with the logomark and welcome message."
+  - "Mission, purpose and values with photography."
+  - "Ulassa line: introduction of the first product collection."
 techs:
   - Astro.js
   - Tailwind CSS

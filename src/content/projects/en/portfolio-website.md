@@ -2,7 +2,7 @@
 id: "portfolio-website-en"
 title: "Jonathan Bello professional portfolio"
 description: "Personal website built with Astro and Tailwind to present professional experience, projects, blog, SEO, and personal brand."
-publishDate: 2026-06-15
+publishDate: 2025-03-25
 cover: "@assets/coversProjects/sitios-web/portafolio-jonathan-bello-cover.jpg"
 techs:
   - Astro.js

@@ -5,9 +5,13 @@ description: "Mantenimiento evolutivo de un sitio institucional en Next.js, con 
 publishDate: 2023-10-19
 cover: "@assets/coversProjects/sitios-web/childfund-next-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/childfund-next-detail.png"
+  - "@assets/coversProjects/sitios-web/childfund-next-pagos-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/childfund-next-pagos-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/childfund-next-pagos-seccion-3.webp"
 screenshotCaptions:
-  - "Flujo de donación de ChildFund México dentro del sitio institucional."
+  - "Sección \"Nuestra labor cumple\" con el aniversario de 50 años."
+  - "¿Cómo puedo contribuir? con íconos de colores por tipo de aportación."
+  - "Campaña de prevención de violencia sexual digital con bloques de colores."
 techs:
   - Next.js
   - React

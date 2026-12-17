@@ -2,12 +2,16 @@
 id: "volta-capital-en"
 title: "Volta Capital"
 description: "Bilingual corporate website for a renewable energy business group, built with Astro and modern YGU design standards."
-publishDate: 2025-04-04
+publishDate: 2025-12-23
 cover: "@assets/coversProjects/sitios-web/volta-capital-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/volta-capital-detail.png"
+  - "@assets/coversProjects/sitios-web/volta-capital-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/volta-capital-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/volta-capital-seccion-3.webp"
 screenshotCaptions:
-  - "Volta Capital corporate energy website."
+  - "Cover over a solar field with the company message."
+  - "The company's approach: analysis, commitment and investment."
+  - "Impact figures: generation, operation and tons of CO₂."
 techs:
   - Astro.js
   - Tailwind CSS

@@ -2,12 +2,14 @@
 id: "direccion-humana-en"
 title: "DIR Humana"
 description: "Long-term maintenance and evolution of a Gatsby recruitment website with Firebase, job filters, forms and SEO improvements."
-publishDate: 2022-08-01
+publishDate: 2023-07-11
 cover: "@assets/coversProjects/sitios-web/direccion-humana-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/direccion-humana-detail.png"
+  - "@assets/coversProjects/sitios-web/direccion-humana-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/direccion-humana-seccion-2.webp"
 screenshotCaptions:
-  - "DIR Humana job vacancies interface."
+  - "Cover with the value proposition and a link to job openings."
+  - "Recruitment and assessment services in icon cards."
 techs:
   - Gatsby
   - Firebase

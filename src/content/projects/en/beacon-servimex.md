@@ -2,7 +2,7 @@
 id: "beacon-servimex-en"
 title: "Beacon Servimex"
 description: "First landing page in the Servimex group, focused on medical-grade monitors and commercial contact."
-publishDate: 2025-02-01
+publishDate: 2025-05-13
 cover: "@assets/coversProjects/sitios-web/beacon-servimex-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/beacon-servimex-detail.png"

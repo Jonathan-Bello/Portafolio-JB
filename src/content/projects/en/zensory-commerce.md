@@ -2,12 +2,16 @@
 id: "zensory-commerce-en"
 title: "Zensory Commerce"
 description: "Single-course landing page with Stripe Checkout integration, contact form and subdomain deployment."
-publishDate: 2025-04-02
+publishDate: 2025-11-07
 cover: "@assets/coversProjects/sitios-web/zensory-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/zensory-detail.png"
+  - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-3.webp"
 screenshotCaptions:
-  - "Zensory course landing page with payment flow."
+  - "Course cover with a Tibetan bowl."
+  - "Course introduction and what you will learn, in cards."
+  - "Formats: in person, live online and pre-recorded."
 techs:
   - Astro.js
   - Stripe

@@ -5,9 +5,13 @@ description: "Sitio corporativo bilingue para un grupo de empresas de energia, c
 publishDate: 2025-12-23
 cover: "@assets/coversProjects/sitios-web/volta-capital-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/volta-capital-detail.png"
+  - "@assets/coversProjects/sitios-web/volta-capital-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/volta-capital-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/volta-capital-seccion-3.webp"
 screenshotCaptions:
-  - "Sitio corporativo bilingue de Volta Capital."
+  - "Portada sobre un campo solar con el mensaje de la empresa."
+  - "Enfoque de la empresa: análisis, compromiso e inversión."
+  - "Cifras de impacto: generación, operación y toneladas de CO₂."
 techs:
   - Astro.js
   - React

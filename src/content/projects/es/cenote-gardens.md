@@ -5,9 +5,13 @@ description: "Landing inmobiliaria en Astro para un proyecto residencial en Tulu
 publishDate: 2024-03-27
 cover: "@assets/coversProjects/sitios-web/cenote-gardens-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/cenote-gardens-detail.png"
+  - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-3.webp"
 screenshotCaptions:
-  - "Mapa y secciones visuales de Cenote Gardens para presentar propiedades residenciales."
+  - "Portada con el logotipo sobre una vista aérea del desarrollo."
+  - "Carrusel con el plano de lotes del desarrollo residencial."
+  - "Alternativas de casas y reconocimientos de Tulum como destino."
 techs:
   - Astro.js
   - React

@@ -5,9 +5,13 @@ description: "Migración y mantenimiento puntual de un sitio Gatsby heredado, co
 publishDate: 2024-11-01
 cover: "@assets/coversProjects/sitios-web/ventum-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/ventum-detail.png"
+  - "@assets/coversProjects/sitios-web/ventum-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/ventum-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/ventum-seccion-3.webp"
 screenshotCaptions:
-  - "Sitio heredado de Ventum, conservado para mantenimiento y cambios puntuales."
+  - "Portada con la vista del sistema en una laptop."
+  - "¿Cómo funciona? con la pantalla de acceso al sistema."
+  - "Características del sistema y servicios en tarjetas."
 techs:
   - Gatsby
   - React

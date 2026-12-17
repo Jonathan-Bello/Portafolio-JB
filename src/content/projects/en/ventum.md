@@ -2,12 +2,16 @@
 id: "ventum-en"
 title: "Ventum"
 description: "Inherited YGU project migrated and maintained to centralize ownership and update contact information."
-publishDate: 2024-10-31
+publishDate: 2024-11-01
 cover: "@assets/coversProjects/sitios-web/ventum-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/ventum-detail.png"
+  - "@assets/coversProjects/sitios-web/ventum-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/ventum-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/ventum-seccion-3.webp"
 screenshotCaptions:
-  - "Ventum inherited landing page."
+  - "Cover showing the system on a laptop."
+  - "How does it work? with the system login screen."
+  - "System features and services in cards."
 techs:
   - Gatsby
   - Migration

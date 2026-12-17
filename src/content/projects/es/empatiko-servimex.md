@@ -5,9 +5,13 @@ description: "Sitio Astro para Empatiko con catalogo de productos, rutas interna
 publishDate: 2025-07-10
 cover: "@assets/coversProjects/sitios-web/empatiko-servimex-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/empatiko-servimex-detail.png"
+  - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-3.webp"
 screenshotCaptions:
-  - "Pagina de catalogo y productos de Empatiko."
+  - "Portada con carrusel de servidores y llamada a explorarlos."
+  - "Monitores y publicadores médicos con certificaciones en tarjetas."
+  - "Clientes, preguntas frecuentes y razones para elegir la marca."
 techs:
   - Astro
   - React

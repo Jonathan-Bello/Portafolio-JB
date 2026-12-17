@@ -5,9 +5,11 @@ description: "Sitio web para una marca de mobiliario de alta gama, con catalogos
 publishDate: 2025-08-05
 cover: "@assets/coversProjects/sitios-web/aesthetic-concept-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/aesthetic-concept-detail.png"
+  - "@assets/coversProjects/sitios-web/aesthetic-concept-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/aesthetic-concept-seccion-2.webp"
 screenshotCaptions:
-  - "Galeria y catalogo visual de Aesthetic Concept."
+  - "Portada con carrusel de comedores y sillas en espacios reales."
+  - "Presentación de la marca y de sus diseños en tonos neutros."
 techs:
   - Astro.js
   - React

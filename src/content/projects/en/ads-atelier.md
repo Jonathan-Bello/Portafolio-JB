@@ -2,12 +2,16 @@
 id: "ads-atelier-en"
 title: "Ads Atelier"
 description: "Luxury jewelry website built with Astro, visual scroll animation and Instagram API integration."
-publishDate: 2024-04-01
+publishDate: 2024-06-17
 cover: "@assets/coversProjects/sitios-web/ads-atelier-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/ads-atelier-detail.png"
+  - "@assets/coversProjects/sitios-web/ads-atelier-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/ads-atelier-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/ads-atelier-seccion-3.webp"
 screenshotCaptions:
-  - "Ads Atelier luxury jewelry website."
+  - "Cover with the ADS Atelier isologo over brand photography."
+  - "Jewelry lines shown as featured pieces."
+  - "Contact section to quote pieces, next to Unique Collections and Custom Made."
 techs:
   - Astro.js
   - Tailwind CSS

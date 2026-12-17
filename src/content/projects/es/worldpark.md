@@ -5,9 +5,13 @@ description: "Sitio Gatsby para desarrollos industriales, con páginas por ubica
 publishDate: 2023-06-13
 cover: "@assets/coversProjects/sitios-web/worldpark-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/worldpark-detail.png"
+  - "@assets/coversProjects/sitios-web/worldpark-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/worldpark-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/worldpark-seccion-3.webp"
 screenshotCaptions:
-  - "Página de desarrollos de Worldpark con información técnica, ubicaciones y recursos comerciales."
+  - "Presentación de la empresa y sus servicios de logística."
+  - "Desarrollos actuales en tarjetas por ubicación."
+  - "Próximos desarrollos con tarjetas por ubicación."
 techs:
   - Gatsby
   - React

@@ -2,12 +2,14 @@
 id: "tycoon-en"
 title: "Tycoon"
 description: "Corporate brand catalog maintenance for an international trademark-focused website."
-publishDate: 2022-10-01
+publishDate: 2023-07-12
 cover: "@assets/coversProjects/sitios-web/tycoon-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/tycoon-detail.png"
+  - "@assets/coversProjects/sitios-web/tycoon-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/tycoon-seccion-2.webp"
 screenshotCaptions:
-  - "Tycoon corporate brands catalog."
+  - "Cover with a collage of licensed brands."
+  - "New business section and contact for licensing."
 techs:
   - Gatsby
   - React

@@ -5,9 +5,13 @@ description: "Sitio Astro hermano de Beacon dentro de Servimex, orientado a serv
 publishDate: 2025-05-13
 cover: "@assets/coversProjects/sitios-web/nobilis-servimex-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/nobilis-servimex-detail.png"
+  - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-3.webp"
 screenshotCaptions:
-  - "Sitio comercial de Nobilis, marca hermana dentro del ecosistema Servimex."
+  - "Portada con carrusel de tecnología para el sector salud."
+  - "Catálogo de servidores con pestañas por categoría."
+  - "Presentación de la empresa sobre una imagen de redes globales."
 techs:
   - Astro
   - React

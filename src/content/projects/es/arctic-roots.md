@@ -5,9 +5,13 @@ description: "Sitio turistico multilenguaje para Arctic Roots, con paquetes de v
 publishDate: 2025-10-07
 cover: "@assets/coversProjects/sitios-web/arctic-roots-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/arctic-roots-detail.png"
+  - "@assets/coversProjects/sitios-web/arctic-roots-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/arctic-roots-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/arctic-roots-seccion-3.webp"
 screenshotCaptions:
-  - "Pagina de experiencias y viajes de Arctic Roots."
+  - "Narrativa de Islandia, tierra de hielo y fuego, con fotografía a sangre."
+  - "Islandia en acción: actividades disponibles sobre una imagen de lava."
+  - "Recuerdos de viajeros en una galería de tarjetas redondeadas."
 techs:
   - Astro.js
   - React

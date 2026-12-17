@@ -2,12 +2,16 @@
 id: "arctic-roots-en"
 title: "Arctic Roots"
 description: "Multilingual travel website for Iceland and Greenland experiences, built with Astro and a strong visual travel identity."
-publishDate: 2025-03-03
+publishDate: 2025-10-07
 cover: "@assets/coversProjects/sitios-web/arctic-roots-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/arctic-roots-detail.png"
+  - "@assets/coversProjects/sitios-web/arctic-roots-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/arctic-roots-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/arctic-roots-seccion-3.webp"
 screenshotCaptions:
-  - "Arctic Roots travel website."
+  - "Storytelling of Iceland, land of ice and fire, with full-bleed photography."
+  - "Iceland in action: available activities over a lava image."
+  - "Travelers' memories in a gallery of rounded cards."
 techs:
   - Astro.js
   - Tailwind CSS

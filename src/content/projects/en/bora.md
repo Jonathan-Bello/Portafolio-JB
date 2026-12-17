@@ -2,12 +2,16 @@
 id: "bora-en"
 title: "Bora Boutique"
 description: "First landing page I built from scratch for a boutique hospitality brand, with visual care, animations and reservation flow."
-publishDate: 2022-09-01
+publishDate: 2023-07-12
 cover: "@assets/coversProjects/sitios-web/bora-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/bora-detail.png"
+  - "@assets/coversProjects/sitios-web/bora-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/bora-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/bora-seccion-3.webp"
 screenshotCaptions:
-  - "Bora Boutique landing page."
+  - "Bora Boutique cover with a booking call to action."
+  - "Amenities: pool, bar and restaurant in photo cards."
+  - "Rooms with a booking button over a blue striped background."
 techs:
   - Gatsby
   - React

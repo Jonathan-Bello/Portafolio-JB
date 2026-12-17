@@ -5,9 +5,13 @@ description: "Landing page para un curso dentro de un subdominio, con Stripe Che
 publishDate: 2025-11-07
 cover: "@assets/coversProjects/sitios-web/zensory-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/zensory-detail.png"
+  - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-3.webp"
 screenshotCaptions:
-  - "Landing de Zensory con formulario de inscripcion y pago."
+  - "Portada del curso con un tazón tibetano."
+  - "Introducción al curso y qué se aprenderá, en tarjetas."
+  - "Modalidades: presencial, online en vivo y pregrabado."
 techs:
   - Astro.js
   - React

@@ -2,7 +2,7 @@
 id: "diana-invitacion-en"
 title: "Diana Graduation Invitation"
 description: "Personal graduation invitation website built quickly with Astro, scroll animations and event information."
-publishDate: 2025-04-03
+publishDate: 2025-12-09
 cover: "@assets/coversProjects/sitios-web/diana-invitacion-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/diana-invitacion-detail.png"

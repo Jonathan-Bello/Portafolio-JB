@@ -5,9 +5,13 @@ description: "Sitio web para restaurante tailandes, con inicio, nosotros, contac
 publishDate: 2026-01-06
 cover: "@assets/coversProjects/sitios-web/thai-town-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/thai-town-detail.png"
+  - "@assets/coversProjects/sitios-web/thai-town-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/thai-town-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/thai-town-seccion-3.webp"
 screenshotCaptions:
-  - "Pagina principal y menu visual de Thai Town."
+  - "Portada con el platillo estrella y carrusel de imágenes."
+  - "Sección \"Nuestra casa, tu casa\" con la ubicación del restaurante."
+  - "Opciones de pedido por plataformas de entrega."
 techs:
   - Astro.js
   - React

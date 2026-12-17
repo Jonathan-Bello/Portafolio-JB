@@ -5,9 +5,11 @@ description: "Mantenimiento de un sitio Gatsby grande para una empresa de licenc
 publishDate: 2023-07-12
 cover: "@assets/coversProjects/sitios-web/tycoon-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/tycoon-detail.png"
+  - "@assets/coversProjects/sitios-web/tycoon-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/tycoon-seccion-2.webp"
 screenshotCaptions:
-  - "Catálogo corporativo de marcas dentro del sitio de Tycoon."
+  - "Portada con un collage de marcas licenciadas."
+  - "Sección de nuevos negocios y contacto para licencias."
 techs:
   - Gatsby
   - React

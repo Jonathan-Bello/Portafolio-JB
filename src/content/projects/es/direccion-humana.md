@@ -5,9 +5,11 @@ description: "Evolución y mantenimiento de un sitio Gatsby con módulo de reclu
 publishDate: 2023-07-11
 cover: "@assets/coversProjects/sitios-web/direccion-humana-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/direccion-humana-detail.png"
+  - "@assets/coversProjects/sitios-web/direccion-humana-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/direccion-humana-seccion-2.webp"
 screenshotCaptions:
-  - "Página de vacantes de DIR Humana, con estructura para consulta y postulación."
+  - "Portada con propuesta de valor y botón a vacantes."
+  - "Servicios de reclutamiento y evaluación en tarjetas con íconos."
 techs:
   - Gatsby
   - React

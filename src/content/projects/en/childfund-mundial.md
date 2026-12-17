@@ -2,7 +2,7 @@
 id: "childfund-mundial-en"
 title: "ChildFund Mexico: World Cup sponsorship landing page"
 description: "Fast Astro landing page for a ChildFund Mexico sponsorship campaign with custom email handling through Netlify Functions."
-publishDate: 2025-05-05
+publishDate: 2026-06-22
 cover: "@assets/coversProjects/sitios-web/childfund-mundial-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/childfund-mundial-detail.png"
