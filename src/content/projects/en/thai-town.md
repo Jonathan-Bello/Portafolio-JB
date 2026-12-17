@@ -2,7 +2,7 @@
 id: "thai-town-en"
 title: "Thai Town"
 description: "Small Astro restaurant website with menu, contact sections, SVG patterns and curved text details."
-publishDate: 2025-05-01
+publishDate: 2026-01-06
 cover: "@assets/coversProjects/sitios-web/thai-town-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/thai-town-seccion-1.webp"

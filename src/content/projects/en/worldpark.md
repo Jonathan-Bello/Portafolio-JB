@@ -2,7 +2,7 @@
 id: "worldpark-en"
 title: "Worldpark"
 description: "Industrial real estate website with development listings, technical sheets, videos and structured property information."
-publishDate: 2022-07-01
+publishDate: 2023-06-13
 cover: "@assets/coversProjects/sitios-web/worldpark-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/worldpark-seccion-1.webp"

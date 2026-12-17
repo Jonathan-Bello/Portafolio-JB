@@ -2,7 +2,7 @@
 id: "gynobs-en"
 title: "Gynobs"
 description: "Minimal medical institutional website built with Astro for a gynecology-focused clinic."
-publishDate: 2025-01-01
+publishDate: 2025-04-29
 cover: "@assets/coversProjects/sitios-web/gynobs-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/gynobs-seccion-1.webp"

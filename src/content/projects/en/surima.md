@@ -2,7 +2,7 @@
 id: "surima-en"
 title: "Surima"
 description: "Fast Astro landing page for a sustainable Riviera Maya project, delivered under a short timeline."
-publishDate: 2024-06-01
+publishDate: 2024-09-24
 cover: "@assets/coversProjects/sitios-web/surima-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/surima-seccion-1.webp"

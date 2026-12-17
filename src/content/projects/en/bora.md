@@ -2,7 +2,7 @@
 id: "bora-en"
 title: "Bora Boutique"
 description: "First landing page I built from scratch for a boutique hospitality brand, with visual care, animations and reservation flow."
-publishDate: 2022-09-01
+publishDate: 2023-07-12
 cover: "@assets/coversProjects/sitios-web/bora-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/bora-seccion-1.webp"

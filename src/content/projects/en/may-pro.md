@@ -2,7 +2,7 @@
 id: "may-pro-en"
 title: "May Pro"
 description: "Construction product catalog website with category pages, technical sheets, video handling and commercial contact flows."
-publishDate: 2024-05-01
+publishDate: 2024-07-19
 cover: "@assets/coversProjects/sitios-web/may-pro-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/may-pro-seccion-1.webp"

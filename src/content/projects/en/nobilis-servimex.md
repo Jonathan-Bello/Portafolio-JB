@@ -2,7 +2,7 @@
 id: "nobilis-servimex-en"
 title: "Nobilis Servimex"
 description: "Sister landing page to Beacon, adapted for medical servers while preserving the same visual and technical structure."
-publishDate: 2025-02-02
+publishDate: 2025-05-13
 cover: "@assets/coversProjects/sitios-web/nobilis-servimex-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-1.webp"

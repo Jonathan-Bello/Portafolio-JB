@@ -2,7 +2,7 @@
 id: "childfund-next-pagos-en"
 title: "ChildFund Mexico: donation payment system"
 description: "Payment, forms and deployment work for ChildFund Mexico, integrating Stripe, PayPal, OpenPay, email delivery and server deployment."
-publishDate: 2023-01-01
+publishDate: 2023-10-19
 cover: "@assets/coversProjects/sitios-web/childfund-next-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/childfund-next-pagos-seccion-1.webp"

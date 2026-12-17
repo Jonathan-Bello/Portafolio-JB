@@ -2,7 +2,7 @@
 id: "cenote-gardens-en"
 title: "Cenote Gardens"
 description: "Bilingual real estate website built with Astro, interactive SVG maps, transitions and collaborative component work."
-publishDate: 2024-03-01
+publishDate: 2024-03-27
 cover: "@assets/coversProjects/sitios-web/cenote-gardens-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-1.webp"

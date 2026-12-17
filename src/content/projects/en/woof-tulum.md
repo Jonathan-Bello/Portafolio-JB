@@ -2,7 +2,7 @@
 id: "woof-tulum-en"
 title: "Woof Tulum"
 description: "Bilingual landing page maintenance for a pet hotel and grooming business in Tulum."
-publishDate: 2022-06-01
+publishDate: 2022-10-05
 cover: "@assets/coversProjects/sitios-web/woof-tulum-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/woof-tulum-detail.png"

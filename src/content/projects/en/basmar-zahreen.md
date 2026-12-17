@@ -2,7 +2,7 @@
 id: "basmar-zahreen-en"
 title: "Basmar Beauty"
 description: "Elegant perfume catalog landing page with video background, product modals and carousel content."
-publishDate: 2025-03-02
+publishDate: 2025-09-21
 cover: "@assets/coversProjects/sitios-web/basmar-zahreen-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/basmar-zahreen-detail.png"

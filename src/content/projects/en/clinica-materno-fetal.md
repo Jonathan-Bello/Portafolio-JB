@@ -2,7 +2,7 @@
 id: "clinica-materno-fetal-en"
 title: "Clinica Materno Fetal"
 description: "Medical services website built with Astro, reusable components, service catalog and WhatsApp calls to action."
-publishDate: 2025-04-01
+publishDate: 2025-10-17
 cover: "@assets/coversProjects/sitios-web/clinica-materno-fetal-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/clinica-materno-fetal-seccion-1.webp"

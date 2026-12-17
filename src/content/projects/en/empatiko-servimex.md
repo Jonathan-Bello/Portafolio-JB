@@ -2,7 +2,7 @@
 id: "empatiko-servimex-en"
 title: "Empatiko Servimex"
 description: "Larger Servimex ecosystem website with product catalog, support downloads and a visual dropdown menu."
-publishDate: 2025-02-03
+publishDate: 2025-07-10
 cover: "@assets/coversProjects/sitios-web/empatiko-servimex-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-1.webp"

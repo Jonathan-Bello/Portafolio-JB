@@ -2,7 +2,7 @@
 id: "ditulum-en"
 title: "Ditulum"
 description: "One of the first larger websites I built from scratch, with multiple pages, services, bilingual content and tracking integrations."
-publishDate: 2022-12-01
+publishDate: 2023-09-28
 cover: "@assets/coversProjects/sitios-web/ditulum-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/ditulum-seccion-1.webp"

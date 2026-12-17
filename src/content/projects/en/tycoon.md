@@ -2,7 +2,7 @@
 id: "tycoon-en"
 title: "Tycoon"
 description: "Corporate brand catalog maintenance for an international trademark-focused website."
-publishDate: 2022-10-01
+publishDate: 2023-07-12
 cover: "@assets/coversProjects/sitios-web/tycoon-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/tycoon-seccion-1.webp"

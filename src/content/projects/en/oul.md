@@ -2,7 +2,7 @@
 id: "oul-en"
 title: "OUL: legal procedures platform"
 description: "Early professional project built with Next.js and Firebase for legal procedures, complex forms, authentication and PDF generation."
-publishDate: 2022-05-01
+publishDate: 2022-07-28
 cover: "@assets/coversProjects/sitios-web/oul-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/oul-seccion-1.webp"

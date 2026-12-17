@@ -2,7 +2,7 @@
 id: "tradeco-en"
 title: "Tradeco Costa Rica"
 description: "The first professional Astro project I built at YGU, marking the shift from Gatsby to Astro and Tailwind CSS."
-publishDate: 2024-02-08
+publishDate: 2024-02-09
 cover: "@assets/coversProjects/sitios-web/tradeco-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/tradeco-seccion-1.webp"

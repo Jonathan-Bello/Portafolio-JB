@@ -2,7 +2,7 @@
 id: "monarca-camellia-en"
 title: "Monarca Camellia"
 description: "Simple Astro landing page deployed manually to Bluehost through FTP for a tea-related brand."
-publishDate: 2025-05-03
+publishDate: 2026-02-26
 cover: "@assets/coversProjects/sitios-web/monarca-camellia-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-1.webp"

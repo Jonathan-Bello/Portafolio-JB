@@ -2,7 +2,7 @@
 id: "zensory-commerce-en"
 title: "Zensory Commerce"
 description: "Single-course landing page with Stripe Checkout integration, contact form and subdomain deployment."
-publishDate: 2025-04-02
+publishDate: 2025-11-07
 cover: "@assets/coversProjects/sitios-web/zensory-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/zensory-commerce-seccion-1.webp"

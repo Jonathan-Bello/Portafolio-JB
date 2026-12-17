@@ -2,7 +2,7 @@
 id: "ventum-en"
 title: "Ventum"
 description: "Inherited YGU project migrated and maintained to centralize ownership and update contact information."
-publishDate: 2024-10-31
+publishDate: 2024-11-01
 cover: "@assets/coversProjects/sitios-web/ventum-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/ventum-seccion-1.webp"

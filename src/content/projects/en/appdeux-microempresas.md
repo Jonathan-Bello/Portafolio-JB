@@ -2,7 +2,7 @@
 id: "appdeux-microempresas-en"
 title: "AppDeux"
 description: "Technical entrepreneurship focused on helping local businesses build small digital profiles and web solutions."
-publishDate: 2025-04-05
+publishDate: 2025-08-01
 cover: "@assets/coversProjects/sitios-web/portafolio-jonathan-bello-cover.jpg"
 techs:
   - Astro.js

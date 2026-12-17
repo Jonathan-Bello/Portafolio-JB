@@ -2,7 +2,7 @@
 id: "re-conecta-en"
 title: "Re Conecta"
 description: "Immediate-delivery landing page built in less than a day with a contact form and simple campaign structure."
-publishDate: 2025-05-02
+publishDate: 2026-01-19
 cover: "@assets/coversProjects/sitios-web/re-conecta-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/re-conecta-seccion-1.webp"
