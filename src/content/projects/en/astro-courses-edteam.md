@@ -3,7 +3,7 @@ id: "astro-courses-edteam-en"
 title: "Astro from scratch at EDteam"
 description: "An introductory Astro course taught at EDteam, born from an unexpected application and the need to turn real project experience into a clear learning path."
 result: "4.5 out of 5 from 37 ratings and 424 students on EDteam."
-publishDate: 2026-06-01
+publishDate: 2024-12-01
 cover: "@assets/coversProjects/cursos/astro-desde-cero-edteam-cover.webp"
 techs:
   - Astro.js

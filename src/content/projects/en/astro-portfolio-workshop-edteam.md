@@ -2,7 +2,7 @@
 id: "astro-portfolio-workshop-edteam-en"
 title: "Your first professional portfolio with Astro"
 description: "A practical EDteam workshop where I took Astro into an intermediate project: a professional portfolio with routes, content, SEO and internationalization."
-publishDate: 2026-06-02
+publishDate: 2025-05-01
 cover: "@assets/coversProjects/cursos/taller-portafolio-astro-edteam-cover.png"
 techs:
   - Astro.js

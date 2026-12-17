@@ -2,7 +2,7 @@
 id: "eco-escuela-en"
 title: "Eco Escuela"
 description: "Fast landing page for a public speaking school initiative, built with Astro, Tailwind CSS and custom visual graphics."
-publishDate: 2026-12-16
+publishDate: 2026-05-25
 cover: "@assets/coversProjects/sitios-web/eco-escuela-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/eco-escuela-seccion-1.webp"

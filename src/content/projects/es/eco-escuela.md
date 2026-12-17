@@ -2,7 +2,7 @@
 id: "eco-escuela"
 title: "Eco Escuela: landing para escuela de oratoria"
 description: "Landing page para una propuesta educativa de oratoria impulsada desde YGU, construida rapidamente con Astro, Tailwind CSS y composiciones visuales con curvas."
-publishDate: 2026-12-16
+publishDate: 2026-05-25
 cover: "@assets/coversProjects/sitios-web/eco-escuela-cover.png"
 screenshots:
   - "@assets/coversProjects/sitios-web/eco-escuela-seccion-1.webp"

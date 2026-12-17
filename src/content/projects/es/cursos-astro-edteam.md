@@ -3,7 +3,7 @@ id: "cursos-astro-edteam"
 title: "Astro desde cero en EDteam"
 description: "Curso introductorio de Astro impartido en EDteam, nacido de una postulacion inesperada y de la necesidad de convertir experiencia real en una ruta clara de aprendizaje."
 result: "4.5 de 5 en 37 calificaciones y 424 estudiantes en EDteam."
-publishDate: 2026-06-01
+publishDate: 2024-12-01
 cover: "@assets/coversProjects/cursos/astro-desde-cero-edteam-cover.webp"
 techs:
   - Astro.js
