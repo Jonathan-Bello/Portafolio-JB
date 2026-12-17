@@ -17,6 +17,7 @@ techs:
   - Python
   - Git LFS
 category: ["web","games"]
+url: "https://jonathan-bello.github.io/Noched-de-animas-arte/"
 author: "jonathan-bello"
 result: "A website and repository that act as the single source of the art, with documented approvals and verifiable export."
 isRelevant: false

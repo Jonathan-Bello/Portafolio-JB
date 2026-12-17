@@ -17,6 +17,7 @@ techs:
   - PeerJS
   - Web Audio API
 category: ["games"]
+url: "https://jonathan-bello.github.io/Noche-de-animas-3D/juego/"
 author: "jonathan-bello"
 result: "A playable demo with online rooms, proximity voice and a house with decoration and investigation tools."
 isRelevant: true

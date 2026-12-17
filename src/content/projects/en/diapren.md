@@ -18,6 +18,7 @@ techs:
   - Content Collections
   - TypeScript
 category: ["web"]
+url: "https://diapren.netlify.app/"
 author: "jonathan-bello"
 result: "A 12-page static site with basic SEO, a sitemap and optimized images."
 isRelevant: false
