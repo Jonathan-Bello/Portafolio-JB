@@ -5,9 +5,13 @@ description: "Early professional project built with Next.js and Firebase for leg
 publishDate: 2022-05-01
 cover: "@assets/coversProjects/sitios-web/oul-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/oul-detail.png"
+  - "@assets/coversProjects/sitios-web/oul-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/oul-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/oul-seccion-3.webp"
 screenshotCaptions:
-  - "OUL form and document workflow interface."
+  - "Cover with trademark procedures and prices."
+  - "Free trademark availability search and trust arguments."
+  - "Customer opinions and service rating."
 techs:
   - Next.js
   - React

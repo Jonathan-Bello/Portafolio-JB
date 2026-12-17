@@ -5,9 +5,13 @@ description: "Fast landing page for a public speaking school initiative, built w
 publishDate: 2025-05-04
 cover: "@assets/coversProjects/sitios-web/eco-escuela-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/eco-escuela-detail.png"
+  - "@assets/coversProjects/sitios-web/eco-escuela-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/eco-escuela-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/eco-escuela-seccion-3.webp"
 screenshotCaptions:
-  - "Eco Escuela landing page."
+  - "Public speaking course cover with a group photo."
+  - "Dates by city (Mexico City, Guadalajara and Monterrey) with WhatsApp access."
+  - "Communication method as a circle with seven dimensions."
 techs:
   - Astro.js
   - Tailwind CSS

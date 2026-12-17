@@ -5,9 +5,13 @@ description: "Landing page para una propuesta educativa de oratoria impulsada de
 publishDate: 2026-05-25
 cover: "@assets/coversProjects/sitios-web/eco-escuela-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/eco-escuela-detail.png"
+  - "@assets/coversProjects/sitios-web/eco-escuela-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/eco-escuela-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/eco-escuela-seccion-3.webp"
 screenshotCaptions:
-  - "Landing educativa de Eco Escuela."
+  - "Portada del curso de oratoria con fotografía del grupo."
+  - "Fechas por ciudad (CDMX, Guadalajara y Monterrey) con acceso por WhatsApp."
+  - "Método de comunicación en círculo con siete dimensiones."
 techs:
   - Astro.js
   - Tailwind CSS

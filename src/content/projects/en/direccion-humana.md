@@ -5,9 +5,11 @@ description: "Long-term maintenance and evolution of a Gatsby recruitment websit
 publishDate: 2022-08-01
 cover: "@assets/coversProjects/sitios-web/direccion-humana-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/direccion-humana-detail.png"
+  - "@assets/coversProjects/sitios-web/direccion-humana-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/direccion-humana-seccion-2.webp"
 screenshotCaptions:
-  - "DIR Humana job vacancies interface."
+  - "Cover with the value proposition and a link to job openings."
+  - "Recruitment and assessment services in icon cards."
 techs:
   - Gatsby
   - Firebase

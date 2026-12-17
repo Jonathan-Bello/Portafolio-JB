@@ -5,9 +5,13 @@ description: "Sister landing page to Beacon, adapted for medical servers while p
 publishDate: 2025-02-02
 cover: "@assets/coversProjects/sitios-web/nobilis-servimex-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/nobilis-servimex-detail.png"
+  - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/nobilis-servimex-seccion-3.webp"
 screenshotCaptions:
-  - "Nobilis Servimex landing page."
+  - "Cover with a technology carousel for the healthcare sector."
+  - "Server catalog with tabs by category."
+  - "Company introduction over an image of global networks."
 techs:
   - Astro.js
   - Tailwind CSS

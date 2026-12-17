@@ -4,8 +4,14 @@ title: "Clavijero 68"
 description: "Real estate landing page built from scratch with a modal contact form, tracking scripts and visual sections for apartment sales."
 publishDate: 2022-11-01
 cover: "@assets/coversProjects/sitios-web/clavijero68-cover.png"
+screenshots:
+  - "@assets/coversProjects/sitios-web/clavijero68-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/clavijero68-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/clavijero68-seccion-3.webp"
 screenshotCaptions:
-  - "Clavijero 68 landing page for real estate sales."
+  - "Building cover with the message \"The home of your dreams\"."
+  - "Apartment types with prices and square meters."
+  - "Development amenities and reasons to live in Mexico City."
 techs:
   - Gatsby
   - React

@@ -5,9 +5,13 @@ description: "Larger Servimex ecosystem website with product catalog, support do
 publishDate: 2025-02-03
 cover: "@assets/coversProjects/sitios-web/empatiko-servimex-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/empatiko-servimex-detail.png"
+  - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/empatiko-servimex-seccion-3.webp"
 screenshotCaptions:
-  - "Empatiko catalog and support website."
+  - "Cover with a servers carousel and a call to explore them."
+  - "Medical monitors and publishers with certifications in cards."
+  - "Clients, FAQ and reasons to choose the brand."
 techs:
   - Astro.js
   - Tailwind CSS

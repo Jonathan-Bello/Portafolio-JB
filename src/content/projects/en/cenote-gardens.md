@@ -5,9 +5,13 @@ description: "Bilingual real estate website built with Astro, interactive SVG ma
 publishDate: 2024-03-01
 cover: "@assets/coversProjects/sitios-web/cenote-gardens-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/cenote-gardens-detail.png"
+  - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/cenote-gardens-seccion-3.webp"
 screenshotCaptions:
-  - "Cenote Gardens interactive real estate sections."
+  - "Cover with the logo over an aerial view of the development."
+  - "Carousel with the lot plan of the residential development."
+  - "Home alternatives and recognitions of Tulum as a destination."
 techs:
   - Astro.js
   - Tailwind CSS

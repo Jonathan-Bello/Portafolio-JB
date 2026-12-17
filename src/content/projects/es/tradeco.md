@@ -5,9 +5,13 @@ description: "Primer sitio profesional que desarrollé con Astro y Tailwind, cre
 publishDate: 2024-02-09
 cover: "@assets/coversProjects/sitios-web/tradeco-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/tradeco-detail.png"
+  - "@assets/coversProjects/sitios-web/tradeco-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/tradeco-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/tradeco-seccion-3.webp"
 screenshotCaptions:
-  - "Catálogo de pisos de Tradeco, con navegación por líneas de producto y fichas descargables."
+  - "Portada con producto en un ambiente real."
+  - "Presentación de la empresa y asesoría técnica."
+  - "Categorías de producto y marcas exclusivas."
 techs:
   - Astro.js
   - Tailwind CSS

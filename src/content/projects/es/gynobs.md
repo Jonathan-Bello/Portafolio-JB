@@ -5,9 +5,13 @@ description: "Sitio Astro para servicios ginecológicos y obstétricos, con pág
 publishDate: 2025-04-29
 cover: "@assets/coversProjects/sitios-web/gynobs-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/gynobs-detail.png"
+  - "@assets/coversProjects/sitios-web/gynobs-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/gynobs-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/gynobs-seccion-3.webp"
 screenshotCaptions:
-  - "Página institucional de Gynobs, enfocada en servicios médicos y perfiles de doctores."
+  - "Portada con las especialidades de salud ginecológica."
+  - "Servicios y presentación del equipo médico."
+  - "Razones para atenderse y fotografía de la recepción."
 techs:
   - Astro.js
   - React

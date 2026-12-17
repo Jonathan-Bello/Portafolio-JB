@@ -5,9 +5,13 @@ description: "Landing Gatsby creada desde cero para una marca hotelera boutique,
 publishDate: 2023-07-12
 cover: "@assets/coversProjects/sitios-web/bora-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/bora-detail.png"
+  - "@assets/coversProjects/sitios-web/bora-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/bora-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/bora-seccion-3.webp"
 screenshotCaptions:
-  - "Sección visual de Bora Boutique, construida a partir del diseño entregado en Figma."
+  - "Portada de Bora Boutique con llamada a reservar."
+  - "Amenidades: alberca, bar y restaurante en tarjetas con fotografía."
+  - "Habitaciones con botón de reserva sobre fondo de rayas azules."
 techs:
   - Gatsby
   - React

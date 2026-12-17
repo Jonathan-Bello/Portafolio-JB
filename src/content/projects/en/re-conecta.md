@@ -5,9 +5,11 @@ description: "Immediate-delivery landing page built in less than a day with a co
 publishDate: 2025-05-02
 cover: "@assets/coversProjects/sitios-web/re-conecta-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/re-conecta-detail.png"
+  - "@assets/coversProjects/sitios-web/re-conecta-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/re-conecta-seccion-2.webp"
 screenshotCaptions:
-  - "Re Conecta landing page."
+  - "Retreat cover with dates and location."
+  - "Registration form over a campfire image."
 techs:
   - Astro.js
   - Tailwind CSS

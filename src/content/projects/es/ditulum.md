@@ -5,9 +5,13 @@ description: "Sitio Gatsby multipágina creado desde cero para una marca de deco
 publishDate: 2023-09-28
 cover: "@assets/coversProjects/sitios-web/ditulum-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/ditulum-detail.png"
+  - "@assets/coversProjects/sitios-web/ditulum-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/ditulum-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/ditulum-seccion-3.webp"
 screenshotCaptions:
-  - "Página de servicios de Ditulum, construida como sitio multipágina bilingüe."
+  - "Portada con fotografía de interiores y mensaje de marca."
+  - "Servicios: diseño de espacios, tapicería, vivero y diseño floral."
+  - "Galería de productos de la marca, enlazada a su Instagram."
 techs:
   - Gatsby
   - React

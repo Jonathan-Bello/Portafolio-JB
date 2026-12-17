@@ -5,9 +5,13 @@ description: "Sitio Astro creado desde cero para una marca de productos de const
 publishDate: 2024-07-19
 cover: "@assets/coversProjects/sitios-web/may-pro-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/may-pro-detail.png"
+  - "@assets/coversProjects/sitios-web/may-pro-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/may-pro-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/may-pro-seccion-3.webp"
 screenshotCaptions:
-  - "Página de producto de May Pro, con fichas técnicas y navegación entre líneas comerciales."
+  - "Portada con la presentación de la empresa y sus valores."
+  - "Catálogo de productos: morteros, estucos y adhesivos."
+  - "Beneficios con íconos y llamada a contacto."
 techs:
   - Astro.js
   - Tailwind CSS

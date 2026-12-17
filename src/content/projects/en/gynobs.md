@@ -5,9 +5,13 @@ description: "Minimal medical institutional website built with Astro for a gynec
 publishDate: 2025-01-01
 cover: "@assets/coversProjects/sitios-web/gynobs-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/gynobs-detail.png"
+  - "@assets/coversProjects/sitios-web/gynobs-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/gynobs-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/gynobs-seccion-3.webp"
 screenshotCaptions:
-  - "Gynobs doctors and clinic sections."
+  - "Cover with the gynecological health specialties."
+  - "Services and introduction of the medical team."
+  - "Reasons to choose the clinic and a photo of the reception."
 techs:
   - Astro.js
   - Tailwind CSS

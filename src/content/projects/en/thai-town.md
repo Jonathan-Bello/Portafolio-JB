@@ -5,9 +5,13 @@ description: "Small Astro restaurant website with menu, contact sections, SVG pa
 publishDate: 2025-05-01
 cover: "@assets/coversProjects/sitios-web/thai-town-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/thai-town-detail.png"
+  - "@assets/coversProjects/sitios-web/thai-town-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/thai-town-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/thai-town-seccion-3.webp"
 screenshotCaptions:
-  - "Thai Town restaurant website."
+  - "Cover with the signature dish and an image carousel."
+  - "\"Our home, your home\" section with the restaurant location."
+  - "Ordering options through delivery platforms."
 techs:
   - Astro.js
   - Tailwind CSS

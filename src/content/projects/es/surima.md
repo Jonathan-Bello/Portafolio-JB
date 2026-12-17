@@ -5,9 +5,13 @@ description: "Landing Astro de entrega rápida para Surima Sustentable Riviera M
 publishDate: 2024-09-24
 cover: "@assets/coversProjects/sitios-web/surima-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/surima-detail.png"
+  - "@assets/coversProjects/sitios-web/surima-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/surima-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/surima-seccion-3.webp"
 screenshotCaptions:
-  - "Landing de Surima, construida como entrega rápida con Astro y carruseles visuales."
+  - "Portada con el lema de urbanismo sostenible en la Riviera Maya."
+  - "Valores del desarrollo en tarjetas con fotografía."
+  - "Oportunidad de inversión con datos del turismo en Tulum."
 techs:
   - Astro.js
   - Tailwind CSS

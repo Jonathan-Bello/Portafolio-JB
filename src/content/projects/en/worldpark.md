@@ -5,9 +5,13 @@ description: "Industrial real estate website with development listings, technica
 publishDate: 2022-07-01
 cover: "@assets/coversProjects/sitios-web/worldpark-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/worldpark-detail.png"
+  - "@assets/coversProjects/sitios-web/worldpark-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/worldpark-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/worldpark-seccion-3.webp"
 screenshotCaptions:
-  - "Worldpark developments page with industrial property information."
+  - "Company introduction and its logistics services."
+  - "Current developments in cards by location."
+  - "Upcoming developments in cards by location."
 techs:
   - Gatsby
   - React

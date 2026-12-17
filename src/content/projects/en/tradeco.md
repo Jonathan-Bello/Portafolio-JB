@@ -5,9 +5,13 @@ description: "The first professional Astro project I built at YGU, marking the s
 publishDate: 2024-02-08
 cover: "@assets/coversProjects/sitios-web/tradeco-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/tradeco-detail.png"
+  - "@assets/coversProjects/sitios-web/tradeco-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/tradeco-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/tradeco-seccion-3.webp"
 screenshotCaptions:
-  - "Tradeco product catalog pages with view transitions."
+  - "Cover with the product in a real setting."
+  - "Company introduction and technical advice."
+  - "Product categories and exclusive brands."
 techs:
   - Astro.js
   - Tailwind CSS

@@ -4,8 +4,14 @@ title: "Clavijero68: landing inmobiliaria"
 description: "Landing Gatsby creada desde cero para un proyecto inmobiliario en Ciudad de México, con formulario modal, secciones comerciales, GTM y detalles visuales curvos."
 publishDate: 2023-08-17
 cover: "@assets/coversProjects/sitios-web/clavijero68-cover.png"
+screenshots:
+  - "@assets/coversProjects/sitios-web/clavijero68-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/clavijero68-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/clavijero68-seccion-3.webp"
 screenshotCaptions:
-  - "Sección visual de Clavijero68, con composición curva y enfoque inmobiliario."
+  - "Portada del edificio con el mensaje \"El hogar de tus sueños\"."
+  - "Tipologías de departamentos con precios y metros cuadrados."
+  - "Amenidades del desarrollo y razones para vivir en la Ciudad de México."
 techs:
   - Gatsby
   - React

@@ -5,9 +5,13 @@ description: "Landing page estatica para una marca de tes, construida con Astro 
 publishDate: 2026-02-26
 cover: "@assets/coversProjects/sitios-web/monarca-camellia-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/monarca-camellia-detail.png"
+  - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/monarca-camellia-seccion-3.webp"
 screenshotCaptions:
-  - "Landing de marca de Monarca Camellia."
+  - "Portada con el isotipo y el mensaje de bienvenida."
+  - "Misión, propósito y valores con fotografía."
+  - "Línea Ulassa: presentación de la primera colección de productos."
 techs:
   - Astro.js
   - Tailwind CSS

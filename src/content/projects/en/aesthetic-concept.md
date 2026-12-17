@@ -5,9 +5,11 @@ description: "Minimal luxury chair catalog built with Astro, image galleries and
 publishDate: 2025-03-01
 cover: "@assets/coversProjects/sitios-web/aesthetic-concept-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/aesthetic-concept-detail.png"
+  - "@assets/coversProjects/sitios-web/aesthetic-concept-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/aesthetic-concept-seccion-2.webp"
 screenshotCaptions:
-  - "Aesthetic Concept gallery interface."
+  - "Cover with a carousel of dining sets and chairs in real spaces."
+  - "Brand introduction and its designs in neutral tones."
 techs:
   - Astro.js
   - Tailwind CSS

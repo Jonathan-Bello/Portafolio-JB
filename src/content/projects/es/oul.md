@@ -5,9 +5,13 @@ description: "Plataforma Next.js para digitalizar trámites legales y fiscales m
 publishDate: 2022-07-28
 cover: "@assets/coversProjects/sitios-web/oul-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/oul-detail.png"
+  - "@assets/coversProjects/sitios-web/oul-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/oul-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/oul-seccion-3.webp"
 screenshotCaptions:
-  - "Formulario de OUL para iniciar un trámite legal desde la web."
+  - "Portada con trámites de marca y sus precios."
+  - "Búsqueda gratuita de disponibilidad de marca y argumentos de confianza."
+  - "Opiniones de clientes y calificación del servicio."
 techs:
   - Next.js
   - React

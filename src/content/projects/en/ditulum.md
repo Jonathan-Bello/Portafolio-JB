@@ -5,9 +5,13 @@ description: "One of the first larger websites I built from scratch, with multip
 publishDate: 2022-12-01
 cover: "@assets/coversProjects/sitios-web/ditulum-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/ditulum-detail.png"
+  - "@assets/coversProjects/sitios-web/ditulum-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/ditulum-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/ditulum-seccion-3.webp"
 screenshotCaptions:
-  - "Ditulum services website."
+  - "Cover with interior photography and brand message."
+  - "Services: space design, upholstery, plant nursery and floral design."
+  - "Product gallery linked to the brand's Instagram."
 techs:
   - Gatsby
   - React

@@ -5,9 +5,13 @@ description: "Sitio Astro creado desde cero para una marca de joyería fina, con
 publishDate: 2024-06-17
 cover: "@assets/coversProjects/sitios-web/ads-atelier-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/ads-atelier-detail.png"
+  - "@assets/coversProjects/sitios-web/ads-atelier-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/ads-atelier-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/ads-atelier-seccion-3.webp"
 screenshotCaptions:
-  - "Catálogo visual de Ads Atelier, enfocado en joyería fina y piezas personalizadas."
+  - "Portada con el isologo de ADS Atelier sobre fotografía de marca."
+  - "Líneas de joyería presentadas en piezas destacadas."
+  - "Contacto para cotizar piezas, junto a Colecciones únicas y Custom Made."
 techs:
   - Astro.js
   - React

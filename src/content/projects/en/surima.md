@@ -5,9 +5,13 @@ description: "Fast Astro landing page for a sustainable Riviera Maya project, de
 publishDate: 2024-06-01
 cover: "@assets/coversProjects/sitios-web/surima-cover.png"
 screenshots:
-  - "@assets/coversProjects/sitios-web/surima-detail.png"
+  - "@assets/coversProjects/sitios-web/surima-seccion-1.webp"
+  - "@assets/coversProjects/sitios-web/surima-seccion-2.webp"
+  - "@assets/coversProjects/sitios-web/surima-seccion-3.webp"
 screenshotCaptions:
-  - "Surima landing page."
+  - "Cover with the sustainable urbanism tagline for the Riviera Maya."
+  - "Development values in photo cards."
+  - "Investment opportunity with Tulum tourism data."
 techs:
   - Astro.js
   - Tailwind CSS
