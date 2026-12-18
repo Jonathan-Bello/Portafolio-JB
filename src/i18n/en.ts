@@ -439,6 +439,26 @@ const en = {
       title: "About me",
       text: "I'm Jonathan Bello, a developer and teacher of video games and animation. I believe playing is the most natural way to learn, and I apply it in every class, course and project.",
     },
+    character: {
+      eyebrow: "Character select",
+      title: "Player 1: Jonathan",
+      avatar:
+        "My avatar is Alex, the healer from Noche de Ánimas, the game I'm building at AppDeux.",
+      canvasLabel:
+        "Alex, a low poly character with round glasses, a teal vest and a green shawl, floats inside a glass capsule.",
+      stats: [
+        { label: "Class", value: "Video game teacher and developer" },
+        { label: "Base", value: "Puebla, Mexico" },
+        { label: "Guild", value: "ITST animation academy" },
+        { label: "Specialty", value: "Video games, animation and web" },
+      ],
+      skillsTitle: "Skills",
+      skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Game-based learning"],
+      specialTitle: "Special move",
+      special: "play === learn",
+      passiveTitle: "Passive",
+      passive: "Making mistakes doesn't cost you points: it teaches you to win.",
+    },
     story: {
       title: "My story",
       paragraphs: [

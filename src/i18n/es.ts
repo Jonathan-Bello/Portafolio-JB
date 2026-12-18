@@ -444,6 +444,26 @@ const es = {
       title: "Sobre mí",
       text: "Soy Jonathan Bello, desarrollador y maestro de videojuegos y animación. Creo que jugar es la forma más natural de aprender, y lo aplico en cada clase, curso y proyecto.",
     },
+    character: {
+      eyebrow: "Selección de personaje",
+      title: "Jugador 1: Jonathan",
+      avatar:
+        "Mi avatar es Alex, el curandero de Noche de Ánimas, el juego que desarrollo en AppDeux.",
+      canvasLabel:
+        "Alex, un personaje low poly con lentes redondos, chaleco petróleo y rebozo verde, flota dentro de una cápsula de cristal.",
+      stats: [
+        { label: "Clase", value: "Maestro y desarrollador de videojuegos" },
+        { label: "Base", value: "Puebla, México" },
+        { label: "Gremio", value: "Academia de animación del ITST" },
+        { label: "Especialidad", value: "Videojuegos, animación y web" },
+      ],
+      skillsTitle: "Habilidades",
+      skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Aprendizaje con juegos"],
+      specialTitle: "Movimiento especial",
+      special: "jugar === aprender",
+      passiveTitle: "Pasiva",
+      passive: "Equivocarte no quita puntos: te enseña a ganar.",
+    },
     story: {
       title: "Mi historia",
       paragraphs: [
