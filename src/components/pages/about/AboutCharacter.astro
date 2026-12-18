@@ -102,30 +102,15 @@ const skills: string[] = t("about.character.skills");
 </section>
 
 <script>
+  import { canRun3D, EGG_EVENT } from "@utils/canRun3D";
+
   type Capsule = {
     start(): void;
     stop(): void;
     dispose(): void;
     setPointer(x: number, y: number): void;
+    celebrate(): void;
   };
-
-  // Equipos donde no vale la pena: sin WebGL, ahorro de datos, poca memoria o pocos núcleos
-  function canRun3D() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-    if (nav.connection?.saveData) return false;
-    if (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) return false;
-    if (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency <= 2) return false;
-    try {
-      const probe = document.createElement("canvas");
-      return !!probe.getContext("webgl2");
-    } catch {
-      return false;
-    }
-  }
 
   class AlexCapsule extends HTMLElement {
     private capsule?: Capsule;
@@ -156,6 +141,7 @@ const skills: string[] = t("about.character.skills");
       this.removeEventListener("pointermove", this.onPointer);
       this.removeEventListener("pointerleave", this.onLeave);
       document.removeEventListener("visibilitychange", this.onVisibility);
+      window.removeEventListener(EGG_EVENT, this.onEgg);
       this.capsule?.dispose();
       this.capsule = undefined;
     }
@@ -183,6 +169,7 @@ const skills: string[] = t("about.character.skills");
       });
       this.viewObserver.observe(this);
       document.addEventListener("visibilitychange", this.onVisibility);
+      window.addEventListener(EGG_EVENT, this.onEgg);
       this.addEventListener("pointermove", this.onPointer);
       this.addEventListener("pointerleave", this.onLeave);
     }
@@ -193,6 +180,10 @@ const skills: string[] = t("about.character.skills");
     }
 
     private onVisibility = () => this.sync();
+
+    private onEgg = (event: Event) => {
+      if ((event as CustomEvent).detail === "konami") this.capsule?.celebrate();
+    };
 
     private onPointer = (event: PointerEvent) => {
       const box = this.getBoundingClientRect();

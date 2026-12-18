@@ -1,0 +1,152 @@
+---
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
+---
+
+<!-- Easter eggs: código Konami en cualquier página y cinco clics seguidos en el logo -->
+<site-eggs data-messages={JSON.stringify(messages)}>
+  <div
+    class="pointer-events-none fixed top-20 left-1/2 z-50 flex -translate-x-1/2 -translate-y-4 items-center gap-3 rounded-2xl bg-neutral-950 py-3 pr-5 pl-3 text-neutral-50 opacity-0 shadow-2xl ring-1 ring-primary-500/40 transition duration-300"
+    role="status"
+    aria-live="polite"
+    data-toast
+  >
+    <span class="grid size-10 place-items-center rounded-xl bg-primary-600" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        class="size-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path>
+      </svg>
+    </span>
+    <span>
+      <span class="block font-text text-xs font-semibold tracking-wider text-primary-400 uppercase">
+        {t("eggs.unlocked")}
+      </span>
+      <span class="block font-title font-semibold" data-toast-title></span>
+    </span>
+  </div>
+</site-eggs>
+
+<style is:global>
+  .egg-confetti {
+    position: fixed;
+    top: -12px;
+    z-index: 49;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    pointer-events: none;
+    animation: egg-fall var(--dur, 2.4s) cubic-bezier(0.3, 0.6, 0.5, 1) forwards;
+  }
+
+  @keyframes egg-fall {
+    to {
+      transform: translate(var(--dx, 0), 105vh) rotate(var(--rot, 540deg));
+      opacity: 0.2;
+    }
+  }
+</style>
+
+<script>
+  import { EGG_EVENT, type EggKind } from "@utils/canRun3D";
+
+  const KONAMI = [
+    "ArrowUp",
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowLeft",
+    "ArrowRight",
+    "b",
+    "a",
+  ];
+  const COLORS = ["#fd3836", "#ea1a18", "#ff9f9e", "#fafafa", "#171717"];
+
+  class SiteEggs extends HTMLElement {
+    private progress = 0;
+    private clicks: number[] = [];
+    private messages: Record<EggKind, string> = { konami: "", logo: "" };
+    private toastTimer = 0;
+    private logo?: Element | null;
+
+    connectedCallback() {
+      this.messages = JSON.parse(this.dataset.messages || "{}");
+      this.logo = document.querySelector("[data-logo-egg]");
+      this.logo?.addEventListener("click", this.onLogo);
+      window.addEventListener("keydown", this.onKey);
+    }
+
+    disconnectedCallback() {
+      this.logo?.removeEventListener("click", this.onLogo);
+      window.removeEventListener("keydown", this.onKey);
+      window.clearTimeout(this.toastTimer);
+    }
+
+    private onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable]")) return;
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      this.progress = key === KONAMI[this.progress] ? this.progress + 1 : key === KONAMI[0] ? 1 : 0;
+      if (this.progress === KONAMI.length) {
+        this.progress = 0;
+        this.unlock("konami");
+      }
+    };
+
+    // Cinco clics en menos de dos segundos
+    private onLogo = () => {
+      const now = performance.now();
+      this.clicks = [...this.clicks.filter((time) => now - time < 2000), now];
+      if (this.clicks.length >= 5) {
+        this.clicks = [];
+        this.unlock("logo");
+      }
+    };
+
+    private unlock(kind: EggKind) {
+      window.dispatchEvent(new CustomEvent(EGG_EVENT, { detail: kind }));
+      const toast = this.querySelector<HTMLElement>("[data-toast]");
+      const title = this.querySelector<HTMLElement>("[data-toast-title]");
+      if (!toast || !title) return;
+      title.textContent = this.messages[kind];
+      toast.classList.remove("opacity-0", "-translate-y-4");
+      window.clearTimeout(this.toastTimer);
+      this.toastTimer = window.setTimeout(
+        () => toast.classList.add("opacity-0", "-translate-y-4"),
+        3500,
+      );
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) this.confetti();
+    }
+
+    private confetti() {
+      for (let i = 0; i < 60; i++) {
+        const piece = document.createElement("span");
+        piece.className = "egg-confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = COLORS[i % COLORS.length];
+        piece.style.animationDelay = `${Math.random() * 0.5}s`;
+        piece.style.setProperty("--dur", `${1.8 + Math.random() * 1.4}s`);
+        piece.style.setProperty("--dx", `${(Math.random() - 0.5) * 160}px`);
+        piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 1080}deg`);
+        piece.addEventListener("animationend", () => piece.remove());
+        document.body.appendChild(piece);
+      }
+    }
+  }
+
+  if (!customElements.get("site-eggs")) {
+    customElements.define("site-eggs", SiteEggs);
+  }
+</script>

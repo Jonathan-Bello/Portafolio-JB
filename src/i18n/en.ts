@@ -13,7 +13,21 @@ const en = {
     btn: "Let's talk",
     privacy: "Privacy notice",
   },
+  eggs: {
+    unlocked: "Achievement unlocked",
+    konami: "Old reliable: ↑↑↓↓←→←→BA",
+    logo: "Curiosity level 5",
+  },
   home: {
+    companion: {
+      close: "Hide Alex",
+      wave: "Hi! It's me, in video game form.",
+      think: "This is how I like to teach.",
+      point: "Take a look over here.",
+      cheer: "Achievements unlocked!",
+      idle: "",
+      bow: "Thanks for playing!",
+    },
     banner: {
       title: `Hello, I'm
         <span class="text-primary-700 dark:text-neutral-100 font-semibold">Jonathan Bello</span>`,
@@ -443,7 +457,7 @@ const en = {
       eyebrow: "Character select",
       title: "Player 1: Jonathan",
       avatar:
-        "My avatar is Alex, the healer from Noche de Ánimas, the game I'm building at AppDeux.",
+        "Alex is based on me: in every game I make, I draw myself in its style. This is the one from Noche de Ánimas, the game I'm building at AppDeux.",
       canvasLabel:
         "Alex, a low poly character with round glasses, a teal vest and a green shawl, floats inside a glass capsule.",
       stats: [

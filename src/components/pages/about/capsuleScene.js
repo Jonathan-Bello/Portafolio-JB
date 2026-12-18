@@ -2,7 +2,7 @@
 // Escena de la cápsula de cristal con Alex flotando. Se importa de forma diferida desde AboutCharacter.astro,
 // así Three.js no entra en la carga inicial de la página.
 import * as THREE from "three";
-import { createAlex, animateAlexIdle } from "./alexRig.js";
+import { createAlex, animateAlexIdle, animateAlexPose, createPoseState } from "./alexRig.js";
 
 const RED = 0xfd3836;
 
@@ -78,7 +78,13 @@ function buildCapsule() {
   const rim = new THREE.Mesh(tube, fresnelMaterial(0xffd9d4, 2.4, 0.9));
   glass.position.y = rim.position.y = 0.24 + (H - 0.24) / 2;
   glass.renderOrder = rim.renderOrder = 2;
-  g.add(glass, rim);
+  // El cristal vive en su propio grupo, con origen en la base, para poder bajarlo al abrir la cápsula
+  const glassGroup = new THREE.Group();
+  glassGroup.position.y = 0.24;
+  glass.position.y -= 0.24;
+  rim.position.y -= 0.24;
+  glassGroup.add(glass, rim);
+  g.add(glassGroup);
 
   // Reflejo vertical fijo en el cristal
   const streak = new THREE.Mesh(
@@ -93,7 +99,7 @@ function buildCapsule() {
   streak.position.set(-R * 0.55, glass.position.y, R * 0.82);
   streak.rotation.y = -0.6;
   streak.renderOrder = 3;
-  g.add(streak);
+  glassGroup.add(streak);
 
   // Burbujas
   const COUNT = 36,
@@ -119,7 +125,7 @@ function buildCapsule() {
   );
   g.add(bubbles);
 
-  return { g, bubbles, speed, H, baseRing, topRing };
+  return { g, glassGroup, bubbles, speed, H, baseRing, topRing };
 }
 
 /**
@@ -162,7 +168,18 @@ export function mountCapsule(canvas, opts = {}) {
   scene.add(alex.g);
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  const clock = new THREE.Clock();
+  // Easter egg: la cápsula se abre, Alex sale a saludar y regresa
+  const poseState = createPoseState();
+  let eggT = -1;
+  const EGG_LENGTH = 4.5;
+  // Reloj propio con performance.now (THREE.Clock está obsoleto)
+  let last = performance.now();
+  const delta = () => {
+    const now = performance.now();
+    const d = (now - last) / 1000;
+    last = now;
+    return d;
+  };
   let raf = 0,
     running = false,
     elapsed = 0;
@@ -186,7 +203,25 @@ export function mountCapsule(canvas, opts = {}) {
 
     alex.g.position.y = 0.32 + Math.sin(t * 1.1) * 0.05;
     alex.g.rotation.y = Math.sin(t * 0.35) * 0.35 + pointer.x * 0.35;
-    animateAlexIdle(alex, t, pointer.x, pointer.y);
+    if (eggT >= 0) {
+      eggT += dt;
+      // 0→0.6 s se abre; 0.6→3.9 s fuera saludando y celebrando; después vuelve y se cierra
+      const out = eggT < 0.6 ? eggT / 0.6 : eggT < 3.9 ? 1 : Math.max(0, 1 - (eggT - 3.9) / 0.6);
+      const ease = out * out * (3 - 2 * out);
+      capsule.glassGroup.scale.y = 1 - ease * 0.97;
+      alex.g.position.z = ease * 0.9;
+      alex.g.position.y = 0.32 - ease * 0.08;
+      alex.g.rotation.y *= 1 - ease;
+      poseState.target = eggT < 2.4 ? "wave" : eggT < 3.9 ? "cheer" : "idle";
+      animateAlexPose(alex, poseState, t, dt);
+      if (eggT > EGG_LENGTH) {
+        eggT = -1;
+        capsule.glassGroup.scale.y = 1;
+        alex.g.position.z = 0;
+      }
+    } else {
+      animateAlexIdle(alex, t, pointer.x, pointer.y);
+    }
 
     const p = capsule.bubbles.geometry.attributes.position;
     for (let i = 0; i < p.count; i++) {
@@ -204,7 +239,7 @@ export function mountCapsule(canvas, opts = {}) {
 
   function loop() {
     raf = requestAnimationFrame(loop);
-    frame(Math.min(clock.getDelta(), 0.05));
+    frame(Math.min(delta(), 0.05));
   }
 
   const ro = new ResizeObserver(resize);
@@ -215,7 +250,7 @@ export function mountCapsule(canvas, opts = {}) {
     start() {
       if (running) return;
       running = true;
-      clock.getDelta();
+      delta();
       loop();
     },
     stop() {
@@ -226,6 +261,10 @@ export function mountCapsule(canvas, opts = {}) {
     renderAt(t) {
       elapsed = t;
       frame(0);
+    },
+    /** Abre la cápsula y Alex sale a saludar (código Konami). */
+    celebrate() {
+      if (eggT < 0) eggT = 0;
     },
     setPointer(x, y) {
       pointer.tx = x;

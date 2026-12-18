@@ -13,7 +13,21 @@ const es = {
     btn: "Hablemos",
     privacy: "Aviso de privacidad",
   },
+  eggs: {
+    unlocked: "Logro desbloqueado",
+    konami: "Viejo confiable: ↑↑↓↓←→←→BA",
+    logo: "Curiosidad nivel 5",
+  },
   home: {
+    companion: {
+      close: "Ocultar a Alex",
+      wave: "¡Hola! Soy yo, en versión videojuego.",
+      think: "Así me gusta enseñar.",
+      point: "Echa un ojo por aquí.",
+      cheer: "¡Logros desbloqueados!",
+      idle: "",
+      bow: "¡Gracias por jugar!",
+    },
     banner: {
       title: `Hola, soy
                 <span class="text-primary-700 dark:text-neutral-100 font-semibold">Jonathan Bello</span>`,
@@ -448,7 +462,7 @@ const es = {
       eyebrow: "Selección de personaje",
       title: "Jugador 1: Jonathan",
       avatar:
-        "Mi avatar es Alex, el curandero de Noche de Ánimas, el juego que desarrollo en AppDeux.",
+        "Alex está basado en mí: en cada juego que hago me dibujo con su estilo. Este es el de Noche de Ánimas, el juego que desarrollo en AppDeux.",
       canvasLabel:
         "Alex, un personaje low poly con lentes redondos, chaleco petróleo y rebozo verde, flota dentro de una cápsula de cristal.",
       stats: [

@@ -1700,3 +1700,75 @@ export function animateAlexIdle(r, t, px = 0, py = 0) {
   kR.rotation.x = 0.32;
   r.hand.rotation.set(0, 0, 0);
 }
+
+// ---------- Poses para el acompañante de la portada ----------
+// Cada pose es un objetivo de ángulos; animateAlexPose mezcla suavemente hacia él y le suma la respiración.
+// armL está en +X (su izquierda, a la derecha de la pantalla) y armR en −X.
+const REST = {
+  aLx: -0.05,
+  aLz: 0.12,
+  aRx: -0.05,
+  aRz: -0.12,
+  eL: -0.2,
+  eR: -0.2,
+  tX: 0,
+  tY: 0,
+  hX: 0,
+  hY: 0,
+  lift: 0,
+};
+export const POSES = {
+  idle: {},
+  // Saluda con la mano derecha en alto
+  wave: { aRz: -2.5, aRx: -0.2, eR: -0.5, hY: -0.15, wave: 1 },
+  // Señala hacia el contenido (a su derecha, la izquierda de la pantalla)
+  point: { aRz: -1.45, aRx: -0.35, eR: 0, tY: -0.25, hY: -0.55 },
+  // Celebra con los dos brazos arriba y salta
+  cheer: { aLz: 2.6, aRz: -2.6, eL: -0.3, eR: -0.3, hX: -0.2, jump: 1 },
+  // Piensa con la mano en la barbilla
+  think: {
+    aLx: -1.25,
+    aLz: 0.35,
+    eL: -2.1,
+    aRx: 0.15,
+    aRz: -0.35,
+    eR: -1.2,
+    hX: 0.15,
+    hY: 0.2,
+    tX: 0.05,
+  },
+  // Reverencia de despedida
+  bow: { tX: 0.55, hX: 0.25, aLx: 0.2, aRx: 0.2, eL: -0.4, eR: -0.4 },
+};
+
+/** Crea el estado de mezcla de poses. */
+export function createPoseState() {
+  return { cur: { ...REST, wave: 0, jump: 0 }, target: "idle" };
+}
+
+export function animateAlexPose(r, state, t, dt) {
+  const goal = { ...REST, wave: 0, jump: 0, ...(POSES[state.target] || {}) };
+  const k = Math.min(1, dt * 6);
+  for (const key in goal) state.cur[key] += (goal[key] - state.cur[key]) * k;
+  const c = state.cur,
+    breath = Math.sin(t * 1.6);
+  const eL = r.armL.userData.elbow,
+    eR = r.armR.userData.elbow;
+  const kL = r.legL.userData.knee,
+    kR = r.legR.userData.knee;
+  const hop = Math.max(0, Math.sin(t * 7)) * 0.12 * c.jump;
+  r.body.position.set(0, hop, 0);
+  r.hips.position.y = r.hipY;
+  r.torso.rotation.set(c.tX + 0.02 * breath, c.tY, 0);
+  r.torso.scale.y = 1 + breath * 0.008;
+  r.head.rotation.set(c.hX, c.hY + Math.sin(t * 0.43) * 0.06, 0);
+  r.armL.rotation.set(c.aLx, 0, c.aLz);
+  r.armR.rotation.set(c.aRx, 0, c.aRz + Math.sin(t * 9) * 0.25 * c.wave);
+  eL.rotation.x = c.eL;
+  eR.rotation.x = c.eR + Math.sin(t * 9 + 0.6) * 0.3 * c.wave;
+  r.legL.rotation.set(-0.1 * c.jump * (hop > 0 ? 1 : 0), 0, 0.03);
+  r.legR.rotation.set(-0.1 * c.jump * (hop > 0 ? 1 : 0), 0, -0.03);
+  kL.rotation.x = 0.05 + 0.2 * c.jump;
+  kR.rotation.x = 0.05 + 0.2 * c.jump;
+  r.hand.rotation.set(0, 0, 0);
+}

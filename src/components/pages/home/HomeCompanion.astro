@@ -1,0 +1,160 @@
+---
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const poses = ["wave", "think", "point", "cheer", "idle", "bow"] as const;
+const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${pose}`)]));
+---
+
+<!-- Alex acompaña el scroll de la portada: solo en escritorio y solo si el equipo aguanta 3D -->
+<home-companion
+  class="group pointer-events-none fixed right-4 bottom-4 z-10 hidden w-36 xl:right-8 xl:bottom-6"
+  data-lines={JSON.stringify(lines)}
+  aria-hidden="true"
+>
+  <p
+    class="pointer-events-none absolute right-6 bottom-full mb-1 w-max max-w-52 translate-y-2 rounded-2xl rounded-br-sm bg-neutral-950 px-3 py-2 font-text text-sm font-medium text-neutral-50 opacity-0 shadow-lg transition duration-300 dark:bg-neutral-50 dark:text-neutral-950"
+    data-bubble
+  ></p>
+  <button
+    type="button"
+    class="pointer-events-auto absolute top-0 right-0 z-10 grid size-7 place-items-center rounded-full bg-neutral-200/80 text-neutral-700 opacity-60 transition hover:bg-neutral-300 hover:opacity-100 focus-visible:opacity-100 dark:bg-neutral-800/80 dark:text-neutral-200"
+    aria-label={t("home.companion.close")}
+    tabindex="-1"
+    data-close
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </button>
+  <canvas class="pointer-events-none block aspect-[3/4] w-full" data-canvas></canvas>
+</home-companion>
+
+<script>
+  import { canRun3D, EGG_EVENT } from "@utils/canRun3D";
+
+  type Companion = {
+    start(): void;
+    stop(): void;
+    dispose(): void;
+    setPose(name: string): void;
+    celebrate(): void;
+  };
+
+  const HIDDEN_KEY = "jb:companion-hidden";
+
+  class HomeCompanion extends HTMLElement {
+    private companion?: Companion;
+    private sectionObserver?: IntersectionObserver;
+    private idleId = 0;
+    private disposed = false;
+    private lines: Record<string, string> = {};
+    private bubbleTimer = 0;
+
+    connectedCallback() {
+      this.disposed = false;
+      if (sessionStorage.getItem(HIDDEN_KEY)) return;
+      if (!window.matchMedia("(min-width: 1024px)").matches || !canRun3D()) return;
+      this.lines = JSON.parse(this.dataset.lines || "{}");
+      // Se carga cuando el navegador está libre, para no competir con el contenido de la portada
+      const schedule =
+        window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+      this.idleId = schedule(() => this.load()) as number;
+    }
+
+    disconnectedCallback() {
+      this.disposed = true;
+      (window.cancelIdleCallback ?? window.clearTimeout)(this.idleId);
+      window.clearTimeout(this.bubbleTimer);
+      this.sectionObserver?.disconnect();
+      document.removeEventListener("visibilitychange", this.onVisibility);
+      window.removeEventListener(EGG_EVENT, this.onEgg);
+      this.companion?.dispose();
+      this.companion = undefined;
+    }
+
+    private async load() {
+      const canvas = this.querySelector<HTMLCanvasElement>("[data-canvas]");
+      if (!canvas) return;
+      this.classList.remove("hidden");
+      try {
+        const { mountCompanion } = await import("./companionScene.js");
+        if (this.disposed) return;
+        this.companion = mountCompanion(canvas) as Companion;
+      } catch (error) {
+        console.warn("[home-companion] Sin acompañante 3D", error);
+        this.classList.add("hidden");
+        return;
+      }
+      this.companion.start();
+      this.say("wave");
+
+      // La pose cambia con la sección que cruza la mitad de la pantalla
+      this.sectionObserver = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.find((entry) => entry.isIntersecting);
+          const pose = (hit?.target as HTMLElement | undefined)?.dataset.alexPose;
+          if (!pose) return;
+          this.companion?.setPose(pose);
+          this.say(pose);
+        },
+        { rootMargin: "-45% 0px -45% 0px" },
+      );
+      document
+        .querySelectorAll<HTMLElement>("[data-alex-pose]")
+        .forEach((section) => this.sectionObserver?.observe(section));
+
+      this.querySelector("[data-close]")?.addEventListener("click", this.hide);
+      document.addEventListener("visibilitychange", this.onVisibility);
+      window.addEventListener(EGG_EVENT, this.onEgg);
+    }
+
+    private say(pose: string) {
+      const bubble = this.querySelector<HTMLElement>("[data-bubble]");
+      const text = this.lines[pose];
+      if (!bubble) return;
+      window.clearTimeout(this.bubbleTimer);
+      if (!text) {
+        bubble.classList.add("opacity-0", "translate-y-2");
+        return;
+      }
+      bubble.textContent = text;
+      bubble.classList.remove("opacity-0", "translate-y-2");
+      this.bubbleTimer = window.setTimeout(
+        () => bubble.classList.add("opacity-0", "translate-y-2"),
+        3200,
+      );
+    }
+
+    private onVisibility = () => {
+      if (document.hidden) this.companion?.stop();
+      else this.companion?.start();
+    };
+
+    private onEgg = () => {
+      this.companion?.celebrate();
+      this.say("cheer");
+    };
+
+    private hide = () => {
+      sessionStorage.setItem(HIDDEN_KEY, "1");
+      this.companion?.dispose();
+      this.companion = undefined;
+      this.classList.add("hidden");
+    };
+  }
+
+  if (!customElements.get("home-companion")) {
+    customElements.define("home-companion", HomeCompanion);
+  }
+</script>
