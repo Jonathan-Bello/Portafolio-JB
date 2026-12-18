@@ -471,6 +471,7 @@ const es = {
         { label: "Gremio", value: "Academia de animación del ITST" },
         { label: "Especialidad", value: "Videojuegos, animación y web" },
       ],
+      healHint: "Toca a Alex para que cure",
       skillsTitle: "Habilidades",
       skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Aprendizaje con juegos"],
       specialTitle: "Movimiento especial",

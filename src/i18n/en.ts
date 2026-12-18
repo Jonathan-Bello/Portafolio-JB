@@ -466,6 +466,7 @@ const en = {
         { label: "Guild", value: "ITST animation academy" },
         { label: "Specialty", value: "Video games, animation and web" },
       ],
+      healHint: "Tap Alex to heal",
       skillsTitle: "Skills",
       skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Game-based learning"],
       specialTitle: "Special move",

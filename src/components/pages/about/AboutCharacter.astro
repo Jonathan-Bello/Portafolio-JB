@@ -35,6 +35,13 @@ const skills: string[] = t("about.character.skills");
           aria-hidden="true"
           data-canvas
         ></canvas>
+        <button
+          type="button"
+          class="absolute bottom-1 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/15 bg-neutral-900/80 px-4 py-1.5 font-text text-xs font-semibold whitespace-nowrap text-neutral-200 backdrop-blur transition hover:border-primary-500 hover:text-white"
+          data-heal
+        >
+          {t("about.character.healHint")}
+        </button>
       </alex-capsule>
 
       <div class="flex flex-col gap-6">
@@ -110,6 +117,7 @@ const skills: string[] = t("about.character.skills");
     dispose(): void;
     setPointer(x: number, y: number): void;
     celebrate(): void;
+    heal(): void;
   };
 
   class AlexCapsule extends HTMLElement {
@@ -142,6 +150,7 @@ const skills: string[] = t("about.character.skills");
       this.removeEventListener("pointerleave", this.onLeave);
       document.removeEventListener("visibilitychange", this.onVisibility);
       window.removeEventListener(EGG_EVENT, this.onEgg);
+      this.removeEventListener("click", this.onHeal);
       this.capsule?.dispose();
       this.capsule = undefined;
     }
@@ -170,6 +179,10 @@ const skills: string[] = t("about.character.skills");
       this.viewObserver.observe(this);
       document.addEventListener("visibilitychange", this.onVisibility);
       window.addEventListener(EGG_EVENT, this.onEgg);
+      // Clic en Alex (o en el botón, que también sirve con teclado): cura y vuelve a su pose
+      this.addEventListener("click", this.onHeal);
+      this.classList.add("cursor-pointer");
+      this.querySelector("[data-heal]")?.classList.remove("hidden");
       this.addEventListener("pointermove", this.onPointer);
       this.addEventListener("pointerleave", this.onLeave);
     }
@@ -180,6 +193,8 @@ const skills: string[] = t("about.character.skills");
     }
 
     private onVisibility = () => this.sync();
+
+    private onHeal = () => this.capsule?.heal();
 
     private onEgg = (event: Event) => {
       if ((event as CustomEvent).detail === "konami") this.capsule?.celebrate();

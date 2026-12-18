@@ -167,6 +167,43 @@ export function mountCapsule(canvas, opts = {}) {
   alex.g.scale.setScalar(0.92);
   scene.add(alex.g);
 
+  // Acción al hacer clic: Alex cura y suelta un destello rojo desde la mano
+  const BURST = 56;
+  const burstDirs = new Float32Array(BURST * 3);
+  for (let i = 0; i < BURST; i++) {
+    const v = new THREE.Vector3().randomDirection();
+    burstDirs.set([v.x, v.y, v.z], i * 3);
+  }
+  const burstGeo = new THREE.BufferGeometry();
+  burstGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(BURST * 3), 3));
+  const burst = new THREE.Points(
+    burstGeo,
+    new THREE.PointsMaterial({
+      color: 0xff6866,
+      size: 0.06,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  const halo = new THREE.Mesh(
+    new THREE.RingGeometry(0.06, 0.09, 6),
+    new THREE.MeshBasicMaterial({
+      color: RED,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  burst.renderOrder = halo.renderOrder = 4;
+  scene.add(burst, halo);
+  const handPos = new THREE.Vector3();
+  let healT = -1;
+  const HEAL_LENGTH = 1.6;
+
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   // Easter egg: la cápsula se abre, Alex sale a saludar y regresa
   const poseState = createPoseState();
@@ -195,8 +232,10 @@ export function mountCapsule(canvas, opts = {}) {
     camera.updateProjectionMatrix();
   }
 
+  let flash = 0;
   function frame(dt) {
     elapsed += dt;
+    flash = 0;
     const t = elapsed;
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
@@ -219,6 +258,35 @@ export function mountCapsule(canvas, opts = {}) {
         capsule.glassGroup.scale.y = 1;
         alex.g.position.z = 0;
       }
+    } else if (healT >= 0) {
+      healT += dt;
+      poseState.target = healT < 1.15 ? "heal" : "idle";
+      animateAlexPose(alex, poseState, t, dt);
+      // El destello sale cuando la mano ya está arriba
+      const k = (healT - 0.35) / 0.9;
+      if (k > 0 && k < 1) {
+        alex.handR.getWorldPosition(handPos);
+        const arr = burst.geometry.attributes.position;
+        for (let i = 0; i < BURST; i++) {
+          const r = 0.05 + k * 0.7 * (0.6 + (i % 5) * 0.1);
+          arr.setXYZ(
+            i,
+            handPos.x + burstDirs[i * 3] * r,
+            handPos.y + burstDirs[i * 3 + 1] * r,
+            handPos.z + burstDirs[i * 3 + 2] * r,
+          );
+        }
+        arr.needsUpdate = true;
+        burst.material.opacity = 1 - k;
+        halo.position.copy(handPos);
+        halo.lookAt(camera.position);
+        halo.scale.setScalar(1 + k * 7);
+        halo.material.opacity = 0.9 * (1 - k);
+        flash = 1 - k;
+      } else {
+        burst.material.opacity = halo.material.opacity = 0;
+      }
+      if (healT > HEAL_LENGTH) healT = -1;
     } else {
       animateAlexIdle(alex, t, pointer.x, pointer.y);
     }
@@ -233,7 +301,7 @@ export function mountCapsule(canvas, opts = {}) {
 
     const pulse = 0.75 + Math.sin(t * 2) * 0.25;
     capsule.baseRing.material.color.setRGB(0.99 * pulse + 0.01, 0.22 * pulse, 0.21 * pulse);
-    under.intensity = 1 + pulse;
+    under.intensity = 1 + pulse + flash * 5;
     renderer.render(scene, camera);
   }
 
@@ -261,6 +329,10 @@ export function mountCapsule(canvas, opts = {}) {
     renderAt(t) {
       elapsed = t;
       frame(0);
+    },
+    /** Alex cura: levanta la mano y suelta un destello. */
+    heal() {
+      if (healT < 0 && eggT < 0) healT = 0;
     },
     /** Abre la cápsula y Alex sale a saludar (código Konami). */
     celebrate() {

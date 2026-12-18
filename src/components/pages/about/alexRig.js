@@ -1737,6 +1737,8 @@ export const POSES = {
     hY: 0.2,
     tX: 0.05,
   },
+  // Cura: levanta la mano derecha hacia el frente y se inclina un poco
+  heal: { aRx: -2.05, aRz: -0.25, eR: -0.35, aLz: 0.3, tX: -0.06, hX: -0.18, hY: -0.1 },
   // Reverencia de despedida
   bow: { tX: 0.55, hX: 0.25, aLx: 0.2, aRx: 0.2, eL: -0.4, eR: -0.4 },
 };
