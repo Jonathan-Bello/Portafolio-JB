@@ -1,6 +1,6 @@
 ---
 id: "blog-monster-hunter-generations"
-title: "Monster Hunter Generations: carta de amor y despedida a la forma antigua de cazar"
+title: "Monster Hunter Generations: carta de amor a los fans y despedida a la antigua jugabilidad"
 description: "Del Dark Souls a una PSP, de Khezu a Generations: lo que Monster Hunter me enseñó sobre perder, prepararme y aprender jugando."
 publishDate: 2026-12-15
 cover: "@assets/coversBlogs/monster-hunter-generations.jpg"
@@ -16,7 +16,7 @@ author: "jonathan-bello"
 
 Hay juegos que te entretienen y hay juegos que te cambian la vida. Monster Hunter, para mí, fue de los segundos. No lo digo por exagerar: gracias a este juego conecté con mis mejores amigos, aprendí a perder sin enojarme y entendí algo que hoy guía casi todo lo que hago.
 
-Hoy quiero hablar de Monster Hunter Generations. Para mí es una carta de despedida a una forma de jugar que ya no existe. Y también una carta de amor.
+Hoy quiero hablar de Monster Hunter Generations. Para mí es una carta de despedida a la antigua jugabilidad de Monster Hunter, una forma de jugar que ya no existe. Y también una carta de amor a todos los fanáticos de la saga, a quienes alguna vez perdieron contra un monstruo y volvieron a intentarlo.
 
 ## De Dark Souls a una PSP
 
@@ -28,7 +28,7 @@ Me enamoré de la estructura. La sensación era de satisfacción pura, como si f
 
 ## El juego que me dio a mis amigos
 
-Ángel todavía no era mi amigo. Me vio jugando y me preguntó qué era eso. Le empecé a platicar y, según me contó después, me vio tan apasionado que dijo: "yo también quiero". Los convencí a él y luego a Robert de comprarse una PSP. Y así Monster Hunter se volvió el juego que afianzó nuestra amistad.
+Hoy Ángel y Robert son mis mejores amigos, pero en ese entonces Ángel ni siquiera era mi amigo. Me vio jugando y me preguntó qué era eso. Le empecé a platicar y, según me contó después, me vio tan apasionado que dijo: "yo también quiero". Los convencí a él y luego a Robert, que se sumó poco después, de comprarse una PSP. Y así Monster Hunter se volvió el juego que afianzó nuestra amistad.
 
 Era cooperativo y cada quien tenía su rol. A mí me encanta eso: la planeación, la estrategia y el combate en tiempo real. Es una combinación perfecta de juego. Y se volvió también una excusa para estar juntos.
 
@@ -64,7 +64,7 @@ Después llegó Monster Hunter World. Yo no tenía PC, así que no pudimos jugar
 
 ¿Revancha de qué? Había monstruos que nunca llegué a ver porque no avancé tanto en Monster Hunter 4. En Generations por fin pude pelear con ellos, y además hacerlo con mis amigos, justo en la temporada de Nintendo Switch.
 
-Generations es el Smash Ultimate de Monster Hunter. Junta monstruos, aldeas, escenarios, niveles y mecánicas de toda la saga en un solo juego. Es una carta de despedida a la manera antigua de jugar, con el motor anterior, con controles menos ágiles, con tener que caminar y correr por todo el mapa, con una preparación que se sentía recompensada.
+Generations es el Smash Ultimate de Monster Hunter. Junta monstruos, aldeas, escenarios, niveles y mecánicas de toda la saga en un solo juego. Es una carta de despedida a la antigua jugabilidad, con el motor anterior, con controles menos ágiles, con tener que caminar y correr por todo el mapa, con una preparación que se sentía recompensada.
 
 Mi primera hora fue nostálgica. Me topé con la aldea Pokke, y amo la música de la aldea Pokke. Es bonita, tranquila, y con los años se volvió nostálgica. Ver escenarios antiguos rehechos, encontrarme monstruos de otros juegos: era como visitar la casa donde creciste.
 
@@ -78,7 +78,7 @@ Mi recuerdo más grande de Generations es la preparación para el jefe final del
 
 Ya llega un punto en el que te sientes preparado para todo y el reto desaparece. Pero con este bicho la pelea estuvo buenísima. Ya no era cuestión de recursos. Era aprender: sus patrones, qué hace, qué no hace.
 
-Nos preparamos Robert, Ángel y yo, y repartimos roles. Robert se encargaba de curarnos. Ángel iba con hacha cargada, porque él juega mucho con el escudo. Yo me fui con el hacha espada con revestimiento de agotamiento. ¿Por qué? Porque noté que el monstruo era muy débil cuando se agotaba. Si lográbamos cansarlo, teníamos una gran ventana de tiempo para pegarle. Y ese era el problema del juego: conseguir ventanas de tiempo donde sea seguro atacar.
+Nos preparamos los tres, Robert, Ángel y yo, y repartimos roles. Robert se encargaba de curarnos. Ángel iba con hacha cargada, porque él juega mucho con el escudo. Yo me fui con el hacha espada con revestimiento de agotamiento. ¿Por qué? Porque noté que el monstruo era muy débil cuando se agotaba. Si lográbamos cansarlo, teníamos una gran ventana de tiempo para pegarle. Y ese era el problema del juego: conseguir ventanas de tiempo donde sea seguro atacar.
 
 Lo conseguimos. Peleamos contra él y derrotamos al mayor monstruo mutante del juego. Lo que me encantó fue justo el proceso: sentarnos a decir "tú llevas esto, yo llevo esto", armar una estrategia entre amigos y verla funcionar.
 
