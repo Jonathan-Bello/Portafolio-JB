@@ -56,6 +56,8 @@ Y ahí empieza el ciclo de la saga: entras a la misión, pierdes, aprendes qué 
 
 Yo empecé con las espadas duales, sin saber bien por qué. Pero Khezu te obliga a moverte y yo no dominaba el juego, así que terminé con el arco, porque la ballesta me desesperaba con su límite de balas. Ahí entré al ciclo, y el ciclo me encantó. Khezu sigue siendo mi monstruo favorito de toda la saga, y su variante roja todavía más.
 
+![Khezu, el monstruo blanco de las zonas nevadas, en Monster Hunter Generations](../../../assets/blogs/monster-hunter-generations/khezu.webp)
+
 Me encantaba toparme con un monstruo nuevo y descubrir su patrón, su técnica, sus variantes: el Rathalos azul, la Rathian dorada, el Rathalos plateado, el Congalala verde. Y cada juego tenía su némesis. En Freedom Unite fue Rajang: un combate hermoso, muy difícil y muy divertido.
 
 ## El viaje del héroe
