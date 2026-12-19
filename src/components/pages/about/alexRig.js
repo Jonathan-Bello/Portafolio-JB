@@ -1666,6 +1666,19 @@ const NDAAlexArt = (() => {
 /** Crea a Alex sin la linterna del juego. Mira hacia +Z, mide 1.70 m y tiene los pies en y = 0. */
 export function createAlex() {
   const r = makeBaseCharacter("curandero");
+  // Rótula del codo: una esfera low poly del color de la manga tapa la unión al doblar el brazo
+  for (const arm of [r.armL, r.armR]) {
+    const elbow = arm.userData.elbow;
+    const sleeve = elbow.children.find((o) => o.isMesh);
+    if (!sleeve) continue;
+    const joint = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.044, 1).toNonIndexed(),
+      sleeve.material,
+    );
+    joint.geometry.computeVertexNormals();
+    joint.name = "rotula_codo";
+    elbow.add(joint);
+  }
   r.handR.visible = false;
   r.lamp.visible = false;
   r.spirit.visible = false;
@@ -1692,6 +1705,8 @@ export function animateAlexIdle(r, t, px = 0, py = 0) {
     0,
     -0.18 - Math.sin(t * 1.1 + 1) * 0.05,
   );
+  eL.rotation.z = 0;
+  eR.rotation.z = 0;
   eL.rotation.x = -0.25 + Math.sin(t * 1.3) * 0.05;
   eR.rotation.x = -0.25 + Math.sin(t * 1.3 + 0.7) * 0.05;
   // Piernas ligeramente dobladas, una más que otra
@@ -1712,6 +1727,8 @@ const REST = {
   aRz: -0.12,
   eL: -0.2,
   eR: -0.2,
+  eLz: 0,
+  eRz: 0,
   tX: 0,
   tY: 0,
   hX: 0,
@@ -1721,7 +1738,8 @@ const REST = {
 export const POSES = {
   idle: {},
   // Saluda con la mano derecha en alto
-  wave: { aRz: -2.5, aRx: -0.2, eR: -0.5, hY: -0.15, wave: 1 },
+  // El brazo sube de lado y el antebrazo se dobla hacia arriba en el mismo plano; la mano oscila desde el codo
+  wave: { aRz: -1.5, aRx: -0.2, eR: -0.1, eRz: -1.4, hY: -0.15, hX: -0.05, wave: 1 },
   // Señala hacia el contenido (a su derecha, la izquierda de la pantalla)
   point: { aRz: -1.45, aRx: -0.35, eR: 0, tY: -0.25, hY: -0.55 },
   // Celebra con los dos brazos arriba y salta
@@ -1731,6 +1749,7 @@ export const POSES = {
     aLx: -1.25,
     aLz: 0.35,
     eL: -2.1,
+    eLz: 0.6,
     aRx: 0.15,
     aRz: -0.35,
     eR: -1.2,
@@ -1770,9 +1789,9 @@ export function animateAlexPose(r, state, t, dt) {
   r.torso.scale.y = 1 + breath * 0.008;
   r.head.rotation.set(c.hX, c.hY + Math.sin(t * 0.43) * 0.06, 0);
   r.armL.rotation.set(c.aLx, 0, c.aLz);
-  r.armR.rotation.set(c.aRx, 0, c.aRz + Math.sin(t * 9) * 0.25 * c.wave);
-  eL.rotation.x = c.eL;
-  eR.rotation.x = c.eR + Math.sin(t * 9 + 0.6) * 0.3 * c.wave;
+  r.armR.rotation.set(c.aRx, 0, c.aRz + Math.sin(t * 7) * 0.06 * c.wave);
+  eL.rotation.set(c.eL, 0, c.eLz);
+  eR.rotation.set(c.eR, 0, c.eRz + Math.sin(t * 7 + 0.5) * 0.38 * c.wave);
   r.legL.rotation.set(-0.1 * c.jump * (hop > 0 ? 1 : 0), 0, 0.03);
   r.legR.rotation.set(-0.1 * c.jump * (hop > 0 ? 1 : 0), 0, -0.03);
   kL.rotation.x = 0.05 + 0.2 * c.jump;
