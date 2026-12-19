@@ -4,10 +4,15 @@ import { getLangFromUrl, useTranslations } from "@i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
+const messages = {
+  konami: t("eggs.konami"),
+  logo: t("eggs.logo"),
+  teacherOn: t("eggs.teacherOn"),
+  teacherOff: t("eggs.teacherOff"),
+};
 ---
 
-<!-- Easter eggs: código Konami en cualquier página y cinco clics seguidos en el logo -->
+<!-- Easter eggs: código Konami, cinco clics seguidos en el logo y escribir "profe" (modo profesor) -->
 <site-eggs data-messages={JSON.stringify(messages)}>
   <div
     class="pointer-events-none fixed top-20 left-1/2 z-50 flex -translate-x-1/2 -translate-y-4 items-center gap-3 rounded-2xl bg-neutral-950 py-3 pr-5 pl-3 text-neutral-50 opacity-0 shadow-2xl ring-1 ring-primary-500/40 transition duration-300"
@@ -29,7 +34,10 @@ const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
       </svg>
     </span>
     <span>
-      <span class="block font-text text-xs font-semibold tracking-wider text-primary-400 uppercase">
+      <span
+        class="block font-text text-xs font-semibold tracking-wider text-primary-400 uppercase"
+        data-toast-header
+      >
         {t("eggs.unlocked")}
       </span>
       <span class="block font-title font-semibold" data-toast-title></span>
@@ -58,7 +66,7 @@ const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
 </style>
 
 <script>
-  import { EGG_EVENT, type EggKind } from "@utils/canRun3D";
+  import { EGG_EVENT, TEACHER_EVENT, TEACHER_KEY, type EggKind } from "@utils/canRun3D";
 
   const KONAMI = [
     "ArrowUp",
@@ -72,12 +80,14 @@ const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
     "b",
     "a",
   ];
+  const TEACHER_WORD = "profe";
   const COLORS = ["#fd3836", "#ea1a18", "#ff9f9e", "#fafafa", "#171717"];
 
   class SiteEggs extends HTMLElement {
     private progress = 0;
     private clicks: number[] = [];
-    private messages: Record<EggKind, string> = { konami: "", logo: "" };
+    private messages: Record<string, string> = {};
+    private typed = "";
     private toastTimer = 0;
     private logo?: Element | null;
 
@@ -103,6 +113,14 @@ const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
         this.progress = 0;
         this.unlock("konami");
       }
+      // Modo profesor: escribir "profe" en cualquier parte
+      if (key.length === 1) {
+        this.typed = (this.typed + key).slice(-TEACHER_WORD.length);
+        if (this.typed === TEACHER_WORD) {
+          this.typed = "";
+          this.toggleTeacher();
+        }
+      }
     };
 
     // Cinco clics en menos de dos segundos
@@ -115,19 +133,31 @@ const messages = { konami: t("eggs.konami"), logo: t("eggs.logo") };
       }
     };
 
+    private toggleTeacher() {
+      const on = sessionStorage.getItem(TEACHER_KEY) !== "1";
+      sessionStorage.setItem(TEACHER_KEY, on ? "1" : "0");
+      window.dispatchEvent(new CustomEvent(TEACHER_EVENT, { detail: on }));
+      this.toast(this.messages[on ? "teacherOn" : "teacherOff"], on);
+    }
+
     private unlock(kind: EggKind) {
       window.dispatchEvent(new CustomEvent(EGG_EVENT, { detail: kind }));
+      this.toast(this.messages[kind], true);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) this.confetti();
+    }
+
+    private toast(text: string, withHeader: boolean) {
       const toast = this.querySelector<HTMLElement>("[data-toast]");
       const title = this.querySelector<HTMLElement>("[data-toast-title]");
       if (!toast || !title) return;
-      title.textContent = this.messages[kind];
+      this.querySelector("[data-toast-header]")?.classList.toggle("hidden", !withHeader);
+      title.textContent = text;
       toast.classList.remove("opacity-0", "-translate-y-4");
       window.clearTimeout(this.toastTimer);
       this.toastTimer = window.setTimeout(
         () => toast.classList.add("opacity-0", "-translate-y-4"),
         3500,
       );
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) this.confetti();
     }
 
     private confetti() {

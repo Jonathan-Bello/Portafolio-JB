@@ -8,10 +8,13 @@ const poses = ["wave", "think", "point", "cheer", "idle", "bow"] as const;
 const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${pose}`)]));
 ---
 
-<!-- Alex acompaña el scroll de la portada: solo en escritorio y solo si el equipo aguanta 3D -->
+<!-- Alex acompaña el scroll de la portada. Es un ancla del escenario 3D: solo aparece si SiteStage la monta
+     (nivel 2, escritorio); en móvil o sin 3D no se muestra nada -->
 <home-companion
-  class="group pointer-events-none fixed right-4 bottom-4 z-10 hidden w-36 xl:right-8 xl:bottom-6"
+  class="pointer-events-none fixed right-4 bottom-4 z-20 hidden aspect-[3/4] w-36 data-[stage-ready]:block xl:right-8 xl:bottom-6"
   data-lines={JSON.stringify(lines)}
+  data-stage-view="companion"
+  data-label-pos="above"
   aria-hidden="true"
 >
   <p
@@ -37,75 +40,35 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
       <path d="M6 6l12 12M18 6L6 18"></path>
     </svg>
   </button>
-  <canvas class="pointer-events-none block aspect-[3/4] w-full" data-canvas></canvas>
 </home-companion>
 
 <script>
-  import { canRun3D, EGG_EVENT } from "@utils/canRun3D";
-
-  type Companion = {
-    start(): void;
-    stop(): void;
-    dispose(): void;
-    setPose(name: string): void;
-    celebrate(): void;
-  };
+  import { EGG_EVENT } from "@utils/canRun3D";
 
   const HIDDEN_KEY = "jb:companion-hidden";
 
   class HomeCompanion extends HTMLElement {
-    private companion?: Companion;
     private sectionObserver?: IntersectionObserver;
-    private idleId = 0;
-    private disposed = false;
+    private readyObserver?: MutationObserver;
     private lines: Record<string, string> = {};
     private bubbleTimer = 0;
+    private pose = "wave";
 
     connectedCallback() {
-      this.disposed = false;
-      if (sessionStorage.getItem(HIDDEN_KEY)) return;
-      if (!window.matchMedia("(min-width: 1024px)").matches || !canRun3D()) return;
-      this.lines = JSON.parse(this.dataset.lines || "{}");
-      // Se carga cuando el navegador está libre, para no competir con el contenido de la portada
-      const schedule =
-        window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
-      this.idleId = schedule(() => this.load()) as number;
-    }
-
-    disconnectedCallback() {
-      this.disposed = true;
-      (window.cancelIdleCallback ?? window.clearTimeout)(this.idleId);
-      window.clearTimeout(this.bubbleTimer);
-      this.sectionObserver?.disconnect();
-      document.removeEventListener("visibilitychange", this.onVisibility);
-      window.removeEventListener(EGG_EVENT, this.onEgg);
-      this.companion?.dispose();
-      this.companion = undefined;
-    }
-
-    private async load() {
-      const canvas = this.querySelector<HTMLCanvasElement>("[data-canvas]");
-      if (!canvas) return;
-      this.classList.remove("hidden");
-      try {
-        const { mountCompanion } = await import("./companionScene.js");
-        if (this.disposed) return;
-        this.companion = mountCompanion(canvas) as Companion;
-      } catch (error) {
-        console.warn("[home-companion] Sin acompañante 3D", error);
-        this.classList.add("hidden");
+      if (sessionStorage.getItem(HIDDEN_KEY)) {
+        this.removeAttribute("data-stage-view");
         return;
       }
-      this.companion.start();
-      this.say("wave");
+      this.lines = JSON.parse(this.dataset.lines || "{}");
 
       // La pose cambia con la sección que cruza la mitad de la pantalla
       this.sectionObserver = new IntersectionObserver(
         (entries) => {
           const hit = entries.find((entry) => entry.isIntersecting);
           const pose = (hit?.target as HTMLElement | undefined)?.dataset.alexPose;
-          if (!pose) return;
-          this.companion?.setPose(pose);
+          if (!pose || pose === this.pose) return;
+          this.pose = pose;
+          this.act(pose);
           this.say(pose);
         },
         { rootMargin: "-45% 0px -45% 0px" },
@@ -114,15 +77,34 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
         .querySelectorAll<HTMLElement>("[data-alex-pose]")
         .forEach((section) => this.sectionObserver?.observe(section));
 
+      // Cuando el escenario lo monta, saluda con la pose de la sección actual
+      this.readyObserver = new MutationObserver(() => {
+        if (!("stageReady" in this.dataset)) return;
+        this.readyObserver?.disconnect();
+        this.act(this.pose);
+        this.say(this.pose);
+      });
+      this.readyObserver.observe(this, { attributes: true, attributeFilter: ["data-stage-ready"] });
+
       this.querySelector("[data-close]")?.addEventListener("click", this.hide);
-      document.addEventListener("visibilitychange", this.onVisibility);
       window.addEventListener(EGG_EVENT, this.onEgg);
+    }
+
+    disconnectedCallback() {
+      window.clearTimeout(this.bubbleTimer);
+      this.sectionObserver?.disconnect();
+      this.readyObserver?.disconnect();
+      window.removeEventListener(EGG_EVENT, this.onEgg);
+    }
+
+    private act(pose: string) {
+      this.dispatchEvent(new CustomEvent("stage:action", { detail: pose, bubbles: true }));
     }
 
     private say(pose: string) {
       const bubble = this.querySelector<HTMLElement>("[data-bubble]");
       const text = this.lines[pose];
-      if (!bubble) return;
+      if (!bubble || !("stageReady" in this.dataset)) return;
       window.clearTimeout(this.bubbleTimer);
       if (!text) {
         bubble.classList.add("opacity-0", "translate-y-2");
@@ -136,21 +118,14 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
       );
     }
 
-    private onVisibility = () => {
-      if (document.hidden) this.companion?.stop();
-      else this.companion?.start();
-    };
-
-    private onEgg = () => {
-      this.companion?.celebrate();
-      this.say("cheer");
-    };
+    private onEgg = () => this.say("cheer");
 
     private hide = () => {
       sessionStorage.setItem(HIDDEN_KEY, "1");
-      this.companion?.dispose();
-      this.companion = undefined;
-      this.classList.add("hidden");
+      this.removeAttribute("data-stage-view");
+      this.removeAttribute("data-stage-ready");
+      this.sectionObserver?.disconnect();
+      document.dispatchEvent(new CustomEvent("stage:rescan"));
     };
   }
 

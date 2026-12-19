@@ -35,7 +35,7 @@ function fresnelMaterial(color, power, intensity) {
   });
 }
 
-function buildCapsule() {
+function buildCapsule(lowPower) {
   const g = new THREE.Group();
   const metal = new THREE.MeshStandardMaterial({
     color: 0x1c1a1c,
@@ -102,7 +102,7 @@ function buildCapsule() {
   glassGroup.add(streak);
 
   // Burbujas
-  const COUNT = 36,
+  const COUNT = lowPower ? 16 : 36,
     pos = new Float32Array(COUNT * 3),
     speed = new Float32Array(COUNT);
   for (let i = 0; i < COUNT; i++) {
@@ -129,22 +129,10 @@ function buildCapsule() {
 }
 
 /**
- * Monta la escena en un canvas. Devuelve controles para pausar, reanudar y limpiar.
- * @param {HTMLCanvasElement} canvas
+ * Vista de la cápsula para el escenario único (src/utils/stage.js): no tiene renderer propio.
  * @param {{ lowPower?: boolean }} [opts]
  */
-export function mountCapsule(canvas, opts = {}) {
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: !opts.lowPower,
-    alpha: true,
-    powerPreference: "low-power",
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.lowPower ? 1.25 : 1.75));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-
+export function createCapsuleView(opts = {}) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
   camera.position.set(0, 1.4, 7);
@@ -159,7 +147,7 @@ export function mountCapsule(canvas, opts = {}) {
   under.position.set(0, 0.35, 0.3);
   scene.add(key, rimLight, under);
 
-  const capsule = buildCapsule();
+  const capsule = buildCapsule(opts.lowPower);
   scene.add(capsule.g);
 
   const alex = createAlex();
@@ -209,23 +197,30 @@ export function mountCapsule(canvas, opts = {}) {
   const poseState = createPoseState();
   let eggT = -1;
   const EGG_LENGTH = 4.5;
-  // Reloj propio con performance.now (THREE.Clock está obsoleto)
-  let last = performance.now();
-  const delta = () => {
-    const now = performance.now();
-    const d = (now - last) / 1000;
-    last = now;
-    return d;
-  };
-  let raf = 0,
-    running = false,
-    elapsed = 0;
+  let elapsed = 0;
 
-  function resize() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
+  // Modo profesor: estela de la mano para ver el arco de la acción
+  const TRAIL = 28;
+  const trailPts = new Float32Array(TRAIL * 3);
+  const trailGeo = new THREE.BufferGeometry();
+  trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPts, 3));
+  const trail = new THREE.Line(
+    trailGeo,
+    new THREE.LineDashedMaterial({
+      color: 0xffffff,
+      dashSize: 0.05,
+      gapSize: 0.035,
+      transparent: true,
+      opacity: 0.85,
+      depthTest: false,
+    }),
+  );
+  trail.renderOrder = 5;
+  trail.visible = false;
+  scene.add(trail);
+  const trailHand = new THREE.Vector3();
+
+  function resize(w, h) {
     camera.aspect = w / h;
     // En pantallas angostas alejamos la cámara para que la cápsula entera quepa
     camera.position.z = w / h < 0.7 ? 8.2 : 7;
@@ -233,7 +228,7 @@ export function mountCapsule(canvas, opts = {}) {
   }
 
   let flash = 0;
-  function frame(dt) {
+  function frame(dt, teacher) {
     elapsed += dt;
     flash = 0;
     const t = elapsed;
@@ -302,56 +297,46 @@ export function mountCapsule(canvas, opts = {}) {
     const pulse = 0.75 + Math.sin(t * 2) * 0.25;
     capsule.baseRing.material.color.setRGB(0.99 * pulse + 0.01, 0.22 * pulse, 0.21 * pulse);
     under.intensity = 1 + pulse + flash * 5;
-    renderer.render(scene, camera);
+    // Estela de la mano derecha en modo profesor
+    trail.visible = !!teacher && (healT >= 0 || eggT >= 0);
+    if (trail.visible) {
+      alex.handR.getWorldPosition(trailHand);
+      trailPts.copyWithin(3, 0, (TRAIL - 1) * 3);
+      trailPts.set([trailHand.x, trailHand.y, trailHand.z], 0);
+      trailGeo.attributes.position.needsUpdate = true;
+      trail.computeLineDistances();
+    } else {
+      alex.handR.getWorldPosition(trailHand);
+      for (let i = 0; i < TRAIL; i++) trailPts.set([trailHand.x, trailHand.y, trailHand.z], i * 3);
+    }
   }
-
-  function loop() {
-    raf = requestAnimationFrame(loop);
-    frame(Math.min(delta(), 0.05));
-  }
-
-  const ro = new ResizeObserver(resize);
-  ro.observe(canvas);
-  resize();
 
   return {
-    start() {
-      if (running) return;
-      running = true;
-      delta();
-      loop();
+    scene,
+    camera,
+    resize,
+    update(dt, ctx = {}) {
+      frame(dt, ctx.teacher);
     },
-    stop() {
-      running = false;
-      cancelAnimationFrame(raf);
-    },
-    /** Dibuja un solo cuadro en el tiempo t (sirve para capturas y para el modo sin movimiento). */
-    renderAt(t) {
-      elapsed = t;
-      frame(0);
-    },
-    /** Alex cura: levanta la mano y suelta un destello. */
-    heal() {
-      if (healT < 0 && eggT < 0) healT = 0;
-    },
-    /** Abre la cápsula y Alex sale a saludar (código Konami). */
-    celebrate() {
-      if (eggT < 0) eggT = 0;
-    },
-    setPointer(x, y) {
+    pointer(x, y) {
       pointer.tx = x;
       pointer.ty = y;
     },
+    /** "heal": Alex cura con un destello · "celebrate": se abre la cápsula y sale a saludar. */
+    action(name) {
+      if (name === "heal" && healT < 0 && eggT < 0) healT = 0;
+      if (name === "celebrate" && eggT < 0) eggT = 0;
+    },
+    /** Principio de animación que se ve ahora (para el modo profesor). */
+    principle() {
+      return eggT >= 0 ? "staging" : healT >= 0 ? "anticipation" : "secondary";
+    },
     dispose() {
-      this.stop();
-      ro.disconnect();
       scene.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         if (o.material)
           (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose());
       });
-      renderer.dispose();
-      renderer.forceContextLoss();
     },
   };
 }

@@ -13,10 +13,37 @@ const en = {
     btn: "Let's talk",
     privacy: "Privacy notice",
   },
+  stage: {
+    label: "Principle",
+    principles: {
+      anticipation: {
+        name: "Anticipation",
+        text: "Before healing, Alex raises a hand: you know what's coming before it happens.",
+      },
+      staging: {
+        name: "Staging",
+        text: "The capsule opens and everything points at Alex so you don't miss the action.",
+      },
+      secondary: {
+        name: "Secondary action",
+        text: "Bubbles and breathing keep it alive while the main action rests.",
+      },
+      squash: {
+        name: "Squash and stretch",
+        text: "It squashes on landing and stretches going up: that's how weight feels.",
+      },
+      easing: {
+        name: "Slow in and slow out",
+        text: "Every pose starts and stops smoothly, like real movement.",
+      },
+    },
+  },
   eggs: {
     unlocked: "Achievement unlocked",
     konami: "Old reliable: ↑↑↓↓←→←→BA",
     logo: "Curiosity level 5",
+    teacherOn: "Teacher mode on: see the animation principles",
+    teacherOff: "Teacher mode off",
   },
   home: {
     companion: {

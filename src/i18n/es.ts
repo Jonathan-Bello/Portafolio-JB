@@ -13,10 +13,37 @@ const es = {
     btn: "Hablemos",
     privacy: "Aviso de privacidad",
   },
+  stage: {
+    label: "Principio",
+    principles: {
+      anticipation: {
+        name: "Anticipación",
+        text: "Antes de curar, Alex levanta la mano: sabes qué viene antes de que pase.",
+      },
+      staging: {
+        name: "Puesta en escena",
+        text: "La cápsula se abre y todo apunta a Alex para que no te pierdas la acción.",
+      },
+      secondary: {
+        name: "Acción secundaria",
+        text: "Las burbujas y la respiración le dan vida mientras la acción principal descansa.",
+      },
+      squash: {
+        name: "Estirar y encoger",
+        text: "Al caer se aplasta y al subir se estira: así se siente el peso.",
+      },
+      easing: {
+        name: "Entradas y salidas lentas",
+        text: "Cada pose arranca y frena suave, como un movimiento real.",
+      },
+    },
+  },
   eggs: {
     unlocked: "Logro desbloqueado",
     konami: "Viejo confiable: ↑↑↓↓←→←→BA",
     logo: "Curiosidad nivel 5",
+    teacherOn: "Modo profesor activado: mira los principios de animación",
+    teacherOff: "Modo profesor desactivado",
   },
   home: {
     companion: {

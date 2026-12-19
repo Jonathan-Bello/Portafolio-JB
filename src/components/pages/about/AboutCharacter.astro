@@ -21,23 +21,21 @@ const skills: string[] = t("about.character.skills");
     ></div>
 
     <div class="relative grid items-center gap-6 px-6 py-10 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-14 lg:py-14">
-      <alex-capsule class="relative mx-auto block aspect-[3/4] w-full max-w-sm">
+      <!-- Ancla del escenario 3D: SiteStage dibuja aquí la cápsula; sin 3D se queda la imagen -->
+      <alex-capsule
+        class="group relative mx-auto block aspect-[3/4] w-full max-w-sm data-[stage-ready]:cursor-pointer"
+        data-stage-view="capsule"
+      >
         <Image
           src={alexCapsule}
           alt={t("about.character.canvasLabel")}
           widths={[420, 840]}
           sizes="(min-width: 1024px) 24rem, 80vw"
-          class="absolute inset-0 size-full object-contain transition-opacity duration-700"
-          data-fallback
+          class="absolute inset-0 size-full object-contain transition-opacity duration-700 group-data-[stage-ready]:opacity-0"
         />
-        <canvas
-          class="absolute inset-0 size-full opacity-0 transition-opacity duration-700"
-          aria-hidden="true"
-          data-canvas
-        ></canvas>
         <button
           type="button"
-          class="absolute bottom-1 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/15 bg-neutral-900/80 px-4 py-1.5 font-text text-xs font-semibold whitespace-nowrap text-neutral-200 backdrop-blur transition hover:border-primary-500 hover:text-white"
+          class="absolute bottom-1 left-1/2 z-20 hidden -translate-x-1/2 rounded-full border border-white/15 bg-neutral-900/80 px-4 py-1.5 font-text text-xs font-semibold whitespace-nowrap text-neutral-200 backdrop-blur transition group-data-[stage-ready]:block hover:border-primary-500 hover:text-white"
           data-heal
         >
           {t("about.character.healHint")}
@@ -109,105 +107,20 @@ const skills: string[] = t("about.character.skills");
 </section>
 
 <script>
-  import { canRun3D, EGG_EVENT } from "@utils/canRun3D";
-
-  type Capsule = {
-    start(): void;
-    stop(): void;
-    dispose(): void;
-    setPointer(x: number, y: number): void;
-    celebrate(): void;
-    heal(): void;
-  };
-
+  // Clic en Alex (o en el botón, que también sirve con teclado): el escenario lo hace curar
   class AlexCapsule extends HTMLElement {
-    private capsule?: Capsule;
-    private loadObserver?: IntersectionObserver;
-    private viewObserver?: IntersectionObserver;
-    private visible = false;
-    private disposed = false;
-
     connectedCallback() {
-      this.disposed = false;
-      if (!canRun3D()) return;
-      // Carga diferida: Three.js se pide solo cuando la cápsula está cerca del viewport
-      this.loadObserver = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) return;
-          this.loadObserver?.disconnect();
-          this.load();
-        },
-        { rootMargin: "300px 0px" },
-      );
-      this.loadObserver.observe(this);
+      this.addEventListener("click", this.onClick);
     }
 
     disconnectedCallback() {
-      this.disposed = true;
-      this.loadObserver?.disconnect();
-      this.viewObserver?.disconnect();
-      this.removeEventListener("pointermove", this.onPointer);
-      this.removeEventListener("pointerleave", this.onLeave);
-      document.removeEventListener("visibilitychange", this.onVisibility);
-      window.removeEventListener(EGG_EVENT, this.onEgg);
-      this.removeEventListener("click", this.onHeal);
-      this.capsule?.dispose();
-      this.capsule = undefined;
+      this.removeEventListener("click", this.onClick);
     }
 
-    private async load() {
-      const canvas = this.querySelector<HTMLCanvasElement>("[data-canvas]");
-      const fallback = this.querySelector<HTMLElement>("[data-fallback]");
-      if (!canvas) return;
-      try {
-        const { mountCapsule } = await import("./capsuleScene.js");
-        if (this.disposed) return;
-        const lowPower = window.matchMedia("(max-width: 767px)").matches;
-        this.capsule = mountCapsule(canvas, { lowPower }) as Capsule;
-      } catch (error) {
-        console.warn("[alex-capsule] Se queda la imagen fija", error);
-        return;
-      }
-      canvas.classList.remove("opacity-0");
-      fallback?.classList.add("opacity-0");
-
-      // Solo se dibuja mientras se ve y la pestaña está activa
-      this.viewObserver = new IntersectionObserver(([entry]) => {
-        this.visible = entry.isIntersecting;
-        this.sync();
-      });
-      this.viewObserver.observe(this);
-      document.addEventListener("visibilitychange", this.onVisibility);
-      window.addEventListener(EGG_EVENT, this.onEgg);
-      // Clic en Alex (o en el botón, que también sirve con teclado): cura y vuelve a su pose
-      this.addEventListener("click", this.onHeal);
-      this.classList.add("cursor-pointer");
-      this.querySelector("[data-heal]")?.classList.remove("hidden");
-      this.addEventListener("pointermove", this.onPointer);
-      this.addEventListener("pointerleave", this.onLeave);
-    }
-
-    private sync() {
-      if (this.visible && !document.hidden) this.capsule?.start();
-      else this.capsule?.stop();
-    }
-
-    private onVisibility = () => this.sync();
-
-    private onHeal = () => this.capsule?.heal();
-
-    private onEgg = (event: Event) => {
-      if ((event as CustomEvent).detail === "konami") this.capsule?.celebrate();
+    private onClick = () => {
+      if (!("stageReady" in this.dataset)) return;
+      this.dispatchEvent(new CustomEvent("stage:action", { detail: "heal", bubbles: true }));
     };
-
-    private onPointer = (event: PointerEvent) => {
-      const box = this.getBoundingClientRect();
-      const x = ((event.clientX - box.left) / box.width) * 2 - 1;
-      const y = ((event.clientY - box.top) / box.height) * 2 - 1;
-      this.capsule?.setPointer(Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y)));
-    };
-
-    private onLeave = () => this.capsule?.setPointer(0, 0);
   }
 
   if (!customElements.get("alex-capsule")) {

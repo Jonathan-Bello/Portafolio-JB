@@ -1,24 +1,20 @@
 // @ts-nocheck
-// Alex pequeño que acompaña el scroll de la portada. Se importa de forma diferida desde HomeCompanion.astro.
+// Alex pequeño que acompaña el scroll de la portada. Vista del escenario único (src/utils/stage.js).
 import * as THREE from "three";
 import { createAlex, animateAlexPose, createPoseState } from "@components/pages/about/alexRig.js";
 
-/**
- * @param {HTMLCanvasElement} canvas
- */
-export function mountCompanion(canvas) {
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: "low-power",
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const PRINCIPLES = {
+  cheer: "squash",
+  wave: "easing",
+  point: "easing",
+  think: "easing",
+  bow: "easing",
+  idle: "secondary",
+};
 
+export function createCompanionView() {
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 30);
+  const camera = new THREE.PerspectiveCamera(26, 3 / 4, 0.1, 30);
   camera.position.set(0, 1.15, 5.2);
   camera.lookAt(0, 0.98, 0);
 
@@ -49,71 +45,38 @@ export function mountCompanion(canvas) {
 
   const pose = createPoseState();
   pose.target = "wave";
-  // Reloj propio con performance.now (THREE.Clock está obsoleto)
-  let last = performance.now();
-  const delta = () => {
-    const now = performance.now();
-    const d = (now - last) / 1000;
-    last = now;
-    return d;
-  };
-  let raf = 0,
-    running = false,
-    elapsed = 0,
+  let elapsed = 0,
     cheerUntil = -1,
     base = "wave";
 
-  function resize() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-
-  function loop() {
-    raf = requestAnimationFrame(loop);
-    const dt = Math.min(delta(), 0.05);
-    elapsed += dt;
-    pose.target = elapsed < cheerUntil ? "cheer" : base;
-    animateAlexPose(alex, pose, elapsed, dt);
-    shadow.scale.setScalar(1 - alex.body.position.y * 1.5);
-    renderer.render(scene, camera);
-  }
-
-  const ro = new ResizeObserver(resize);
-  ro.observe(canvas);
-  resize();
-
   return {
-    start() {
-      if (running) return;
-      running = true;
-      delta();
-      loop();
+    scene,
+    camera,
+    resize(w, h) {
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
     },
-    stop() {
-      running = false;
-      cancelAnimationFrame(raf);
+    update(dt) {
+      elapsed += dt;
+      pose.target = elapsed < cheerUntil ? "cheer" : base;
+      animateAlexPose(alex, pose, elapsed, dt);
+      shadow.scale.setScalar(1 - alex.body.position.y * 1.5);
     },
-    setPose(name) {
-      base = name;
+    pointer() {},
+    /** "celebrate": celebra unos segundos (easter eggs) · cualquier otro nombre: pose de la sección. */
+    action(name) {
+      if (name === "celebrate") cheerUntil = elapsed + 2.5;
+      else base = name;
     },
-    /** Celebra unos segundos (easter eggs) y vuelve a la pose de la sección. */
-    celebrate() {
-      cheerUntil = elapsed + 2.5;
+    principle() {
+      return PRINCIPLES[pose.target] || "easing";
     },
     dispose() {
-      this.stop();
-      ro.disconnect();
       scene.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         if (o.material)
           (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose());
       });
-      renderer.dispose();
-      renderer.forceContextLoss();
     },
   };
 }

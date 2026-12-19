@@ -1,0 +1,142 @@
+---
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+type Principle = { name: string; text: string };
+const principles: Record<string, Principle> = t("stage.principles");
+---
+
+<!-- Escenario 3D único: persiste entre páginas y dibuja cada vista en el hueco de su ancla [data-stage-view] -->
+<site-stage
+  transition:persist="site-stage"
+  data-principles={JSON.stringify(principles)}
+  data-label={t("stage.label")}
+>
+  <canvas
+    class="pointer-events-none fixed inset-0 z-[15] size-full"
+    aria-hidden="true"
+    data-stage-canvas
+  ></canvas>
+</site-stage>
+
+<script>
+  import { canRun3D, EGG_EVENT, TEACHER_EVENT, TEACHER_KEY } from "@utils/canRun3D";
+
+  type Stage = {
+    scan(): void;
+    action(anchor: HTMLElement, name: string): void;
+    egg(kind: string): void;
+    setTeacher(on: boolean): void;
+  };
+  type Principle = { name: string; text: string };
+
+  // Niveles: 0 sin 3D (se quedan las imágenes y el SVG), 1 ligero en móvil, 2 completo en escritorio
+  function computeTier(): 0 | 1 | 2 {
+    if (!canRun3D()) return 0;
+    if (window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) return 1;
+    return 2;
+  }
+
+  class SiteStage extends HTMLElement {
+    private stage?: Stage;
+    private loading = false;
+    private started = false;
+    private principles: Record<string, Principle> = {};
+
+    // Con transition:persist el elemento se mueve entre documentos: se inicia una sola vez y nunca se desmonta
+    connectedCallback() {
+      if (this.started) return;
+      this.started = true;
+      if (computeTier() === 0) return;
+      this.principles = JSON.parse(this.dataset.principles || "{}");
+      document.addEventListener("astro:page-load", this.onPage);
+      document.addEventListener("stage:rescan", this.onPage);
+      document.addEventListener("stage:action", this.onAction as EventListener);
+      window.addEventListener(EGG_EVENT, this.onEgg);
+      window.addEventListener(TEACHER_EVENT, this.onTeacher);
+      this.onPage();
+    }
+
+    private onPage = () => {
+      if (this.stage) {
+        this.stage.scan();
+        return;
+      }
+      const anchors = [...document.querySelectorAll<HTMLElement>("[data-stage-view]")];
+      if (this.loading || !anchors.length) return;
+      this.loading = true;
+      // Three.js se pide hasta que un ancla entra en pantalla o la persona interactúa (scroll, puntero, tecla),
+      // y aun así cuando el navegador está libre: nunca compite con la primera pantalla
+      const go = () => {
+        cleanup();
+        const schedule =
+          window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300));
+        schedule(() => this.load());
+      };
+      // En móvil (nivel 1) solo tras la primera interacción: la imagen fija es idéntica y así el 3D no compite
+      // con la carga en equipos modestos. En escritorio también basta con que el ancla se vea.
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) go();
+      });
+      if (computeTier() === 2) anchors.forEach((anchor) => io.observe(anchor));
+      const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+      events.forEach((name) => window.addEventListener(name, go, { once: true, passive: true }));
+      const cleanup = () => {
+        io.disconnect();
+        events.forEach((name) => window.removeEventListener(name, go));
+      };
+    };
+
+    private async load() {
+      const canvas = this.querySelector<HTMLCanvasElement>("[data-stage-canvas]");
+      if (!canvas) return;
+      try {
+        const { createStage } = await import("@utils/stage.js");
+        this.stage = createStage(canvas, {
+          tier: computeTier() as 1 | 2,
+          onPrinciple: this.showPrinciple,
+        }) as Stage;
+      } catch (error) {
+        console.warn("[site-stage] Sin 3D; se quedan las versiones fijas", error);
+        return;
+      }
+      this.stage.setTeacher(sessionStorage.getItem(TEACHER_KEY) === "1");
+      this.stage.scan();
+    }
+
+    private onAction = (event: CustomEvent<string>) => {
+      const anchor = (event.target as HTMLElement).closest<HTMLElement>("[data-stage-view]");
+      if (anchor) this.stage?.action(anchor, event.detail);
+    };
+
+    private onEgg = (event: Event) => this.stage?.egg((event as CustomEvent).detail);
+
+    private onTeacher = (event: Event) => {
+      const on = (event as CustomEvent<boolean>).detail;
+      this.stage?.setTeacher(on);
+      if (!on) document.querySelectorAll("[data-stage-label]").forEach((label) => label.remove());
+    };
+
+    // Modo profesor: etiqueta con el principio de animación dentro del ancla
+    private showPrinciple = (anchor: HTMLElement, key: string | null) => {
+      anchor.querySelector("[data-stage-label]")?.remove();
+      const principle = key ? this.principles[key] : undefined;
+      if (!principle) return;
+      const label = document.createElement("p");
+      label.dataset.stageLabel = "";
+      const above = anchor.dataset.labelPos === "above";
+      label.className = `pointer-events-none absolute z-20 w-60 ${above ? "right-0 bottom-full mb-14" : "top-2 left-2"} rounded-xl border border-white/15 bg-neutral-950/90 px-3 py-2 text-left font-text text-xs text-neutral-200 shadow-lg`;
+      const title = document.createElement("strong");
+      title.className = "block font-title text-sm text-primary-400";
+      title.textContent = `${this.dataset.label}: ${principle.name}`;
+      label.append(title, principle.text);
+      anchor.append(label);
+    };
+  }
+
+  if (!customElements.get("site-stage")) {
+    customElements.define("site-stage", SiteStage);
+  }
+</script>

@@ -1674,6 +1674,7 @@ export function createAlex() {
 
 /** Pose de espera dentro de la cápsula: flota, respira y sigue con la mirada al puntero (px, py en -1..1). */
 export function animateAlexIdle(r, t, px = 0, py = 0) {
+  r.body.scale.set(1, 1, 1);
   const eL = r.armL.userData.elbow,
     eR = r.armR.userData.elbow;
   const kL = r.legL.userData.knee,
@@ -1760,6 +1761,10 @@ export function animateAlexPose(r, state, t, dt) {
     kR = r.legR.userData.knee;
   const hop = Math.max(0, Math.sin(t * 7)) * 0.12 * c.jump;
   r.body.position.set(0, hop, 0);
+  // Estirar y encoger: se aplasta al tocar el suelo y se estira al subir
+  const phase = Math.sin(t * 7);
+  const squash = c.jump * (phase < 0 ? 0.09 * -phase : -0.05 * phase);
+  r.body.scale.set(1 + squash * 0.5, 1 - squash, 1 + squash * 0.5);
   r.hips.position.y = r.hipY;
   r.torso.rotation.set(c.tX + 0.02 * breath, c.tY, 0);
   r.torso.scale.y = 1 + breath * 0.008;

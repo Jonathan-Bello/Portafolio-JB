@@ -19,3 +19,7 @@ export function canRun3D(): boolean {
 /** Evento global de los easter eggs: "konami" o "logo". */
 export const EGG_EVENT = "jb:egg";
 export type EggKind = "konami" | "logo";
+
+/** Modo profesor (easter egg: escribir "profe"): muestra el principio de animación de cada vista. */
+export const TEACHER_EVENT = "jb:teacher";
+export const TEACHER_KEY = "jb:teacher";
