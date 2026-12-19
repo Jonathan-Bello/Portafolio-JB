@@ -84,6 +84,12 @@ No es un juego para empezar. Es para quien ya viene de cazar, y se emociona con 
 
 Algo que me gustó mucho son los estilos de caza. Yo jugaba la espada y escudo y la lanza en estilo Ariete, que te deja equiparte tres habilidades, igual que la cornamusa. La gran espada, en estilo Sombra. Las duales y el glaive insecto, en estilo Aéreo. La ballesta pesada, en estilo normal de cazador. Y siempre con mi felyne.
 
+## Ahtal-Ka, el jefe final
+
+El jefe final de la historia de Generations es Ahtal-Ka.
+
+![Ahtal-Ka, el jefe final de Monster Hunter Generations](../../../assets/blogs/monster-hunter-generations/ahtal-ka.webp)
+
 ## El Diablos Sanguinario
 
 Mi recuerdo más grande de Generations es la preparación para el jefe final: el Diablos Sanguinario, el monstruo mutante más grande del juego.
