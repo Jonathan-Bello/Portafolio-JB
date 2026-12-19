@@ -1658,21 +1658,231 @@ const NDAAlexArt = (() => {
     return r;
   }
 
-  return { refine };
+  // ---------- Skin Sensitivo (elenco-art.js del juego, makeAlexStudy): mismo cuerpo y cabello, catrín rojo ----------
+  function frontSurfaceOf(mesh) {
+    const p = mesh.geometry.attributes.position,
+      ix = mesh.geometry.index;
+    return (x, y) => {
+      let best = -Infinity;
+      const count = ix ? ix.count : p.count;
+      for (let i = 0; i < count; i += 3) {
+        const ids = [0, 1, 2].map((j) => (ix ? ix.getX(i + j) : i + j)),
+          [A, B, C] = ids.map((j) => [p.getX(j), p.getY(j), p.getZ(j)]);
+        const d = (B[1] - C[1]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[1] - C[1]);
+        if (Math.abs(d) < 1e-10) continue;
+        const u = ((B[1] - C[1]) * (x - C[0]) + (C[0] - B[0]) * (y - C[1])) / d,
+          v = ((C[1] - A[1]) * (x - C[0]) + (A[0] - C[0]) * (y - C[1])) / d,
+          w = 1 - u - v;
+        if (u >= -1e-5 && v >= -1e-5 && w >= -1e-5)
+          best = Math.max(best, u * A[2] + v * B[2] + w * C[2]);
+      }
+      return Number.isFinite(best) ? best + 0.0018 : 0.1;
+    };
+  }
+  function sensitivo(r) {
+    const remove = [];
+    r.acc.traverse((o) => {
+      if (["chaleco_abierto_ajustado_a_camisa", "rebozo_pieza_continua"].includes(o.name))
+        remove.push(o);
+    });
+    for (const o of remove) o.parent.remove(o);
+    const glasses = r.head.getObjectByName("alex_lentes_redondos");
+    if (glasses) glasses.parent.remove(glasses);
+    const mat = (hex, name) => {
+      const m = createVectorSculptureMaterial(hex);
+      m.name = name;
+      m.userData = { c: m.color.getHex(), e: 0 };
+      return m;
+    };
+    const ivory = mat("#F0E0CA", "maquillaje_catrin_marfil"),
+      red = mat("#B5263C", "maquillaje_rojo_carmesi"),
+      wine = mat("#591221", "maquillaje_vino_oscuro");
+    const shirt = mat("#AD2237", "camisa_elegante_roja"),
+      embroidery = mat("#651729", "adornos_rojo_oscuro"),
+      pants = mat("#3A1418", "pantalon_vino"),
+      boots = mat("#2A1410", "calzado_vino");
+    r.g.traverse((o) => {
+      if (!o.isMesh || Array.isArray(o.material)) return;
+      const c = o.material?.color?.getHex();
+      if (c === 0x7a1f2e) o.material = shirt;
+      else if (c === 0xd8a03a) o.material = embroidery;
+      else if (c === 0x5a3a26) o.material = pants;
+      else if (c === 0x3a2214) o.material = boots;
+    });
+    const skull = r.head.children.find((o) => o.isMesh && o.position.lengthSq() === 0);
+    skull.material = ivory;
+    const surface = frontSurfaceOf(skull),
+      paint = new THREE.Group();
+    paint.name = "maquillaje_catrin_rojo";
+    r.head.add(paint);
+    const draw = (name, points, m) => polygon(paint, name, points, 0.0012, m, 0, [], surface);
+    for (const side of [-1, 1]) {
+      const x = side * 0.043,
+        y = 0.162;
+      draw(
+        "roseton_rojo_catrin",
+        Array.from({ length: 16 }, (_, j) => {
+          const a = (j * Math.PI) / 8,
+            k = j % 2 ? 0.85 : 1;
+          return [x + Math.cos(a) * 0.036 * k, y + Math.sin(a) * 0.033 * k];
+        }),
+        red,
+      );
+      draw(
+        "cuenca_pintada_vino",
+        Array.from({ length: 8 }, (_, j) => {
+          const a = (j * Math.PI) / 4;
+          return [x + Math.cos(a) * 0.023, y + Math.sin(a) * 0.02];
+        }),
+        wine,
+      );
+      draw(
+        "arabesco_mejilla",
+        [
+          [side * 0.027, 0.119],
+          [side * 0.047, 0.123],
+          [side * 0.066, 0.112],
+          [side * 0.06, 0.105],
+          [side * 0.045, 0.114],
+          [side * 0.032, 0.111],
+        ],
+        red,
+      );
+    }
+    const nose = r.head.children.find(
+      (o) =>
+        o.isMesh && Math.abs(o.position.y - 0.125) < 1e-6 && Math.abs(o.position.z - 0.104) < 1e-6,
+    );
+    if (nose) nose.material = wine;
+    draw(
+      "nariz_pintada",
+      [
+        [-0.008, 0.128],
+        [0.008, 0.128],
+        [0, 0.143],
+      ],
+      wine,
+    );
+    draw(
+      "sonrisa_catrin_pintada",
+      [
+        [-0.066, 0.1],
+        [-0.044, 0.091],
+        [0, 0.085],
+        [0.044, 0.091],
+        [0.066, 0.1],
+        [0.061, 0.094],
+        [0.043, 0.086],
+        [0, 0.08],
+        [-0.043, 0.086],
+        [-0.061, 0.094],
+      ],
+      red,
+    );
+    for (let j = -3; j <= 3; j++) {
+      const x = j * 0.012,
+        y = 0.084 + Math.abs(j) * 0.002;
+      draw(
+        "raya_maquillaje_dientes",
+        [
+          [x - 0.0013, y - 0.006],
+          [x + 0.0013, y - 0.006],
+          [x + 0.0013, y + 0.006],
+          [x - 0.0013, y + 0.006],
+        ],
+        wine,
+      );
+    }
+    draw(
+      "cruz_frontal_roja",
+      [
+        [-0.003, 0.203],
+        [0.003, 0.203],
+        [0.003, 0.212],
+        [0.01, 0.212],
+        [0.01, 0.217],
+        [0.003, 0.217],
+        [0.003, 0.228],
+        [-0.003, 0.228],
+        [-0.003, 0.217],
+        [-0.01, 0.217],
+        [-0.01, 0.212],
+        [-0.003, 0.212],
+      ],
+      red,
+    );
+    draw(
+      "diamante_menton",
+      [
+        [0, 0.048],
+        [0.009, 0.058],
+        [0, 0.069],
+        [-0.009, 0.058],
+      ],
+      red,
+    );
+    const shirtMesh = r.acc.getObjectByName("camisa_ahusada_con_espesor");
+    if (shirtMesh) {
+      const shirtSurface = frontSurfaceOf(shirtMesh),
+        ornament = new THREE.Group();
+      r.acc.add(ornament);
+      for (const side of [-1, 1]) {
+        for (const y of [0.12, 0.24, 0.35]) {
+          const x = side * 0.075;
+          polygon(
+            ornament,
+            "flor_bordada_rojo_oscuro",
+            Array.from({ length: 12 }, (_, j) => {
+              const a = (j * Math.PI) / 6,
+                rad = j % 2 ? 0.01 : 0.026;
+              return [x + Math.cos(a) * rad, y + Math.sin(a) * rad];
+            }),
+            0.0015,
+            embroidery,
+            0,
+            [],
+            shirtSurface,
+          );
+        }
+        polygon(
+          ornament,
+          "tallo_bordado",
+          [
+            [side * 0.073, 0.08],
+            [side * 0.078, 0.08],
+            [side * 0.078, 0.39],
+            [side * 0.073, 0.39],
+          ],
+          0.0015,
+          embroidery,
+          0,
+          [],
+          shirtSurface,
+        );
+      }
+    }
+    r.acc.traverse((o) => {
+      if (o.name === "bordado_collar") o.material = embroidery;
+    });
+    return r;
+  }
+
+  return { refine, sensitivo };
 })();
 
 // ---------- API para el portafolio ----------
 
-/** Crea a Alex sin la linterna del juego. Mira hacia +Z, mide 1.70 m y tiene los pies en y = 0. */
-export function createAlex() {
+/** Crea a Alex sin la linterna del juego (skin "curandero" o "sensitivo"). Mira hacia +Z, mide 1.70 m y tiene los pies en y = 0. */
+export function createAlex({ skin = "curandero" } = {}) {
   const r = makeBaseCharacter("curandero");
+  if (skin === "sensitivo") NDAAlexArt.sensitivo(r);
   // Rótula del codo: una esfera low poly del color de la manga tapa la unión al doblar el brazo
   for (const arm of [r.armL, r.armR]) {
     const elbow = arm.userData.elbow;
     const sleeve = elbow.children.find((o) => o.isMesh);
     if (!sleeve) continue;
     const joint = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.044, 1).toNonIndexed(),
+      new THREE.IcosahedronGeometry(0.039, 1).toNonIndexed(),
       sleeve.material,
     );
     joint.geometry.computeVertexNormals();

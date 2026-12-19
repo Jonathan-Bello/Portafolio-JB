@@ -150,10 +150,26 @@ export function createCapsuleView(opts = {}) {
   const capsule = buildCapsule(opts.lowPower);
   scene.add(capsule.g);
 
-  const alex = createAlex();
+  // Skin: el Sensitivo usa el mismo esqueleto que el Curandero, solo cambia la ropa y el maquillaje
+  let skin = "curandero",
+    swapT = -1;
+  let alex = createAlex();
   alex.g.position.y = 0.32;
   alex.g.scale.setScalar(0.92);
   scene.add(alex.g);
+  function setSkin(next) {
+    if (next === skin || (next !== "curandero" && next !== "sensitivo")) return;
+    skin = next;
+    scene.remove(alex.g);
+    alex.g.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+    });
+    alex = createAlex({ skin });
+    alex.g.position.y = 0.32;
+    scene.add(alex.g);
+    healT = -1;
+    swapT = 0;
+  }
 
   // Acción al hacer clic: Alex cura y suelta un destello rojo desde la mano
   const BURST = 56;
@@ -255,11 +271,13 @@ export function createCapsuleView(opts = {}) {
       }
     } else if (healT >= 0) {
       healT += dt;
-      poseState.target = healT < 1.15 ? "heal" : "idle";
+      // El Curandero cura; el Sensitivo saluda
+      const acting = skin === "curandero" ? healT < 1.15 : healT < 1.7;
+      poseState.target = acting ? (skin === "curandero" ? "heal" : "wave") : "idle";
       animateAlexPose(alex, poseState, t, dt);
       // El destello sale cuando la mano ya está arriba
       const k = (healT - 0.35) / 0.9;
-      if (k > 0 && k < 1) {
+      if (skin === "curandero" && k > 0 && k < 1) {
         alex.handR.getWorldPosition(handPos);
         const arr = burst.geometry.attributes.position;
         for (let i = 0; i < BURST; i++) {
@@ -285,6 +303,16 @@ export function createCapsuleView(opts = {}) {
     } else {
       animateAlexIdle(alex, t, pointer.x, pointer.y);
     }
+
+    // Cambio de skin: Alex gira y aparece con un pequeño rebote (anticipación y remate)
+    if (swapT >= 0) {
+      swapT += dt;
+      const k = Math.min(1, swapT / 0.6);
+      const back = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+      alex.g.scale.setScalar(0.92 * back);
+      alex.g.rotation.y += (1 - k) * Math.PI * 2;
+      if (k >= 1) swapT = -1;
+    } else alex.g.scale.setScalar(0.92);
 
     const p = capsule.bubbles.geometry.attributes.position;
     for (let i = 0; i < p.count; i++) {
@@ -322,14 +350,18 @@ export function createCapsuleView(opts = {}) {
       pointer.tx = x;
       pointer.ty = y;
     },
-    /** "heal": Alex cura con un destello · "celebrate": se abre la cápsula y sale a saludar. */
+    /** "heal": Alex cura (o saluda, con el Sensitivo) · "celebrate": se abre la cápsula y sale a saludar ·
+     *  "skin:curandero" | "skin:sensitivo": cambia la skin. */
     action(name) {
       if (name === "heal" && healT < 0 && eggT < 0) healT = 0;
       if (name === "celebrate" && eggT < 0) eggT = 0;
+      if (name.startsWith("skin:")) setSkin(name.slice(5));
     },
     /** Principio de animación que se ve ahora (para el modo profesor). */
     principle() {
-      return eggT >= 0 ? "staging" : healT >= 0 ? "anticipation" : "secondary";
+      if (eggT >= 0) return "staging";
+      if (healT >= 0) return skin === "curandero" ? "anticipation" : "easing";
+      return "secondary";
     },
     dispose() {
       scene.traverse((o) => {

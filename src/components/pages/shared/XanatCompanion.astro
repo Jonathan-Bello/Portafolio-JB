@@ -1,0 +1,125 @@
+---
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const isBlog = Astro.url.pathname.includes("/blog");
+---
+
+<!-- Xanat (Citadel of Solar Souls) acompaña Proyectos y Blog. Es silencioso: quien habla es Hemis.
+     Ancla del escenario 3D: solo aparece si SiteStage la monta (escritorio) -->
+<xanat-companion
+  class="pointer-events-none fixed right-4 bottom-4 z-20 hidden aspect-[3/4] w-32 data-[stage-ready]:block xl:right-8 xl:bottom-6"
+  data-line={t(isBlog ? "xanat.blog" : "xanat.projects")}
+  data-stage-view="xanat"
+  data-label-pos="above"
+>
+  <p
+    class="pointer-events-none absolute right-6 bottom-full mb-1 w-max max-w-52 translate-y-2 rounded-2xl rounded-br-sm bg-neutral-950 px-3 py-2 font-text text-sm font-medium text-neutral-50 opacity-0 shadow-lg transition duration-300 dark:bg-neutral-50 dark:text-neutral-950"
+    aria-hidden="true"
+    data-bubble
+  ></p>
+  <button
+    type="button"
+    class="pointer-events-auto absolute top-0 right-0 z-10 grid size-7 place-items-center rounded-full bg-neutral-200/80 text-neutral-700 opacity-60 transition hover:bg-neutral-300 hover:opacity-100 focus-visible:opacity-100 dark:bg-neutral-800/80 dark:text-neutral-200"
+    aria-label={t("xanat.close")}
+    data-close
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </button>
+</xanat-companion>
+
+<script>
+  const HIDDEN_KEY = "jb:xanat-hidden";
+
+  class XanatCompanion extends HTMLElement {
+    private readyObserver?: MutationObserver;
+    private bubbleTimer = 0;
+    private scrollTimer = 0;
+    private lastJump = 0;
+    private lastTarget: Element | null = null;
+
+    connectedCallback() {
+      if (sessionStorage.getItem(HIDDEN_KEY)) {
+        this.removeAttribute("data-stage-view");
+        return;
+      }
+      // Cuando el escenario lo monta, Hemis saluda
+      this.readyObserver = new MutationObserver(() => {
+        if (!("stageReady" in this.dataset)) return;
+        this.readyObserver?.disconnect();
+        this.say();
+      });
+      this.readyObserver.observe(this, { attributes: true, attributeFilter: ["data-stage-ready"] });
+
+      this.querySelector("[data-close]")?.addEventListener("click", this.hide);
+      window.addEventListener("scroll", this.onScroll, { passive: true });
+      document.addEventListener("pointerover", this.onPointerOver, { passive: true });
+    }
+
+    disconnectedCallback() {
+      window.clearTimeout(this.bubbleTimer);
+      window.clearTimeout(this.scrollTimer);
+      this.readyObserver?.disconnect();
+      window.removeEventListener("scroll", this.onScroll);
+      document.removeEventListener("pointerover", this.onPointerOver);
+    }
+
+    private act(name: string) {
+      if (!("stageReady" in this.dataset)) return;
+      this.dispatchEvent(new CustomEvent("stage:action", { detail: name, bubbles: true }));
+    }
+
+    // Mientras haces scroll, Xanat corre en su lugar (se avisa como mucho cada 150 ms)
+    private onScroll = () => {
+      if (this.scrollTimer) return;
+      this.act("run");
+      this.scrollTimer = window.setTimeout(() => (this.scrollTimer = 0), 150);
+    };
+
+    // Al pasar por un proyecto o una entrada, salta
+    private onPointerOver = (event: PointerEvent) => {
+      const card = (event.target as Element | null)?.closest("main a[href]");
+      if (!card || card === this.lastTarget) return;
+      this.lastTarget = card;
+      const now = performance.now();
+      if (now - this.lastJump < 1200) return;
+      this.lastJump = now;
+      this.act("jump");
+    };
+
+    private say() {
+      const bubble = this.querySelector<HTMLElement>("[data-bubble]");
+      if (!bubble || !this.dataset.line) return;
+      bubble.textContent = this.dataset.line;
+      bubble.classList.remove("opacity-0", "translate-y-2");
+      this.bubbleTimer = window.setTimeout(
+        () => bubble.classList.add("opacity-0", "translate-y-2"),
+        3600,
+      );
+    }
+
+    private hide = () => {
+      sessionStorage.setItem(HIDDEN_KEY, "1");
+      this.removeAttribute("data-stage-view");
+      this.removeAttribute("data-stage-ready");
+      window.removeEventListener("scroll", this.onScroll);
+      document.removeEventListener("pointerover", this.onPointerOver);
+      document.dispatchEvent(new CustomEvent("stage:rescan"));
+    };
+  }
+
+  if (!customElements.get("xanat-companion")) {
+    customElements.define("xanat-companion", XanatCompanion);
+  }
+</script>

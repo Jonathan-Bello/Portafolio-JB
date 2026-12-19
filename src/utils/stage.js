@@ -5,11 +5,17 @@
 import * as THREE from "three";
 import { createCapsuleView } from "@components/pages/about/capsuleScene.js";
 import { createCompanionView } from "@components/pages/home/companionScene.js";
+import {
+  createXanatCompanionView,
+  createXanatRunnerView,
+} from "@components/pages/shared/xanatScene.js";
 
 // Qué vista existe y en qué niveles de calidad se monta (1 = ligero en móvil, 2 = escritorio)
 const VIEWS = {
   capsule: { tiers: [1, 2], create: (tier) => createCapsuleView({ lowPower: tier < 2 }) },
   companion: { tiers: [2], create: () => createCompanionView() },
+  xanat: { tiers: [2], create: () => createXanatCompanionView() },
+  runner: { tiers: [2], create: () => createXanatRunnerView() },
 };
 
 /**
@@ -164,10 +170,11 @@ export function createStage(canvas, opts) {
     action(anchor, name) {
       mounted.get(anchor)?.view.action(name);
     },
-    /** Easter eggs: el Konami abre la cápsula; cualquiera hace celebrar al acompañante. */
+    /** Easter eggs: el Konami abre la cápsula; cualquiera hace celebrar a los acompañantes. */
     egg(kind) {
       for (const item of mounted.values()) {
-        if (kind === "konami" || item.name === "companion") item.view.action("celebrate");
+        if (kind === "konami" || item.name === "companion" || item.name === "xanat")
+          item.view.action("celebrate");
       }
     },
     setTeacher(on) {

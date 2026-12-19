@@ -12,23 +12,16 @@ function getNestedValue(obj: any, key: string): any {
 
 export function useTranslations(lang: keyof typeof ui) {
   return function t(key: string): any {
-    return (
-      getNestedValue(ui[lang], key) ??
-      getNestedValue(ui[defaultLang], key) ??
-      key
-    );
+    return getNestedValue(ui[lang], key) ?? getNestedValue(ui[defaultLang], key) ?? key;
   };
 }
 
 export function useTranslatedPath(lang: keyof typeof ui) {
   return function translatePath(path: string, l: string = lang) {
     const [pathname, query = ""] = path.split("?");
-    const normalizedPath =
-      pathname === "/" || pathname.endsWith("/") ? pathname : `${pathname}/`;
+    const normalizedPath = pathname === "/" || pathname.endsWith("/") ? pathname : `${pathname}/`;
     const translatedPath =
-      !showDefaultLang && l === defaultLang
-        ? normalizedPath
-        : `/${l}${normalizedPath}`;
+      !showDefaultLang && l === defaultLang ? normalizedPath : `/${l}${normalizedPath}`;
 
     return query ? `${translatedPath}?${query}` : translatedPath;
   };

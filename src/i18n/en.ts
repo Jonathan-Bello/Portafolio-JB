@@ -16,6 +16,18 @@ const en = {
   stage: {
     label: "Principle",
     principles: {
+      cutout: {
+        name: "Cut-out animation",
+        text: "Xanat is a puppet of flat pieces rotating on pivots, just like in his Godot game.",
+      },
+      timing: {
+        name: "Timing",
+        text: "Every stride lasts the same: the rhythm of the steps tells you how fast he goes.",
+      },
+      crouch: {
+        name: "Anticipation",
+        text: "Before jumping, Xanat crouches: the body warns you what comes next.",
+      },
       anticipation: {
         name: "Anticipation",
         text: "Before healing, Alex raises a hand: you know what's coming before it happens.",
@@ -37,6 +49,11 @@ const en = {
         text: "Every pose starts and stops smoothly, like real movement.",
       },
     },
+  },
+  xanat: {
+    close: "Hide Xanat",
+    projects: "Hemis: pick a project and enter the level.",
+    blog: "Hemis: the logbooks are kept here.",
   },
   eggs: {
     unlocked: "Achievement unlocked",
@@ -494,6 +511,11 @@ const en = {
         { label: "Specialty", value: "Video games, animation and web" },
       ],
       healHint: "Tap Alex to heal",
+      skinLabel: "Alex's skin",
+      skins: {
+        curandero: { name: "Healer", hint: "Tap Alex to heal" },
+        sensitivo: { name: "Medium", hint: "Tap Alex to wave" },
+      },
       skillsTitle: "Skills",
       skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Game-based learning"],
       specialTitle: "Special move",

@@ -19,6 +19,13 @@ const principles: Record<string, Principle> = t("stage.principles");
     aria-hidden="true"
     data-stage-canvas
   ></canvas>
+  <!-- Xanat cruza esta franja durante el cambio de página (solo escritorio, se muestra mientras corre) -->
+  <div
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-[15] h-52"
+    aria-hidden="true"
+    hidden
+    data-stage-view="runner"
+  ></div>
 </site-stage>
 
 <script>
@@ -54,6 +61,7 @@ const principles: Record<string, Principle> = t("stage.principles");
       document.addEventListener("astro:page-load", this.onPage);
       document.addEventListener("stage:rescan", this.onPage);
       document.addEventListener("stage:action", this.onAction as EventListener);
+      document.addEventListener("astro:before-preparation", this.onLeave);
       window.addEventListener(EGG_EVENT, this.onEgg);
       window.addEventListener(TEACHER_EVENT, this.onTeacher);
       this.onPage();
@@ -64,7 +72,11 @@ const principles: Record<string, Principle> = t("stage.principles");
         this.stage.scan();
         return;
       }
-      const anchors = [...document.querySelectorAll<HTMLElement>("[data-stage-view]")];
+      // En móvil solo existe la cápsula: si la página no la tiene, Three.js ni se descarga
+      const tier = computeTier();
+      const anchors = [...document.querySelectorAll<HTMLElement>("[data-stage-view]")].filter(
+        (anchor) => tier === 2 || anchor.dataset.stageView === "capsule",
+      );
       if (this.loading || !anchors.length) return;
       this.loading = true;
       // Three.js se pide hasta que un ancla entra en pantalla o la persona interactúa (scroll, puntero, tecla),
@@ -80,7 +92,7 @@ const principles: Record<string, Principle> = t("stage.principles");
       const io = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) go();
       });
-      if (computeTier() === 2) anchors.forEach((anchor) => io.observe(anchor));
+      if (tier === 2) anchors.forEach((anchor) => io.observe(anchor));
       const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
       events.forEach((name) => window.addEventListener(name, go, { once: true, passive: true }));
       const cleanup = () => {
@@ -105,6 +117,17 @@ const principles: Record<string, Principle> = t("stage.principles");
       this.stage.setTeacher(sessionStorage.getItem(TEACHER_KEY) === "1");
       this.stage.scan();
     }
+
+    // Transición entre páginas: Xanat cruza la pantalla mientras llega la nueva página
+    private runnerTimer = 0;
+    private onLeave = () => {
+      const runner = this.querySelector<HTMLElement>('[data-stage-view="runner"]');
+      if (!this.stage || !runner || !("stageReady" in runner.dataset)) return;
+      runner.hidden = false;
+      this.stage.action(runner, "run");
+      window.clearTimeout(this.runnerTimer);
+      this.runnerTimer = window.setTimeout(() => (runner.hidden = true), 1600);
+    };
 
     private onAction = (event: CustomEvent<string>) => {
       const anchor = (event.target as HTMLElement).closest<HTMLElement>("[data-stage-view]");

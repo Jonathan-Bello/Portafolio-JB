@@ -16,6 +16,18 @@ const es = {
   stage: {
     label: "Principio",
     principles: {
+      cutout: {
+        name: "Animación por recortes",
+        text: "Xanat es un títere de piezas planas que giran sobre sus pivotes, como en su juego de Godot.",
+      },
+      timing: {
+        name: "Tiempo",
+        text: "Cada zancada dura lo mismo: el ritmo de los pasos dice qué tan rápido va.",
+      },
+      crouch: {
+        name: "Anticipación",
+        text: "Antes de saltar, Xanat se agacha: el cuerpo avisa lo que va a pasar.",
+      },
       anticipation: {
         name: "Anticipación",
         text: "Antes de curar, Alex levanta la mano: sabes qué viene antes de que pase.",
@@ -37,6 +49,11 @@ const es = {
         text: "Cada pose arranca y frena suave, como un movimiento real.",
       },
     },
+  },
+  xanat: {
+    close: "Ocultar a Xanat",
+    projects: "Hemis: elige un proyecto y entra al nivel.",
+    blog: "Hemis: aquí se guardan las bitácoras.",
   },
   eggs: {
     unlocked: "Logro desbloqueado",
@@ -499,6 +516,11 @@ const es = {
         { label: "Especialidad", value: "Videojuegos, animación y web" },
       ],
       healHint: "Toca a Alex para que cure",
+      skinLabel: "Skin de Alex",
+      skins: {
+        curandero: { name: "Curandero", hint: "Toca a Alex para que cure" },
+        sensitivo: { name: "Sensitivo", hint: "Toca a Alex para que salude" },
+      },
       skillsTitle: "Habilidades",
       skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Aprendizaje con juegos"],
       specialTitle: "Movimiento especial",
