@@ -1,4 +1,5 @@
 ---
+import AboutCharacter from "@components/pages/about/AboutCharacter.astro";
 import RevealOnView from "@components/ui/RevealOnView.astro";
 import { getLangFromUrl, useTranslations, useTranslatedPath } from "@i18n/utils";
 
@@ -47,6 +48,8 @@ const lists = [
     </div>
   </RevealOnView>
 </section>
+
+<AboutCharacter />
 
 <!-- Historia -->
 <section class="container px-4 py-16 lg:px-0 lg:py-24">

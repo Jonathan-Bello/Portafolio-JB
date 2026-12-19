@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Footer from "./Footer.astro";
 import Header from "./Header.astro";
+import SiteEggs from "./SiteEggs.astro";
 import { getLangFromUrl } from "../i18n/utils";
 import { ClientRouter } from "astro:transitions";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -268,6 +269,7 @@ const schema = {
       <slot />
     </main>
     <Footer />
+    <SiteEggs />
     <SpeedInsights />
     <Analytics />
   </body>

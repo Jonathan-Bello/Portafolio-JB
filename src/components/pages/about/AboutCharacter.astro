@@ -1,0 +1,216 @@
+---
+import { Image } from "astro:assets";
+import RevealOnView from "@components/ui/RevealOnView.astro";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import alexCapsule from "@assets/imgs/about/alexCapsule.webp";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+type Stat = { label: string; value: string };
+const stats: Stat[] = t("about.character.stats");
+const skills: string[] = t("about.character.skills");
+---
+
+<!-- Selección de personaje: Alex en una cápsula 3D (Three.js diferido) y la ficha al lado -->
+<section id="personaje" class="w-full px-3 pt-3 xl:px-0">
+  <RevealOnView class="container relative mx-auto block overflow-hidden rounded-[2rem] bg-neutral-950 text-neutral-50 lg:rounded-[3rem]">
+    <div
+      class="pointer-events-none absolute top-1/2 left-1/4 size-[28rem] -translate-1/2 rounded-full bg-primary-600/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative grid items-center gap-6 px-6 py-10 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-14 lg:py-14">
+      <alex-capsule class="relative mx-auto block aspect-[3/4] w-full max-w-sm">
+        <Image
+          src={alexCapsule}
+          alt={t("about.character.canvasLabel")}
+          widths={[420, 840]}
+          sizes="(min-width: 1024px) 24rem, 80vw"
+          class="absolute inset-0 size-full object-contain transition-opacity duration-700"
+          data-fallback
+        />
+        <canvas
+          class="absolute inset-0 size-full opacity-0 transition-opacity duration-700"
+          aria-hidden="true"
+          data-canvas
+        ></canvas>
+        <button
+          type="button"
+          class="absolute bottom-1 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/15 bg-neutral-900/80 px-4 py-1.5 font-text text-xs font-semibold whitespace-nowrap text-neutral-200 backdrop-blur transition hover:border-primary-500 hover:text-white"
+          data-heal
+        >
+          {t("about.character.healHint")}
+        </button>
+      </alex-capsule>
+
+      <div class="flex flex-col gap-6">
+        <div>
+          <p class="rise font-text text-sm font-semibold tracking-widest text-primary-400 uppercase">
+            {t("about.character.eyebrow")}
+          </p>
+          <h2
+            class="rise mt-2 font-title text-3xl font-semibold tracking-tight lg:text-5xl"
+            style="--delay:0.1s"
+          >
+            {t("about.character.title")}
+          </h2>
+          <p class="rise mt-3 font-text text-neutral-400" style="--delay:0.2s">
+            {t("about.character.avatar")}
+          </p>
+        </div>
+
+        <dl class="grid gap-3 sm:grid-cols-2">
+          {stats.map((stat, index) => (
+            <div
+              class="rise rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
+              style={`--delay:${0.25 + index * 0.08}s`}
+            >
+              <dt class="font-text text-xs font-semibold tracking-wider text-neutral-400 uppercase">
+                {stat.label}
+              </dt>
+              <dd class="mt-1 font-title font-semibold">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="rise" style="--delay:0.6s">
+          <p class="font-text text-xs font-semibold tracking-wider text-neutral-400 uppercase">
+            {t("about.character.skillsTitle")}
+          </p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <li class="rounded-full bg-primary-600/15 px-3 py-1 font-text text-sm font-medium text-primary-300">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rise rounded-2xl bg-primary-700 px-4 py-3" style="--delay:0.7s">
+            <p class="font-text text-xs font-semibold tracking-wider text-primary-100 uppercase">
+              {t("about.character.specialTitle")}
+            </p>
+            <p class="mt-1 font-mono text-lg font-semibold">{t("about.character.special")}</p>
+          </div>
+          <div class="rise rounded-2xl border border-white/10 px-4 py-3" style="--delay:0.8s">
+            <p class="font-text text-xs font-semibold tracking-wider text-neutral-400 uppercase">
+              {t("about.character.passiveTitle")}
+            </p>
+            <p class="mt-1 font-text font-medium text-neutral-200">
+              {t("about.character.passive")}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </RevealOnView>
+</section>
+
+<script>
+  import { canRun3D, EGG_EVENT } from "@utils/canRun3D";
+
+  type Capsule = {
+    start(): void;
+    stop(): void;
+    dispose(): void;
+    setPointer(x: number, y: number): void;
+    celebrate(): void;
+    heal(): void;
+  };
+
+  class AlexCapsule extends HTMLElement {
+    private capsule?: Capsule;
+    private loadObserver?: IntersectionObserver;
+    private viewObserver?: IntersectionObserver;
+    private visible = false;
+    private disposed = false;
+
+    connectedCallback() {
+      this.disposed = false;
+      if (!canRun3D()) return;
+      // Carga diferida: Three.js se pide solo cuando la cápsula está cerca del viewport
+      this.loadObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          this.loadObserver?.disconnect();
+          this.load();
+        },
+        { rootMargin: "300px 0px" },
+      );
+      this.loadObserver.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.disposed = true;
+      this.loadObserver?.disconnect();
+      this.viewObserver?.disconnect();
+      this.removeEventListener("pointermove", this.onPointer);
+      this.removeEventListener("pointerleave", this.onLeave);
+      document.removeEventListener("visibilitychange", this.onVisibility);
+      window.removeEventListener(EGG_EVENT, this.onEgg);
+      this.removeEventListener("click", this.onHeal);
+      this.capsule?.dispose();
+      this.capsule = undefined;
+    }
+
+    private async load() {
+      const canvas = this.querySelector<HTMLCanvasElement>("[data-canvas]");
+      const fallback = this.querySelector<HTMLElement>("[data-fallback]");
+      if (!canvas) return;
+      try {
+        const { mountCapsule } = await import("./capsuleScene.js");
+        if (this.disposed) return;
+        const lowPower = window.matchMedia("(max-width: 767px)").matches;
+        this.capsule = mountCapsule(canvas, { lowPower }) as Capsule;
+      } catch (error) {
+        console.warn("[alex-capsule] Se queda la imagen fija", error);
+        return;
+      }
+      canvas.classList.remove("opacity-0");
+      fallback?.classList.add("opacity-0");
+
+      // Solo se dibuja mientras se ve y la pestaña está activa
+      this.viewObserver = new IntersectionObserver(([entry]) => {
+        this.visible = entry.isIntersecting;
+        this.sync();
+      });
+      this.viewObserver.observe(this);
+      document.addEventListener("visibilitychange", this.onVisibility);
+      window.addEventListener(EGG_EVENT, this.onEgg);
+      // Clic en Alex (o en el botón, que también sirve con teclado): cura y vuelve a su pose
+      this.addEventListener("click", this.onHeal);
+      this.classList.add("cursor-pointer");
+      this.querySelector("[data-heal]")?.classList.remove("hidden");
+      this.addEventListener("pointermove", this.onPointer);
+      this.addEventListener("pointerleave", this.onLeave);
+    }
+
+    private sync() {
+      if (this.visible && !document.hidden) this.capsule?.start();
+      else this.capsule?.stop();
+    }
+
+    private onVisibility = () => this.sync();
+
+    private onHeal = () => this.capsule?.heal();
+
+    private onEgg = (event: Event) => {
+      if ((event as CustomEvent).detail === "konami") this.capsule?.celebrate();
+    };
+
+    private onPointer = (event: PointerEvent) => {
+      const box = this.getBoundingClientRect();
+      const x = ((event.clientX - box.left) / box.width) * 2 - 1;
+      const y = ((event.clientY - box.top) / box.height) * 2 - 1;
+      this.capsule?.setPointer(Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y)));
+    };
+
+    private onLeave = () => this.capsule?.setPointer(0, 0);
+  }
+
+  if (!customElements.get("alex-capsule")) {
+    customElements.define("alex-capsule", AlexCapsule);
+  }
+</script>

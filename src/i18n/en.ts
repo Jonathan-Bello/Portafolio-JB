@@ -13,7 +13,21 @@ const en = {
     btn: "Let's talk",
     privacy: "Privacy notice",
   },
+  eggs: {
+    unlocked: "Achievement unlocked",
+    konami: "Old reliable: ↑↑↓↓←→←→BA",
+    logo: "Curiosity level 5",
+  },
   home: {
+    companion: {
+      close: "Hide Alex",
+      wave: "Hi! It's me, in video game form.",
+      think: "This is how I like to teach.",
+      point: "Take a look over here.",
+      cheer: "Achievements unlocked!",
+      idle: "",
+      bow: "Thanks for playing!",
+    },
     banner: {
       title: `Hello, I'm
         <span class="text-primary-700 dark:text-neutral-100 font-semibold">Jonathan Bello</span>`,
@@ -438,6 +452,27 @@ const en = {
       eyebrow: "About me",
       title: "About me",
       text: "I'm Jonathan Bello, a developer and teacher of video games and animation. I believe playing is the most natural way to learn, and I apply it in every class, course and project.",
+    },
+    character: {
+      eyebrow: "Character select",
+      title: "Player 1: Jonathan",
+      avatar:
+        "Alex is based on me: in every game I make, I draw myself in its style. This is the one from Noche de Ánimas, the game I'm building at AppDeux.",
+      canvasLabel:
+        "Alex, a low poly character with round glasses, a teal vest and a green shawl, floats inside a glass capsule.",
+      stats: [
+        { label: "Class", value: "Video game teacher and developer" },
+        { label: "Base", value: "Puebla, Mexico" },
+        { label: "Guild", value: "ITST animation academy" },
+        { label: "Specialty", value: "Video games, animation and web" },
+      ],
+      healHint: "Tap Alex to heal",
+      skillsTitle: "Skills",
+      skills: ["Astro", "JavaScript", "Three.js", "Tailwind CSS", "Game-based learning"],
+      specialTitle: "Special move",
+      special: "play === learn",
+      passiveTitle: "Passive",
+      passive: "Making mistakes doesn't cost you points: it teaches you to win.",
     },
     story: {
       title: "My story",
