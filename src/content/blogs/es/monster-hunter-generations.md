@@ -92,6 +92,10 @@ Nos preparamos los tres y repartimos roles. Robert nos curaba. Ángel iba con ha
 
 ![Roles del equipo contra el Diablos Sanguinario](../../../assets/blogs/monster-hunter-generations/ventana-de-ataque.svg)
 
+![Los cuatro cazadores frente al Diablos Sanguinario en el desierto](../../../assets/blogs/monster-hunter-generations/diablos-sanguinario-equipo.webp)
+
+![El Diablos Sanguinario al ataque](../../../assets/blogs/monster-hunter-generations/diablos-ataque.webp)
+
 Lo conseguimos. Lo que más me gustó fue el proceso: sentarnos a decir "tú llevas esto, yo llevo esto", armar una estrategia entre amigos y verla funcionar.
 
 ## Las cacerías que no salen
