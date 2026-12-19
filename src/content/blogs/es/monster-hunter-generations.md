@@ -88,7 +88,7 @@ Algo que me gustó mucho son los estilos de caza. Yo jugaba la espada y escudo y
 
 La expansión XX de Generations tiene a su propio jefe: Ahtal-Ka.
 
-![Ahtal-Ka, el jefe de la expansión XX de Monster Hunter Generations](../../../assets/blogs/monster-hunter-generations/ahtal-ka.webp)
+![Ahtal-Ka, el jefe de la expansión XX de Monster Hunter Generations](../../../assets/blogs/monster-hunter-generations/ahtal-ka-banner.webp)
 
 ## El Diablos Sanguinario
 
