@@ -15,17 +15,16 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
   data-lines={JSON.stringify(lines)}
   data-stage-view="companion"
   data-label-pos="above"
-  aria-hidden="true"
 >
   <p
     class="pointer-events-none absolute right-6 bottom-full mb-1 w-max max-w-52 translate-y-2 rounded-2xl rounded-br-sm bg-neutral-950 px-3 py-2 font-text text-sm font-medium text-neutral-50 opacity-0 shadow-lg transition duration-300 dark:bg-neutral-50 dark:text-neutral-950"
+    aria-hidden="true"
     data-bubble
   ></p>
   <button
     type="button"
     class="pointer-events-auto absolute top-0 right-0 z-10 grid size-7 place-items-center rounded-full bg-neutral-200/80 text-neutral-700 opacity-60 transition hover:bg-neutral-300 hover:opacity-100 focus-visible:opacity-100 dark:bg-neutral-800/80 dark:text-neutral-200"
     aria-label={t("home.companion.close")}
-    tabindex="-1"
     data-close
   >
     <svg
@@ -61,21 +60,8 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
       }
       this.lines = JSON.parse(this.dataset.lines || "{}");
 
-      // La pose cambia con la sección que cruza la mitad de la pantalla
-      this.sectionObserver = new IntersectionObserver(
-        (entries) => {
-          const hit = entries.find((entry) => entry.isIntersecting);
-          const pose = (hit?.target as HTMLElement | undefined)?.dataset.alexPose;
-          if (!pose || pose === this.pose) return;
-          this.pose = pose;
-          this.act(pose);
-          this.say(pose);
-        },
-        { rootMargin: "-45% 0px -45% 0px" },
-      );
-      document
-        .querySelectorAll<HTMLElement>("[data-alex-pose]")
-        .forEach((section) => this.sectionObserver?.observe(section));
+      this.observeSections();
+      window.addEventListener("resize", this.onResize, { passive: true });
 
       // Cuando el escenario lo monta, saluda con la pose de la sección actual
       this.readyObserver = new MutationObserver(() => {
@@ -90,8 +76,37 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
       window.addEventListener(EGG_EVENT, this.onEgg);
     }
 
+    // La pose cambia con la sección que cruza la mitad de la pantalla. El margen va en píxeles
+    // calculados con la altura: en porcentaje se resolvería contra el ancho de la ventana.
+    private observeSections() {
+      this.sectionObserver?.disconnect();
+      const band = Math.round(window.innerHeight * 0.45);
+      this.sectionObserver = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.find((entry) => entry.isIntersecting);
+          const pose = (hit?.target as HTMLElement | undefined)?.dataset.alexPose;
+          if (!pose || pose === this.pose) return;
+          this.pose = pose;
+          this.act(pose);
+          this.say(pose);
+        },
+        { rootMargin: `-${band}px 0px -${band}px 0px` },
+      );
+      document
+        .querySelectorAll<HTMLElement>("[data-alex-pose]")
+        .forEach((section) => this.sectionObserver?.observe(section));
+    }
+
+    private resizeTimer = 0;
+    private onResize = () => {
+      window.clearTimeout(this.resizeTimer);
+      this.resizeTimer = window.setTimeout(() => this.observeSections(), 200);
+    };
+
     disconnectedCallback() {
       window.clearTimeout(this.bubbleTimer);
+      window.clearTimeout(this.resizeTimer);
+      window.removeEventListener("resize", this.onResize);
       this.sectionObserver?.disconnect();
       this.readyObserver?.disconnect();
       window.removeEventListener(EGG_EVENT, this.onEgg);
@@ -125,6 +140,7 @@ const lines = Object.fromEntries(poses.map((pose) => [pose, t(`home.companion.${
       this.removeAttribute("data-stage-view");
       this.removeAttribute("data-stage-ready");
       this.sectionObserver?.disconnect();
+      window.removeEventListener("resize", this.onResize);
       document.dispatchEvent(new CustomEvent("stage:rescan"));
     };
   }
