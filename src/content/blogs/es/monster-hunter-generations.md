@@ -90,6 +90,12 @@ La expansión XX de Generations tiene a su propio jefe: Ahtal-Ka.
 
 ![Ahtal-Ka, el jefe de la expansión XX de Monster Hunter Generations](../../../assets/blogs/monster-hunter-generations/ahtal-ka-banner.webp)
 
+Los insectos de Monster Hunter son, sin duda, de las criaturas más curiosas que hay, y Ahtal-Ka es de lo más creativo de toda la saga. Me gustó mucho pelear contra él.
+
+Sí, se me hizo medio cliché de anime que el jefe final sea un mecha gigante. Pero por lo menos es divertido y desafiante: pega bastante duro si no sabes esquivarlo bien.
+
+Y sus armas son de las que lo tienen todo: todos los espacios, muchísimo filo. Son esas armas que dices "con estas me acabo lo que me queda de juego". Casi siempre hay un monstruo final que te da las armas para el resto de la partida, y este es de esos.
+
 ## El Diablos Sanguinario
 
 Mi recuerdo más grande de Generations es la preparación para el monstruo final: el Diablos Sanguinario. Es considerado el monstruo final más difícil del juego, el del posgame, y el mutante más grande.
@@ -105,6 +111,10 @@ Nos preparamos los tres y repartimos roles. Robert nos curaba. Ángel iba con ha
 ![El Diablos Sanguinario al ataque](../../../assets/blogs/monster-hunter-generations/diablos-ataque.webp)
 
 Lo conseguimos. Lo que más me gustó fue el proceso: sentarnos a decir "tú llevas esto, yo llevo esto", armar una estrategia entre amigos y verla funcionar.
+
+<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-persecucion.mp4"></video>
+
+<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-desierto.mp4"></video>
 
 ## Las cacerías que no salen
 
