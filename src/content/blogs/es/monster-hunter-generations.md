@@ -112,7 +112,7 @@ Nos preparamos los tres y repartimos roles. Robert nos curaba. Ángel iba con ha
 
 <video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-persecucion.mp4"></video>
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-desierto.mp4"></video>
+<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-desierto-inicio.mp4"></video>
 
 Lo conseguimos. Lo que más me gustó fue el proceso: sentarnos a decir "tú llevas esto, yo llevo esto", armar una estrategia entre amigos y verla funcionar.
 
