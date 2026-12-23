@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="The Monster Hunter loop: you lose, you learn, you prepare and you return">
+<style>text{font-family:Poppins,Manrope,Segoe UI,Arial,sans-serif;fill:#fafafa}.s{fill:#d4d4d4;font-size:20px}.r{fill:#fd3836}</style>
+<rect width="1200" height="560" rx="28" fill="#1a1a1a"/>
+<text x="60" y="76" font-size="30" font-weight="700">The <tspan class="r">Monster Hunter</tspan> loop</text>
+<g font-size="24" font-weight="600" text-anchor="middle">
+<rect x="60" y="200" width="230" height="130" rx="22" fill="#262626" stroke="#fd3836" stroke-width="3"/><text x="175" y="258">1. You enter</text><text class="s" x="175" y="292">and meet the monster</text>
+<rect x="340" y="200" width="230" height="130" rx="22" fill="#262626" stroke="#fd3836" stroke-width="3"/><text x="455" y="258">2. You lose</text><text class="s" x="455" y="292">Khezu beats you</text>
+<rect x="620" y="200" width="230" height="130" rx="22" fill="#262626" stroke="#fd3836" stroke-width="3"/><text x="735" y="258">3. You learn</text><text class="s" x="735" y="292">what worked</text>
+<rect x="900" y="200" width="240" height="130" rx="22" fill="#fd3836"/><text x="1020" y="258">4. You prepare</text><text x="1020" y="292" font-size="17" font-weight="500">new weapon and armor</text>
+</g>
+<g stroke="#fd3836" stroke-width="4" fill="none" stroke-linecap="round"><path d="M296 265h38M576 265h38M856 265h38"/><path d="M1020 336v90H175v-90" stroke-dasharray="2 12"/><path d="M175 340l-12 -14M175 340l12 -14"/></g>
+<text x="600" y="468" font-size="24" font-weight="600" text-anchor="middle">You return better prepared… and repeat until you win</text>
+<text class="s" x="600" y="508" text-anchor="middle">Getting it wrong doesn't cost you points: it teaches you to win.</text>
+</svg>

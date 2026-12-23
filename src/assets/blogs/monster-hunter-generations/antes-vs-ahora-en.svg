@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="Classic Monster Hunter compared with the modern games">
+<style>text{font-family:Poppins,Manrope,Segoe UI,Arial,sans-serif;fill:#fafafa}.s{fill:#d4d4d4;font-size:20px}.r{fill:#fd3836}</style>
+<rect width="1200" height="640" rx="28" fill="#1a1a1a"/>
+<text x="60" y="76" font-size="30" font-weight="700">Hunting <tspan class="r">then</tspan> and hunting <tspan class="r">now</tspan></text>
+<text x="360" y="136" font-size="24" font-weight="700" class="r" text-anchor="middle">Classic generations</text>
+<text x="880" y="136" font-size="24" font-weight="700" text-anchor="middle">The modern ones</text>
+<g font-size="20"><g text-anchor="end" fill="#d4d4d4"><text x="170" y="204" class="s">Resources</text><text x="170" y="274" class="s">Potions</text><text x="170" y="344" class="s">Preparation</text><text x="170" y="414" class="s">Monsters</text><text x="170" y="484" class="s">Combat</text><text x="170" y="554" class="s">Learning</text></g>
+<g font-weight="500">
+<rect x="200" y="168" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="204">Only what you carry</text>
+<rect x="200" y="238" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="274">They run out mid-hunt</text>
+<rect x="200" y="308" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="344">Farming, traps and sets</text>
+<rect x="200" y="378" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="414">More “bosses” than animals</text>
+<rect x="200" y="448" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="484">You read the attack and move</text>
+<rect x="200" y="518" width="320" height="56" rx="14" fill="#262626"/><text x="220" y="554">Lose, adjust, return</text>
+<rect x="640" y="168" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="204">You can restock at camp</text>
+<rect x="640" y="238" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="274">Herbs come out as potions</text>
+<rect x="640" y="308" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="344">Far less necessary</text>
+<rect x="640" y="378" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="414">More animal behavior (World)</text>
+<rect x="640" y="448" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="484">Attacks that track you, more endurance</text>
+<rect x="640" y="518" width="480" height="56" rx="14" fill="#2f2f2f"/><text x="660" y="554">Accessible, but you learn less</text>
+</g></g>
+</svg>
