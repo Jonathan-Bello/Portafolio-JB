@@ -110,15 +110,15 @@ Nos preparamos los tres y repartimos roles. Robert nos curaba. Ángel iba con ha
 
 ![El Diablos Sanguinario al ataque](../../../assets/blogs/monster-hunter-generations/diablos-ataque.webp)
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-persecucion.mp4"></video>
+<video controls loop muted playsinline preload="none" width="100%" poster="/videos/monster-hunter-generations/diablos-persecucion.jpg" src="/videos/monster-hunter-generations/diablos-persecucion.mp4"></video>
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-desierto-inicio.mp4"></video>
+<video controls loop muted playsinline preload="none" width="100%" poster="/videos/monster-hunter-generations/diablos-desierto-inicio.jpg" src="/videos/monster-hunter-generations/diablos-desierto-inicio.mp4"></video>
 
 Lo conseguimos. Lo que más me gustó fue el proceso: sentarnos a decir "tú llevas esto, yo llevo esto", armar una estrategia entre amigos y verla funcionar.
 
 Y este es el momento en que por fin derrotamos al Diablos Sanguinario, en el escenario volcánico:
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-victoria.mp4"></video>
+<video controls loop muted playsinline preload="none" width="100%" poster="/videos/monster-hunter-generations/diablos-victoria.jpg" src="/videos/monster-hunter-generations/diablos-victoria.mp4"></video>
 
 ## Las cacerías que no salen
 

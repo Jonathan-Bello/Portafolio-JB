@@ -110,15 +110,15 @@ The three of us prepared and split the roles. Robert healed us. Ángel went with
 
 ![Bloodbath Diablos attacking](../../../assets/blogs/monster-hunter-generations/diablos-ataque.webp)
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-persecucion.mp4"></video>
+<video controls loop muted playsinline preload="none" width="100%" poster="/videos/monster-hunter-generations/diablos-persecucion.jpg" src="/videos/monster-hunter-generations/diablos-persecucion.mp4"></video>
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-desierto-inicio.mp4"></video>
+<video controls loop muted playsinline preload="none" width="100%" poster="/videos/monster-hunter-generations/diablos-desierto-inicio.jpg" src="/videos/monster-hunter-generations/diablos-desierto-inicio.mp4"></video>
 
 We did it. What I liked most was the process: sitting down to say "you bring this, I bring that," building a strategy among friends and watching it work.
 
 And this is the moment we finally defeated Bloodbath Diablos, in the volcanic area:
 
-<video controls loop muted playsinline preload="metadata" width="100%" src="/videos/monster-hunter-generations/diablos-victoria.mp4"></video>
+<video controls loop muted playsinline preload="none" width="100%" poster="/videos/monster-hunter-generations/diablos-victoria.jpg" src="/videos/monster-hunter-generations/diablos-victoria.mp4"></video>
 
 ## The hunts that don't work out
 
